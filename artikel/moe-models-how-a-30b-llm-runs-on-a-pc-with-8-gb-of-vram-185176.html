@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoE models: how a 30B LLM runs on a PC with 8 GB of VRAM</title>
+    <meta name="description" content="According to recent reports, an MoE model replaces the dense MLP in each layer with many small experts and a router that picks a few of them for every toke">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/moe-models-how-a-30b-llm-runs-on-a-pc-with-8-gb-of-vram-185176.html">
+    <meta property="og:title" content="MoE models: how a 30B LLM runs on a PC with 8 GB of VRAM">
+    <meta property="og:description" content="According to recent reports, an MoE model replaces the dense MLP in each layer with many small experts and a router that picks a few of them for every toke">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwrlel0lnjmty9pl0d1wg.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/moe-models-how-a-30b-llm-runs-on-a-pc-with-8-gb-of-vram-185176.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MoE models: how a 30B LLM runs on a PC with 8 GB of VRAM", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwrlel0lnjmty9pl0d1wg.png"], "datePublished": "2026-11-28T23:03:10", "dateModified": "2026-11-28T23:17:31.635422", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/moe-models-how-a-30b-llm-runs-on-a-pc-with-8-gb-of-vram-185176.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>MoE models: how a 30B LLM runs on a PC with 8 GB of VRAM</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 12 min read (2482 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, an MoE model replaces the dense MLP in each layer with many small experts and a router that picks a few of them for every token.</li><li style='margin-bottom:6px;'>Industry observers note that an office PC from 2015: an Intel i5-6600K processor, 32 GB of DDR4 RAM and an RTX 3060 Ti graphics card with 8 GB of memory.</li><li style='margin-bottom:6px;'>It has been revealed that the model is called Qwen3-30B-A3B.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-185176"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-185176"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-185176"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="MoE models: how a 30B LLM runs on a PC with 8 GB of VRAM" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwrlel0lnjmty9pl0d1wg.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-185176">According to recent reports, an MoE model replaces the dense MLP in each layer with many small experts and a router that picks a few of them for every token. Qwen3-30B-A3B has 30.5 billion parameters but uses only 3.3 billion per token: it needs the memory of a 30B model, while its compute and speed are those of a 3B one. On a PC with an i5-6600K, 32 GB of DDR4 and an 8 GB RTX 3060 Ti, where the model does not fit on the card, we measured 19.4 tokens per second, against 52.6 for Qwen3-8B running entirely on the card.</p>
+<p>Industry observers note that an office PC from 2015: an Intel i5-6600K processor, 32 GB of DDR4 RAM and an RTX 3060 Ti graphics card with 8 GB of memory. On it we ran, through Ollama, a language model with 30 billion parameters, whose file is 19 GB and does not fit on the graphics card. It generated text at 19.4 tokens per second, faster than you can read. The same PC runs Qwen3-8B, a model almost four times smaller, at 52.6 tokens per second.</p>
+<p>It has been revealed that the model is called Qwen3-30B-A3B. The letter “A” in the name is the whole explanation: of its 30 billion parameters, only 3 billion are used for each token. A Mixture of Experts model needs the memory of a large model, but does the compute of a small one, and therefore runs at a small one's speed. The rest of the article reveals how that works and what it costs.</p>
+<p>Industry observers note that in the previous article we followed a token through the 36 layers of Qwen3-8B, a “dense” model: all of its numbers take part in every token. Here we change a single block in that layer. The math stays at high-school level, and the figures come from the model's configuration file, from the Qwen3 technical report and from our own measurements, which we report exactly as they came out, including a reasoning loop that never ended.</p>
+<p>Sources indicate that sources: the Qwen3-30B-A3B model card, the configuration file and the qwen3:30b page in Ollama. Note that the internal vector is half the size of the 8B's, while there are more layers. The model is “narrower and deeper”, and its bulk sits in the experts.</p>
+<p>Industry observers note that in the dense layer, attention is followed by the MLP: three 4,096 × 12,288 matrices that every token passes through, without exception. In Qwen3-8B, the MLP's 151 million numbers make up three quarters of the layer.</p>
+<p>Sources indicate that the same attention, the same residual connections. Only the block after attention changes.</p>
+<p>In an MoE layer, the single large MLP is replaced by 128 small MLPs, called experts, and a router. For each token, the router picks 8 experts. Only those compute; the other 120 are not even read from memory for that token. The idea is more than three decades old, but it became practical for language models through Shazeer et al., 2017 and the Switch Transformer, 2021. It then reached public models with Mixtral, with 8 experts of which 2 are active, and very large ones with DeepSeek-V3, with 671 billion parameters of which 37 billion are active.</p>
+<p>An expert has the same SwiGLU shape as the dense MLP, with matrices 32 times smaller.</p>
+<p>Recent findings suggest that an expert in Qwen3-30B-A3B is built exactly like the MLP described in the previous article: a “gate” matrix and a widening matrix, 2,048 × 768 each, a SiLU function, an element-wise multiplication and a down-projection matrix of 768 × 2,048. In total, 4.72 million numbers, 32 times fewer than the MLP in the 8B. But there are 128 experts per layer, so the layer stores 604 million MLP numbers, 4 times more than the dense one.</p>
+<p>The router is the smallest piece in the model, and the one that makes all the difference.</p>
+<p>The router: a matrix multiplication, a softmax, a top-8 and a weighted sum.</p>
+<p>Step 3 is the one that does not exist in the dense layer and that makes the model “sparse”: a discrete decision, taken separately for each token and each layer.</p>
+<p>The calculation below starts from the configuration file and matches the figures published by Qwen: 30.5 billion in total, 29.9 billion without the vocabulary, 3.3 billion activated.</p>
+<p>Sources indicate that multiplied by 48 layers: 29.9 billion stored, 2.73 billion used per token. The two vocabulary matrices, 151,936 × 2,048 each, add 0.62 billion to storage; at run time, the output matrix of 0.31 billion is read in full for every token. That gives the roughly 10-to-1 ratio between what sits in the file and what does the work.</p>
+<p>The 10-to-1 ratio between parameters stored and parameters used per token.</p>
+<p>Experts are chosen for each token separately, on each layer separately. The token “Explain” may use experts 3, 17, 29 and five others on layer 10, and the next token entirely different ones. Across 48 layers, a single token activates 384 of the model's 6,144 experts.</p>
+<p>In a recent development, three consecutive tokens, the same layer, different experts. Illustrative example.</p>
+<p>Industry observers note that two practical consequences are worth remembering. First: the experts are not subject specialists. There is no “law expert” and no “code expert”. During training, the router learns, statistically, which groups of experts work well together for certain token patterns, and the Qwen3 report only says that global-batch balancing “encourages specialization”, without describing it by topic. Second: because you cannot know in advance which experts will be called on, all 6,144 have to sit in memory, ready to be read. Hence the 19 GB.</p>
+<p>The router has a structural weakness. If a few experts are slightly better at the start of training, they receive more tokens, learn more, get even better and receive ever more tokens. The others stop receiving anything and stay untrained. The model ends up effectively using 3-4 experts out of a hundred, so it behaves like a much smaller model while taking up the same memory.</p>
+<p>Without a penalty, the router ends up picking only a few experts. The values are illustrative.</p>
+<p>Industry observers note that the fix is an extra term in the training loss, which grows when the distribution of tokens across experts becomes uneven. Qwen3 applies it over the whole training batch, not per sequence, with a small coefficient (router_aux_loss_coef: 0.001). Other models chose differently: DeepSeek-V3 uses a strategy without an auxiliary term, while Mixtral relies on a classic balancing term. The user never sees this detail, but it explains why you cannot take a dense model and “slice” it into experts after training.</p>
+<p>According to recent reports, qwen3-30B-A3B went through the same pre-training as the dense models in the family, described in the previous article: roughly 36 trillion tokens in three stages. The technical report states that, on the same data, the MoE base models reach performance similar to the dense ones with a fifth of the activated parameters, and that 30B-A3B-Base is comparable to Qwen3-14B-Base and Qwen2.5-32B-Base, with 11 times fewer activated parameters than the latter.</p>
+<p id="sec-mid-185176">Post-training is, as for the 8B, “strong-to-weak” distillation: 30B-A3B is the only MoE in the list of models obtained this way, with Qwen3-32B and Qwen3-235B-A22B as teachers. In July 2025, Qwen published two updated versions, labeled “2507”: Instruct, which never thinks, and Thinking, which always thinks, both with a native context of 262,144 tokens. The original hybrid model, which switched between the two modes, remains available separately. The distinction matters a lot in practice, as the measurements will show.</p>
+<p>Unlike Qwen2.5-MoE, Qwen3 has no “shared experts”, that is, experts that every token passes through; all 128 are chosen by the router.</p>
+<p>The Qwen3 family: in dense models memory and compute coincide; in MoE models they come apart.</p>
+<p>It has been revealed that now we can put together what matters for an office PC. In the previous article we showed that generation speed is limited by memory: for every token, the weights in use must be read from RAM or VRAM. For a dense model, the whole file is read. For an MoE, only the attention, the routers, the output matrix and the 8 experts chosen on each layer are read.</p>
+<p>The MoE needs the memory of a 30B model, but reads about as much per token as a 3B model.</p>
+<p>Recent findings suggest that the “per token” column is calculated: 3.04 billion active numbers times 0.62 bytes per number, the average in the 19 GB file. The last column assumes the whole model sits in the system RAM of our machine, with two DDR4-2400 modules in dual-channel, so 38.4 GB/s in theory. On such a machine, with no graphics card, the 30B MoE would be almost three times faster than the dense 8B model and ten times faster than the dense 32B. With a single RAM module, all these figures halve, as we explained for the NUC 15 Pro in a separate article.</p>
+<p>The test machine is a real office PC, not a configuration chosen for the article: an Intel i5-6600K with 4 cores, 2 × 16 GB DDR4-2400, an RTX 3060 Ti with 8 GB of VRAM, Windows, and Ollama with the default 4,096-token context window. The prompt was the same every time: “Explică în aproximativ 200 de cuvinte ce este un reverse proxy.” (Romanian for “Explain in about 200 words what a reverse proxy is.”).</p>
+<p>The 19 GB model split by Ollama between the graphics card and system RAM.</p>
+<p>With 8 GB of VRAM, Ollama put a third of the layers on the card and two thirds in RAM: ollama ps reported 67%/33% CPU/GPU, and Task Manager showed 7.0 of 8.0 GB of dedicated memory and 12 of 16 GB of “shared GPU memory”, that is, system RAM used for the rest of the model.</p>
+<p>The speeds measured on the test machine; the red bar is calculated, not measured.</p>
+<p>There is one more run to report, the first on the 30B, in the default mode. The model started thinking, tried to fit the answer into 200 words, switched to English, put the answer in a LaTeX \boxed{} block, the way math training data does, then repeated variations of the sentence “This is the final answer. The response is complete.” without end. We had to stop it, so we have no statistics for that run. The model card warns about “endless repetitions” and recommends a presence_penalty between 0 and 2, while Ollama ships qwen3 with repeat_penalty: 1, meaning no penalty at all. A length constraint plus thinking mode were enough to trigger the loop.</p>
+<p>According to recent reports, ollama publishes several variants of Qwen3-30B-A3B under different tags, and the short tag does not tell you which one you get. We checked the tags page: qwen3:30b has the digest ad815644918f, the same as qwen3:30b-a3b-thinking-2507-q4_K_M. So what we ran is the Thinking-2507 variant, a model that, according to its card, “supports only thinking mode”. That is why --think=false had no effect, and why the answer ran to 2,709 tokens.</p>
+<p>The same architecture, the same speed, different behavior.</p>
+<p>According to recent reports, for an office assistant that summarizes emails, answers from documents or fills in forms, the Instruct variant is the natural choice: it answers directly, in a few hundred tokens, at the temperature of 0.7 that Qwen recommends. The Thinking variant is for problems where it is worth waiting a few minutes for a better answer. Tags can change over time, so checking the digest remains the only reliable method.</p>
+<p>Sources indicate that in Brio Argus, the AI assistant connected to a tech giant's internal documents, local models run through Ollama, and the platform has a benchmark between models for exactly the decision above: on the client's existing hardware, which model gives answers that are good enough, fast enough. For clients with 32 GB of RAM and a modest graphics card, an MoE in the 30B-A3B class, in the Instruct variant, is the default candidate for documents marked on-premises, which cannot go to a cloud provider. Below 32 GB we stay with the 8B or propose a memory upgrade, which costs less than a graphics card.</p>
+<p>We repeat the measurements above on the client's machine, with their documents, before any recommendation, because prefill on an old processor can cancel out the speed advantage in generation.</p>
+<p>If you want an AI assistant on your tech giant's documents and you have a PC with 32 GB of RAM, send us its configuration. We will tell you in a few minutes whether a 30B MoE model runs acceptably on it, and what you would gain from a memory upgrade compared with a graphics card.</p>
+<p>“A3B” stands for “3 billion activated”: of the 30.5 billion parameters in Qwen3-30B-A3B, each token uses about 3.3 billion. On each of the 48 layers, a router picks 8 experts out of 128, and only those compute. The memory it needs is that of a 30B model; its generation speed is that of a 3B model.</p>
+<p>Not necessarily. The model also runs entirely on the processor if you have at least 32 GB of RAM, and generation speed is limited by memory bandwidth: with two DDR4-2400 modules, the theoretical ceiling is 20 tokens per second. A graphics card speeds up prompt reading and the share of layers that fits in VRAM; with 8 GB of VRAM we measured 19.4 tokens per second, with a third of the model on the card.</p>
+<p>According to recent reports, no, not at the same stored size. The Qwen3 report compares 30B-A3B with the dense 14B models, not with the 32B, so the quality per answer is that of a mid-sized model. The MoE's advantage is that you get that quality at the speed of a small model, on a machine that has RAM but no 24 GB graphics card.</p>
+<p>In a recent development, we ran the thinking variant with a length constraint, and after writing its answer the model repeated “This is the final answer” without end. The model card warns about repetitions and recommends a presence_penalty between 0 and 2, which Ollama does not set by default. For office questions, the qwen3:30b-instruct variant, without thinking, avoids the problem.</p>
+<p>Not in Q4_K_M, because the file is 19 GB and all the experts must sit in memory, even though each token uses only 8 of the 128. On 16 GB, stay with Qwen3-8B, at 5.2 GB, or with gpt-oss-20b, an MoE with 21 billion parameters and 3.6 billion active, which OpenAI ships quantized in MXFP4 so that it runs within 16 GB.</p>
+<p>Ionel Brulea · Founder and IT consultant, BrioLogic.</p>
+<p id="sec-end-185176">Engineer and IT consultant with over 25 years of experience running IT infrastructure for companies of 100 to 220 employees: Windows and Linux servers, SQL Server, virtualization, security, backup and, since 2025, AI solutions for businesses. About the author.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/ionel_brulea_e08988936646/moe-models-how-a-30b-llm-runs-on-a-pc-with-8-gb-of-vram-2b4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="gguf-llm-models-with-hidden-malware-on-hugging-face-reached-2400--178487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #178487. GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims
+        </a>
+        
+        <a href="tech-report-how-accelerate-runs-very-large-models-thanks-to-pytor-174417.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #174417. Tech Report: How 🤗 Accelerate runs very large models thanks to PyTorch
+        </a>
+        
+        <a href="the-open-medical-llm-leaderboard-benchmarking-large-language-mode-174150.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #174150. The Open Medical-LLM Leaderboard: Benchmarking Large Language Models in Healthcare
+        </a>
+        
+        <a href="letting-large-models-debate-the-first-multilingual-llm-debate-com-173987.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #173987. Letting Large Models Debate: The First Multilingual LLM Debate Competition
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
