@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Mid-conversation system reminders with Claude in a React chat: the AI SDK fix that keeps them in place</title>
+    <meta name="description" content="By the Cuelark Team. Sources: AI SDK release notes, PR and docs, and Anthropic's API docs, checked 29 November 2026. We didn't call Claude: everything ran ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/latest-update-mid-conversation-system-reminders-with-claude-in-a--196348.html">
+    <meta property="og:title" content="Latest Update: Mid-conversation system reminders with Claude in a React chat: the AI SDK fix that keeps them in place">
+    <meta property="og:description" content="By the Cuelark Team. Sources: AI SDK release notes, PR and docs, and Anthropic's API docs, checked 29 November 2026. We didn't call Claude: everything ran ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnu1st3e5ym1zfwgyafle.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/latest-update-mid-conversation-system-reminders-with-claude-in-a--196348.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Mid-conversation system reminders with Claude in a React chat: the AI SDK fix that keeps them i", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnu1st3e5ym1zfwgyafle.png"], "datePublished": "2026-11-29T04:50:21", "dateModified": "2026-11-29T04:51:23.231368", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/latest-update-mid-conversation-system-reminders-with-claude-in-a--196348.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Mid-conversation system reminders with Claude in a React chat: the AI SDK fix that keeps them in place</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 29 Nov 2026 &bull; ⏱️ 2 min read (422 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources: AI SDK release notes, PR and docs, and Anthropic's API docs, checked 29 November 2026.</li><li style='margin-bottom:6px;'>Recent findings suggest that claude can take a role: "system" message in the middle of messages.</li><li style='margin-bottom:6px;'>The AI SDK supports this with allowSystemInMessages: true, but until this week one common case misbehaved.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-196348"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-196348"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-196348"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Latest Update: Mid-conversation system reminders with Claude in a React chat: the AI SDK fix that keeps them in place" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnu1st3e5ym1zfwgyafle.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-196348">By the Cuelark Team. Sources: AI SDK release notes, PR and docs, and Anthropic's API docs, checked 29 November 2026. We didn't call Claude: everything ran against a fake Anthropic endpoint on ai@7.0.184 with @ai-sdk/anthropic@4.0.111 (and 4.0.110 for comparison), so it highlights the request your app sends, not model output.</p>
+<p>Recent findings suggest that claude can take a role: "system" message in the middle of messages. Prompt caching hashes tools, then system, then messages, and a hit needs that prefix to match byte for byte. Edit the top-level system mid-chat and you lose the cache for everything after it. Append a system message where the new rule applies and the cached prefix stays the same.</p>
+<p>The AI SDK supports this with allowSystemInMessages: true, but until this week one common case misbehaved.</p>
+<p>The patch (November 27 UTC) fixes two cases that silently drop a cache breakpoint:.</p>
+<p>The fix adds providerOptions.anthropic.midConversationSystemMessages (default false). When true, a later system message stays where you put it. A tool-changes-only message now puts its cacheControl on its last tool change.</p>
+<p>Anthropic lists mid-conversation system messages for Claude Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 5, Opus 4.8, Sonnet 5.5 and Haiku 5.5. Claude Sonnet 5 doesn't. Only enable the option for listed models.</p>
+<p id="sec-mid-196348">Same history through both versions: user, assistant, user, then a system reminder with cacheControl.</p>
+<p>For the tool case, a system message containing only toolChanges: [{ type: 'tool_addition', toolName: 'exportPdf' }] plus cacheControl. had no breakpoint on 4.0.110. On 4.0.111 it sent {"type":"tool_addition","tool":{"type":"tool_reference","name":"exportPdf"},"cache_control":{"type":"ephemeral"}}.</p>
+<p>Sources indicate that A reminder must sit in the same position on every request, or the prefix stops matching. useChat UI messages don't include system messages, so we store the reminder as metadata on its user message and rebuild it on the server each turn.</p>
+<p>On the client, a composer checkbox attaches the reminder:.</p>
+<p>Industry observers note that we called this handler twice against a fake streaming endpoint, like two useChat turns. On 4.0.111, turn 1 sent user &gt; system with the breakpoint on the reminder; turn 2 sent user &gt; system &gt; assistant &gt; user with the breakpoint on the newest user message. Ignoring cache_control, turn 1's messages were an exact prefix of turn 2's, and both streamed back through toUIMessageStreamResponse. On 4.0.110 the reminder moved into top-level system, which also changes its meaning: it now applies to the whole chat, earlier turns included.</p>
+<p id="sec-end-196348">To skip building the chat UI, Cuelark UI has shadcn-style chat components that fit this setup.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/cuelark/mid-conversation-system-reminders-with-claude-in-a-react-chat-the-ai-sdk-fix-that-keeps-them-in-4j73" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="activision-patents-ai-voice-system-that-learns-from-in-game-chat--190583.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #190583. Activision patents AI voice system that learns from in-game chat and creates audio for NPCs who can even speak in place of you
+        </a>
+        
+        <a href="social-media-13-studies-reveal-the-real-harms-and-how-to-fix-them-196230.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #196230. Social Media: 13 Studies Reveal The Real Harms And How To Fix Them (P)
+        </a>
+        
+        <a href="industry-news-the-bivo-trio-mini-keeps-finding-a-place-on-our-bik-195698.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #195698. Industry News: The Bivo Trio Mini Keeps Finding a Place on Our Bikes When the Temperatures Begin to Dip—Here’s Why
+        </a>
+        
+        <a href="industry-news-6-common-resume-mistakes-and-how-to-fix-them-193820.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #193820. Industry News: 6 common resume mistakes and how to fix them
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

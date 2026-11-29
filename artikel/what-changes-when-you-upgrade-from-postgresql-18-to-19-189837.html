@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Changes When You Upgrade from PostgreSQL 18 to 19</title>
+    <meta name="description" content="Recent findings suggest that postgreSQL 19 came out on November 19. If youâre already running 18, the real question isnât whatâs in the release annou">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/what-changes-when-you-upgrade-from-postgresql-18-to-19-189837.html">
+    <meta property="og:title" content="What Changes When You Upgrade from PostgreSQL 18 to 19">
+    <meta property="og:description" content="Recent findings suggest that postgreSQL 19 came out on November 19. If youâre already running 18, the real question isnât whatâs in the release annou">
+    <meta property="og:image" content="https://rishigoomar.com/images/logo.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/what-changes-when-you-upgrade-from-postgresql-18-to-19-189837.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "What Changes When You Upgrade from PostgreSQL 18 to 19", "image": ["https://rishigoomar.com/images/logo.png"], "datePublished": "2026-11-26T18:20:16.520Z", "dateModified": "2026-11-29T04:46:12.680956", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/what-changes-when-you-upgrade-from-postgresql-18-to-19-189837.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>What Changes When You Upgrade from PostgreSQL 18 to 19</h1>
+        <div class="meta-line">🌐 Source: <strong>Rishigoomar</strong> &bull; 📅 26 Nov 2026 &bull; ⏱️ 8 min read (1670 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that postgreSQL 19 came out on November 19.</li><li style='margin-bottom:6px;'>Sources indicate that I spun up PostgreSQL 18.6 and 19.0 side by side to try out the upgrades Iâd care about most on a real app.</li><li style='margin-bottom:6px;'>Recent findings suggest that I started by timing two common patterns against the exact same data on PostgreSQL 18.6 and 19.0.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-189837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-189837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-189837"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="What Changes When You Upgrade from PostgreSQL 18 to 19" loading="lazy" src="https://rishigoomar.com/images/logo.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-189837">Recent findings suggest that postgreSQL 19 came out on November 19. If youâre already running 18, the real question isnât whatâs in the release announcement, itâs which changes youâll actually feel in day-to-day work.</p>
+<p>Sources indicate that I spun up PostgreSQL 18.6 and 19.0 side by side to try out the upgrades Iâd care about most on a real app. I wanted to see whether batch inserts into tables with foreign keys get noticeably faster without changing any SQL, how much of a pg_repack maintenance job 19âs fresh native command can replace, and how well a few quality-of-life additions hold up in practice.</p>
+<p>Recent findings suggest that I started by timing two common patterns against the exact same data on PostgreSQL 18.6 and 19.0. One inserts 100,000 rows into a table with a foreign key, and the other finds missing IDs using NOT IN. Here are the median execution times across seven runs (full environment details are at the bottom of the post):.</p>
+<p>If youâve ever run a bulk import into a table with foreign keys, youâve probably noticed how much slower it is than writing to a plain table. To isolate that difference, I inserted 100,000 child rows in one statement, where each row pointed to a different parent by primary key, and compared it against an identical table without the foreign key.</p>
+<p>Recent findings suggest that total insert time dropped from 202.0 ms on 18.6 down to 119.0 ms on 19.0. If you subtract the no-foreign-key baseline (about 47 ms on 18.6 and 45 ms on 19.0), the extra overhead of the foreign-key check itself fell roughly in half, from around 155 ms to 74 ms. Thatâs an estimate of the added constraint cost rather than a direct timer inside the check, and in my test the parent keys were already warm in memory and inserted in order. I didnât test what happens when PostgreSQL has to read those parent keys off disk.</p>
+<p>In a recent development, under the hood, PostgreSQL 19 can check the parentâs unique index directly for this kind of insert. That shortcut doesnât apply to partitioned parents or range-based temporal foreign keys. Deleting a parent row is also a different story, since PostgreSQL still has to find any matching children, which is why it still pays to index the childâs foreign key.</p>
+<p>When you want to find rows in one table that donât exist in another, NOT IN is usually the first query that comes to mind. For years, PostgreSQL folks have had to rewrite those queries as NOT EXISTS to avoid a slower blueprint. I tested the original NOT IN form by counting IDs from a 500,000-row table that were missing from a 250,000-row table.</p>
+<p>Both versions returned the same 250,000 missing IDs, but they got there differently. PostgreSQL 18 ran a sequential scan and checked each row against a hashed subplan filter. PostgreSQL 19 turned the query into a Hash Anti Join, which is the same faster join strategy 18 already chose when you wrote NOT EXISTS instead.</p>
+<p>Say you run a cleanup job and delete six months of old events. Ordinary VACUUM marks that space as reusable for future rows, and a lot of the time thatâs all you need. If you actually want the disk space back, VACUUM FULL rewrites the table, but it blocks readers and writers until it finishes. On 18, getting an online rewrite meant setting up pg_repack, which required installing both the server extension and a matching client binary.</p>
+<p>In a recent development, on 19, you can run `REPACK (CONCURRENTLY) events;` directly in SQL while reads and writes keep flowing. It works on any normal (logged) table that has a primary key or another index configured as its replica identity. If events is partitioned, point it at an eligible leaf partition rather than the parent table. You also need to run it outside a transaction block and leave enough free disk space for at least one extra copy of the table and its indexes.</p>
+<p>To see it in action, I deleted most of a test table so 2,353 rows were left scattered across it, then ran REPACK (CONCURRENTLY, VERBOSE, ANALYZE) repack_demo and checked the total size before and after.</p>
+<p>Industry observers note that the table and its indexes shrank by more than half, from 1,504 kB (about 1.5 MB) down to 656 kB, with all 2,353 rows intact. That confirms the space reclamation, though it doesnât tell you how long writers would wait for the final swap on a busy production database.</p>
+<p>Industry observers note that thereâs still at least one good reason to keep `pg_repack --tablespace` around. If you want to move a busy table onto another tablespace while keeping it online, pg_repack can move the table as it rewrites it. PostgreSQL 19âs REPACK leaves the table where it is. If you have a maintenance window, `ALTER TABLE events SET TABLESPACE archive` will move the table natively, though reads and writes have to wait for the move to finish and indexes stay behind unless you move them separately.</p>
+<p>In a recent development, if youâve ever stared at a slow query proposal and wondered what would happen if PostgreSQL scanned a table differently or joined tables in another order, on 18 you usually reached for an extension like pg_hint_plan. PostgreSQL 19 ships a built-in module called `pg_plan_advice` that lets you inspect the plannerâs decisions and nudge them during debugging.</p>
+<p>You can load it for a single session and ask EXPLAIN to print the advice that describes its current blueprint.</p>
+<p id="sec-mid-189837">Right below the normal query initiative, PostgreSQL 19.0 printed this summary of the choices it made.</p>
+<p>Industry observers note that the line that jumps out here is BITMAP_HEAP_SCAN(f), which tells you PostgreSQL used the index on dim_id to find the matching rows in join_fact. If you want to test what happens when it scans the whole table instead, pass 'SEQ_SCAN(f)' into pg_plan_advice.advice and run EXPLAIN again.</p>
+<p>Hereâs the part of the proposal that changed.</p>
+<p>In a recent development, you can tell immediately that PostgreSQL followed the nudge because the node switched to Seq Scan on join_fact f and the advice block marked it /* matched */. From there, youâd time the query with and without the advice to see whether the alternate plan actually helps.</p>
+<p>According to recent reports, LOAD is all you need to experiment in one session. Once you find advice that fixes a real bottleneck and want to apply it in production without editing application code, PostgreSQL 19 also includes `pg_stash_advice` to attach advice by query ID. Load it in the sessions running that query, or add it to shared_preload_libraries (which requires a restart) to cover every session. Newly introduced advice kicks in the next time PostgreSQL prepares the query, so it wonât alter already-cached plans and it doesnât read pg_hint_plan comment syntax.</p>
+<p>Sources indicate that A pattern I run into all the time is inserting a record if it doesnât exist yet, or getting the existing ID back if itâs already there (Rails even has `create_or_find_by` for this). On PostgreSQL 18, INSERT ... RETURNING id works for brand-upcoming rows, but ON CONFLICT DO NOTHING RETURNING id gives you nothing back when a row already exists. You end up running a second SELECT just to fetch the ID.</p>
+<p>On 19, `ON CONFLICT DO SELECT` handles both paths in one round-trip.</p>
+<p>According to recent reports, run that statement a second time with the same slug and you get the existing ID right back without writing a dummy enhancement to the row. If your app needs more columns for the response, you can ask for them directly with RETURNING id, slug. One small thing to keep in mind is that PostgreSQL still pulls the next ID from the sequence before checking for a conflict, so your IDs can end up with gaps.</p>
+<p>Once that insert returns an ID on your primary database, thereâs another classic snag if the very next request tries to look up that article on a read replica. Because replication happens asynchronously, the replica might not have replayed the write yet, so the row looks missing.</p>
+<p>According to recent reports, if you can, the simplest fix is still to send that follow-up read to the primary. When you do need to use a replica, PostgreSQL 19 adds `WAIT FOR LSN`, which lets a replica pause until it has replayed up to a specific write-ahead log position (LSN).</p>
+<p>After committing the write on the primary, grab its current log position.</p>
+<p>Then pass that LSN to the replica before you run your SELECT.</p>
+<p>I tested this against a physical standby with replay paused on purpose. Right after the insert, the row wasnât visible on the replica and WAIT FOR LSN returned timeout. As soon as I resumed replay, the wait returned success and the article highlighted up immediately. In production, only read from that replica when the wait returns success. If it returns timeout, fall back to the primary, and if it returns not in recovery, check which server is actually the primary before retrying.</p>
+<p>If youâre thinking about upgrading, start with a restored copy of your database and read through the migration notes. Hereâs the short checklist Iâd run through before booking a maintenance window:.</p>
+<p>Recent findings suggest that if foreign-key checks are slowing down a major import, try that workload on a restored copy running 19 to see how much time you actually get back. If native REPACK could retire a pg_repack cron job, test how long writers wait during the swap under realistic traffic. PostgreSQL 18 receives fixes through November 2030, so thereâs no rush. If none of these changes solve a pain point you have today, Iâd stay current on 18 until youâve had time to test 19 against your own workload.</p>
+<p id="sec-end-189837">All of the numbers and outputs above came from disposable Docker containers running PostgreSQL 18.6 and 19.0 on the same Apple Silicon machine. These settings kept the comparison consistent rather than mirroring a production server:.</p>
+<p style="margin-top: 25px;">
+<a href="https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="chromecast-with-google-tv-gets-first-upgrade-of-2026-u-wide-rollo-196621.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #196621. Chromecast with Google TV gets first upgrade of 2026 [U: Wide rollout]
+        </a>
+        
+        <a href="grab-a-upcoming-secretlab-gaming-chair-or-desk-to-upgrade-your-se-196614.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #196614. Grab a upcoming Secretlab gaming chair or desk to upgrade your setup in its Black Friday sale with up to $537 off
+        </a>
+        
+        <a href="how-to-add-idempotency-keys-to-a-nodejs-api-with-postgresql-196495.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #196495. How to Add Idempotency Keys to a Node.js API with PostgreSQL
+        </a>
+        
+        <a href="reading-10-ways-it-changes-your-brain-and-mental-health-m-196314.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #196314. Reading: 10+ Ways It Changes Your Brain And Mental Health (M)
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
