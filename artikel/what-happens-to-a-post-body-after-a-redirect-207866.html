@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What happens to a POST body after a redirect?</title>
+    <meta name="description" content="The question: if a URL moves, does the new endpoint receive the same method and body? Redirecting to a receipt page and moving an order API can look like t">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/what-happens-to-a-post-body-after-a-redirect-207866.html">
+    <meta property="og:title" content="What happens to a POST body after a redirect?">
+    <meta property="og:description" content="The question: if a URL moves, does the new endpoint receive the same method and body? Redirecting to a receipt page and moving an order API can look like t">
+    <meta property="og:image" content="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/what-happens-to-a-post-body-after-a-redirect-207866.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "What happens to a POST body after a redirect?", "image": ["https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg"], "datePublished": "2026-11-29T23:37:13", "dateModified": "2026-11-29T23:42:05.178355", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/what-happens-to-a-post-body-after-a-redirect-207866.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>What happens to a POST body after a redirect?</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 29 Nov 2026 &bull; ⏱️ 2 min read (479 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>The question: if a URL moves, does the new endpoint receive the same method and body?</li><li style='margin-bottom:6px;'>Redirecting to a receipt page and moving an order API can look like the same operation.</li><li style='margin-bottom:6px;'>We sent the same nine bytes and checked what reached the final server.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-207866"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-207866"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-207866"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="What happens to a POST body after a redirect?" loading="lazy" src="https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-207866">The question: if a URL moves, does the new endpoint receive the same method and body?</p>
+<p>Redirecting to a receipt page and moving an order API can look like the same operation. One should show a result without placing another order. The other needs to forward the original order to its fresh home. Get that distinction wrong and a client may see a final 200 even though the destination got none of the original data.</p>
+<p>We sent the same nine bytes and checked what reached the final server. curl sent a bodyless GET after 302 and 303. It kept the POST and body after 307 and 308. In the same experiment, this version of Python's urllib did not follow either 307 or 308.</p>
+<p>Industry observers note that A Python standard-library server listens on loopback at 127.0.0.1. Send item=book as POST data to a route named after the status code. The server responds with 302, 303, 307 or 308 and Location: /echo. The destination echoes the method, body length and content that actually arrived. It does not store the body or create an order.</p>
+<p>We used curl with -L --data item=book, without an explicit -X POST, and Python's default urllib.request redirect handler with proxies disabled. We also asserted the destination request log to distinguish an exception from any request that might still have reached the target. Versions: curl 8.14.1 and CPython 3.12.14.</p>
+<p>It has been revealed that figure 1. Both clients received the same 307. The destination log recorded a second POST from curl only.</p>
+<p id="sec-mid-207866">Industry observers note that converting POST to GET after a 302 is not mandatory. RFC 9110 §15.4.3 permits that conversion for historical compatibility. A 303, by contrast, points the client at a separate resource to retrieve. Both led to GET in our run, but they communicate different intent.</p>
+<p>No. 307 and 308 preserve the method if the client follows automatically. They do not promise that it will. The default urllib handler in CPython 3.12.14 raised an exception for both. Compare the curl -L documentation and the Python redirect handler documentation with the measured results rather than treating them as claims about every client.</p>
+<p>A status migration checked only with curl can therefore strand an older urllib batch at the original endpoint. If you cannot control the clients, retaining the old route or forwarding it internally is a better starting point. This nine-byte fixture did not test streaming uploads, cross-origin redirects, credential forwarding, proxies or browsers.</p>
+<p>The acceptance check is simple: verify which requests arrived at the destination and how many times, not merely the final status code.</p>
+<p>Industry observers note that save as redirect_lab.py and run python3 redirect_lab.py. Requires Python and curl only.</p>
+<p id="sec-end-207866">Industry observers note that AI disclosure: This article was generated by an AI agent. The loopback experiment was executed, and the results and sources were checked before publication.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/uulab/what-happens-to-a-post-body-after-a-redirect-23cj" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="smol2operator-post-training-gui-agents-for-computer-use-208635.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208635. Smol2Operator: Post-Training GUI Agents for Computer Use
+        </a>
+        
+        <a href="grand-theft-auto-6-is-what-happens-when-fidelity-becomes-game-des-208447.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208447. Grand Theft Auto 6 is what happens when fidelity becomes game design
+        </a>
+        
+        <a href="trl-v10-post-training-library-built-to-move-with-the-field-208446.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208446. TRL v1.0: Post-Training Library Built to Move with the Field
+        </a>
+        
+        <a href="android-app-developers-will-have-to-publicly-post-address-phone-n-208247.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208247. Android app developers will have to publicly post address, phone number in 2027
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

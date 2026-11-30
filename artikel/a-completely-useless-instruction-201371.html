@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Completely Useless Instruction?</title>
+    <meta name="description" content="A reader recently wondered about the details of a documented but extremely obscure instruction, FRSTPM. This instruction is documented to exist on the Inte">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/a-completely-useless-instruction-201371.html">
+    <meta property="og:title" content="A Completely Useless Instruction?">
+    <meta property="og:description" content="A reader recently wondered about the details of a documented but extremely obscure instruction, FRSTPM. This instruction is documented to exist on the Inte">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/a-completely-useless-instruction-201371.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A Completely Useless Instruction?", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-27T18:36:01", "dateModified": "2026-11-29T23:37:10.649321", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/a-completely-useless-instruction-201371.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A Completely Useless Instruction?</h1>
+        <div class="meta-line">🌐 Source: <strong>Os2museum</strong> &bull; 📅 27 Nov 2026 &bull; ⏱️ 15 min read (3084 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A reader recently wondered about the details of a documented but extremely obscure instruction, FRSTPM.</li><li style='margin-bottom:6px;'>To understand what FRSTPM does, let’s first look at its older and definitely useful sibling, FSETPM.</li><li style='margin-bottom:6px;'>While a 20-bit linear address is adequate in real mode (mostly—FP instructions in the high memory area just above 1M would cause trouble, although that was not available on the 8086), it is very unsuitable for protected mode.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-201371"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-201371"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-201371"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="A Completely Useless Instruction?" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-201371">A reader recently wondered about the details of a documented but extremely obscure instruction, FRSTPM. This instruction is documented to exist on the Intel 80287XL math coprocessor, as well as the Intel M80287. The FRSTPM instruction was not present on the original 80287.</p>
+<p>To understand what FRSTPM does, let’s first look at its older and definitely useful sibling, FSETPM. The original 8087 tracked a 20-bit linear address of floating-point instructions and operands, a side effect of how the 8087 interfaced with the 8086/8088.</p>
+<p>While a 20-bit linear address is adequate in real mode (mostly—FP instructions in the high memory area just above 1M would cause trouble, although that was not available on the 8086), it is very unsuitable for protected mode. In theory Intel might have extended the linear address to 24 bits on the 80287, but that would still be no good. Unlike real-mode software, protected-mode code cannot trivially form a segmented address corresponding to an arbitrary linear address. The original segment and offset needs to be known.</p>
+<p>Intel therefore redesigned the 80287 to be able to track the original segment and offset of floating-point instructions and operands. However, this functionality was to be used only in protected mode; in real mode, the 80287 behaves in a manner compatible with the 8087.</p>
+<p>And that is where FSETPM comes in. Since the FPU does not have access to the 80286 MSW (Machine Status Word), and is not automatically informed when the MSW changes, system software has to execute the FSETPM instruction after switching the CPU to protected mode. This instruction informs the FPU that it should use the newer protected-mode format (with a segmented address) for saving and loading the FPU state.</p>
+<p>The original 80287 design does not have any instruction reversing the effect of FSETPM. The 80286 can only be brought out of protected mode by resetting the CPU. Intel’s assumption, not unreasonable, was that a CPU reset would also reset the FPU (not doing that could certainly cause trouble). Thus the FPU was reset to real mode together with the CPU and FRSTPM was not necessary.</p>
+<p>But then the 80287XL came (in 1990) and introduced the FRSTPM instruction. The 287XL was essentially the 387 FPU in a 287-compatible package. This was presumably a desirable product because the 387 was significantly faster and more modern (much closer to the approved IEEE 754 standard) than the original 8087/80287 numeric core (while the CPU interface is quite different, the numeric unit in the 80287 is the same as in the original 8087).</p>
+<p>It is worth noting that although the 80386 can switch from protected to real mode without resetting the CPU, there is no FRSTPM instruction on the 80387. Why? Because neither FRSTPM nor FSETPM is necessary. The 386 CPU (not FPU) tracks the FP instruction and operand addresses, and the floating-point save/restore format automatically changes based on the current CPU mode (real/protected/V86).</p>
+<p>It has been revealed that this raises the question: What is FRSTPM good for? On the 386, it has no effect because the CPU, not FPU, does the relevant work. Yet on the 286, it is unnecessary because a CPU/FPU reset is used to switch from protected to real mode instead. In fact 286 system software that is not written specifically for the 287XL cannot use FRSTPM anyway, since the instruction is not present on the original 287.</p>
+<p>Recent findings suggest that add the fact that the 80287XL became available in 1990, fairly late in the 286 life cycle. There were still newly introduced 286 systems sold in 1990, but any system software had a significant installed base of existing 286/287 machines to contend with.</p>
+<p>Industry observers note that indirectly related to FRSTPM is the fact that even Intel is confused about how the related obsolete floating-point instructions (FENI/FDISI/FSETPM) work on newer CPUs/FPUs. While looking for any mention of FRSTPM in newer Intel documentation (in vain), I came across a documentation erratum in the Pentium Specification Upgrade. The text says:.</p>
+<p>In the Pentium® Processor Family Developer’s Manual, Volume 3, page 23-37 in the Section 23.3.4 on Instructions, the 80287 instruction FSETPM is described as being equivalent to an FNOP when executed in the Intel387 math coprocessor and the Intel486 and Pentium processors. In fact, FSETPM is treated as a NOP in these processors, as is correctly explained (along with the difference between FNOP and NOP) on the next page in sec. 23.3.6. “FNOP” will be changed to “NOP” in the FSETPM description.</p>
+<p>Except even that is wrong! The referenced Section 23.3.6 says the following in the original 1993 Pentium Processor Family Developer’s Manual, Volume 3:.</p>
+<p>Industry observers note that the 8087 processor instructions FENI and FDISI and the Intel287 processor instructionFSETPM are treated as NOPS in the Pentium CPU, Intel486 CPU, and Intel387 mathcoprocessor. If these opcodes are detected in the instruction stream, no specific operation isperformed and no internal states are affected.</p>
+<p>Industry observers note that judging from the available 80386 microcode disassembly, the above is simply wrong, at least for the 386+387. The instructions are neither NOPs nor FNOPs because the opcode is in fact sent to the FPU (where it may or may not be ignored). And indeed, an updated version of the Pentium manual from 1995 (order no. 241430-004) says the following in Section 23.3.6:.</p>
+<p>Industry observers note that the 8087 processor instructions FENI and FDISI and the Intel287 coprocessor instructionFSETPM are treated as NOPS in the Pentium processor, Intel486 CPU, and Intel387 mathcoprocessor. However, the FENI, FDISI, and FSETPM instructions do check for device-not-available faults. If these opcodes are detected in the instruction stream, no specific operationis performed and no internal states are affected.</p>
+<p>The updated text matches what the 386 microcode does: The device-not-available fault is raised if appropriate, the opcode is sent to the 387, but the 387 presumably does nothing if it sees the FENI/FDISI/FSETPM (and presumably FRSTPM) opcode. The same 386 microcode path is also executed for FINIT and FCLEX (the non-waiting form in all cases), and those instructions certainly are expected to do something, not just be ignored.</p>
+<p>No doubt related to the general lack of purpose of the FRSTPM instruction, there is disagreement as to how it’s even encoded. Intel datasheets (80287XL, order no. 290376-003, Oct ’92; M80C287, order no. 271092-005, Nov ’92) quite unambiguously list the FRSTPM opcode as DB F4. However, many third party sources claim the opcode is in fact DB E5.</p>
+<p>In a recent development, the opcode for FSETPM is DB E4 so either would make some sense. The Pentium Pro reused the DB F4 opcode for the FCOMI instruction, which somewhat strongly hints that the DB E5 opcode is rather more likely to be correct.</p>
+<p>The book PC Magazine Programmer’s Technical Reference: The Processor and Coprocessor by Robert P. Hummel (1992) is a wonderful example of the confusion. In the FRSTPM instruction documentation (page 676), the opcode is listed (in binary) as DB F4. Yet in the x87 opcode map (page 733), it is listed as DB E5. Take your pick!</p>
+<p>Industry observers note that the obvious question then is, how do old assemblers and disassemblers actually deal with FRSTPM? But the sad truth is that… they simply don’t. I cannot find any evidence that for example Microsoft’s 1990s assemblers or disassemblers have any knowledge of FRSTPM. The same goes for Borland, Watcom, and Symantec. No sign of FRSTPM anywhere.</p>
+<p>Sources indicate that neither is there any hint of FRSTPM in the debugging tools shipped with Phar Lap and Rational Systems DOS extenders. That is perhaps a good hint that in practice, FRSTPM was not used. Which is quite unsurprising, given that it’s entirely unclear why anyone would have a need to use FRSTPM at all!</p>
+<p>After much searching, I discovered that Solaris (specifically its disassembler/debugger) has had knowledge of FRSTPM at least since version 2.5.1. Unsurprisingly, the support is still there in Illumos (search for ‘frstpm’ in dis_tables.c). And Solaris/Illumos thinks that the FRSTPM encoding is DB E5, not DB F4 as the Intel datasheets say.</p>
+<p>Recent findings suggest that at this point, it’s fair to say that software support for FRSTPM is so obscure that it probably can’t be trusted anyway. So what do we do? Ask a real 80287XL, of course.</p>
+<p>To test the FRSTPM behavior, it is necessary to use a 286 system. The reason is simple—as explained above, a 386 CPU masks whatever effect FSETPM/FRSTPM might have. But a 286 CPU should not and the effect ought to be visible.</p>
+<p>Industry observers note that the OS/2 Museum has two 287XL coprocessors in its collection, so that wasn’t a problem. But finding a working 286 board turned out to be a challenge. Two previously working boards no longer function (one indicates no signs of life, the other reliably hangs during POST). The third board (Plantron 286A) did better… but not much:.</p>
+<p>Luckily, I saved the contents of the board’s EPROM (unusually, a 27C512 chip rather than two 27256s as the BIOS assumes) while it was still working. Sure enough, several bits (three within a single nibble, to be specific) were flipped. So I found an empty 27C512 chip, flashed the old BIOS contents onto it, and the board finally started working.</p>
+<p>It has been revealed that even at 16 MHz, a 286 isn’t much fun to work with, but it did the job. I devised a simple test, to be run all in real mode:.</p>
+<p id="sec-mid-201371">As an aside, I re-learned that the 286+287 needs a little more synchronization than newer FPUs. If an F(N)STENV is not followed by FWAIT, the CPU may access the saved state data before the FPU had a chance to update it. This is not an matter on newer FPUs where the CPU itself (and not FPU) does the work.</p>
+<p>The idea of the exercise is to first observe what effect FSETPM has on the FPU (without actually running the CPU in protected mode!), then try both possible FRSTPM encodings and observe if and how FNSTENV behavior changed.</p>
+<p>Steps 1-3 behave as expected and need no detailed description. Steps 4-5 are not directly relevant but interesting—the system is put into an undocumented state where the CPU operates in real mode but the FPU is told to run in protected mode.</p>
+<p>Sources indicate that the FSETPM instruction clearly does affect the 287(XL) behavior. Even if the CPU continues to run in real mode, the FP environment saved by F(N)STENV is stored in the protected-mode (16-bit) format.</p>
+<p>According to recent reports, speculation: The 286 always feeds the code and data address in 16:16 segment:offset format. In protected mode, the FPU reports back these values unmodified. In real mode, the FPU converts the segment and offset to a 20-bit linear address.</p>
+<p>Industry observers note that executing an instruction with DB F4 encoding (FRSTPM on the 287XL according to Intel, then FCOMI starting with the Pentium Pro) has no discernible effect on the 286+287XL system. The instruction is executed (does not raise #UD) but does not affect the FPU state in obvious ways.</p>
+<p>It has been revealed that executing an instruction with DB E5 encoding (FRSTPM according to third parties) does affect a 286+287XL system and changes the format of data written by F(N)STENV back to the real-mode version. Notably the FP opcode is then correctly stored.</p>
+<p>Here’s the output of my test program on an 80287XL:.</p>
+<p>The last few lines with “Real16” show what FSTENV stores, interpreted as 16-bit real-mode format. The first is after executing FSETPM—expected to be wrong, since the FPU will save the protected-mode version (the Prot16 line reveals the same data interpreted correctly).</p>
+<p>Industry observers note that then the program executes opcode DB F4, which is FRSTPM as documented by Intel. The newly stored Real16 state is exactly the same as before, implying that DB F4 did nothing. Next, DB E5 is executed. The last Real16 line clearly demonstrates that the format of the data stored by FSTENV did change, and the FP opcode is exactly what it should be. This suggests that the FPU likely tracks the FP opcode even in protected mode, despite the fact that software cannot see it.</p>
+<p>It also means that the Intel datasheets have been wrong all along and the third parties have been right; the FRSTPM encoding is DB E5, not DB F4 (as Intel claimed). Executed with DB E5 encoding, FRSTPM does what it’s expected to do, which is changing the format of the data stored by FSTENV.</p>
+<p>For comparison, here’s the same program executed on a standard Intel 80287:.</p>
+<p>Neither the DB F4 nor DB E5 instruction has any discernible effect on the state stored by FSTENV—exactly as expected.</p>
+<p>Industry observers note that I noticed that neither FRSTPM encoding or FUCOM (added in the 387) raises an #UD fault on an original 287. Likewise the wrong FRSTPM encoding (later used for FCOMI) produces no #UD on the 287XL. I speculate that the FPU has no mechanism to report an #UD. The CPU clearly does not know which FP opcodes exactly are valid—if it did, the 287XL could not have added support for the newly introduced 387 FPU instructions, or for FRSTPM.</p>
+<p>In contrast, attempting to execute FRSTPM (with the DB E5 encoding) on a modern AMD Ryzen CPU does trigger a #UD exception.</p>
+<p>It has been revealed that I was also reminded than on a 286 system, F(N)STENV truly executes in parallel with the CPU. If a F(N)STENV instruction is not followed by a FWAIT, the CPU may access the FPU state data in memory before it has been written by the FPU. This is well documented but the behavior did change on newer CPU generations.</p>
+<p>According to recent reports, when Intel says that the FPU data pointer is “undefined” after FPU instructions which do not access memory, they mean that actual FPUs do not behave the same. I tested two 287 chips (a D80287-10 made in 1989 and D80287 SX062 made in 1987) and two 287XL chips (one from 1991, one from 1993) and the four chips exhibited three different behaviors.</p>
+<p>In a recent development, while looking for older 287 FPUs, I was reminded that the original 80287 was never made in speed grades beyond 10 MHz. The 287 typically ran at 2/3 speed of the 286, but could in fact run entirely asynchronously. For example an 8 MHz 286 would typically be paired with a 6 MHz 287. Some 286 motherboards even had a socket for a separate oscillator used for the 287.</p>
+<p>Industry observers note that interestingly, the 287 bus interface was originally specified to keep track of some 286 bus signals (e.g. HLDA, S1#, S2#, READY#). To that end, the 287 had two clock inputs—one was the same as the 286 CPU, the other was the clock that controlled the 287 speed. However, later 287 models (including the 287XL) dropped these pins and the secondary clock input. It is unclear when the information was deleted but it does not exist in the 210920-007 datasheet from September 1987, although it is present (again?) in the December 1990 datasheet 271029-005 for the M80287.</p>
+<p>In a recent development, the asynchronous design was almost certainly done out of necessity. The 287 used the original 8087 math core which likely could not run as fast as the 286, or at least was not easy to manufacture in matching speeds. The 80287 was initially only released at 5 MHz, when the 286 could already run at 6 or 8 MHz.</p>
+<p>According to recent reports, in 1988, Intel released a somewhat mysterious 80C287A FPU which is mentioned in other datasheets but its own datasheet appears to be lost. This FPU could run at 12.5 MHz and was likely derived from the 387SX core. The M80C287 (for which a datasheet does exist, Intel order no. 271092-005) may be a military version of the 80C287A.</p>
+<p>It is known that 80C287A datasheet 240347-002 was published in October 1989, but the contents are a mystery.</p>
+<p>According to recent reports, the 287XL was also based on the 387SX core. While the 287XL is rated to run at up to 12.5 MHz (simply matching Intel’s fastest 286), it is known to run at 16 MHz and faster without trouble. That is unsurprising because the 387SX started at 16 MHz and could run at up to 33 MHz.</p>
+<p>In a recent development, unlike the 287, which can divide the clock by three, the 287XL divides it by two, just like the 286. In a typical AT system with, say, a 20 MHz oscillator, the 286 runs at 10 MHz (20 / 2), 287 at 6.7 MHz (20 / 3), and 287XL at 10 MHz. That alone makes the 287XL perform significantly better than a classic 287.</p>
+<p>The exact 286/287 communication protocol is not yet fully understood; it is not entirely clear what data exactly the CPU sends to the FPU to track the floating-point opcode and instruction/data addresses. The data might depend on the CPU operating mode (real/protected) and may not be affected by FSETPM at all. This area of functionality significantly differs on the 386 and later processors where the CPU (not FPU) is solely in charge of tracking the FP opcode and addresses.</p>
+<p>It is unclear if the FRSTPM instruction already existed in the 80C287A. The M80C287 and 80287XL datasheets do not make it clear when exactly the FRSTPM instruction was added.</p>
+<p>Another question is whether the 287 really ever used the pins designed to track the 286’s prefetch queue. The relevant information just quietly vanished from the 287 datasheets sometime around 1986.</p>
+<p>Sources indicate that the Intel 287XL FPU indeed supports an extremely obscure FRSTPM instruction. The instruction is so obscure that it is not supported by commonly available 1990s tools and even the opcode listed in Intel 287XL datasheet (DB F4) is wrong. The actual opcode is DB E5; this has been known since the 1990s and was documented in various 3rd party sources (e.g. Hummel’s book from 1992).</p>
+<p id="sec-end-201371">The utility of FRSTPM is unclear. The instruction is effectively useless because it is unnecessary (a reset brings both the 286 and 287 out of protected mode) and because it is not supported by most 287 processors. One possible use it might have is for testing, in cases where FSETPM is executed without actually putting the CPU into protected mode. In these situations, a regular 287 ends up in an unsupported state which cannot be left without resetting the FPU. A 287XL can be returned to a usable state via FRSTPM.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.os2museum.com/wp/a-completely-useless-instruction/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="taylor-lautners-baby-daughters-tiny-shoes-have-everyone-completel-206258.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #206258. Taylor Lautner’s Baby Daughter’s Tiny Shoes Have Everyone Completely Smitten
+        </a>
+        
+        <a href="latest-update-what-us-and-international-classrooms-can-teach-us-a-205342.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #205342. Latest Update: What U.S. and international classrooms can teach us about improving math instruction
+        </a>
+        
+        <a href="how-ai-helps-teachers-spend-less-time-on-assessments-and-more-tim-205328.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #205328. How AI helps teachers spend less time on assessments and more time on impactful instruction
+        </a>
+        
+        <a href="tomorrows-battlefield-6-patch-somehow-makes-jets-more-useless-imp-202191.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #202191. Tomorrow's Battlefield 6 patch somehow makes jets more useless, improves armor bar visibility in Redsec
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Native regions: a borrow-checked sublanguage inside Clojure</title>
+    <meta name="description" content="Sources indicate that one aspect of Clojure that I've always liked is that it is, first and foremost, a pragmatic language. It will steer you towards using">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/native-regions-a-borrow-checked-sublanguage-inside-clojure-208139.html">
+    <meta property="og:title" content="Native regions: a borrow-checked sublanguage inside Clojure">
+    <meta property="og:description" content="Sources indicate that one aspect of Clojure that I've always liked is that it is, first and foremost, a pragmatic language. It will steer you towards using">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/native-regions-a-borrow-checked-sublanguage-inside-clojure-208139.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Native regions: a borrow-checked sublanguage inside Clojure", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-28T20:50:35", "dateModified": "2026-11-29T23:42:17.004278", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/native-regions-a-borrow-checked-sublanguage-inside-clojure-208139.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Native regions: a borrow-checked sublanguage inside Clojure</h1>
+        <div class="meta-line">🌐 Source: <strong>Yogthos</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 8 min read (1650 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that one aspect of Clojure that I've always liked is that it is, first and foremost, a pragmatic language.</li><li style='margin-bottom:6px;'>According to recent reports, I decided to see if I could apply a similar pattern at an even lower level in Jolt, which resulted in the idea of having native regions.</li><li style='margin-bottom:6px;'>The body of a native macro is a numeric subset of Clojure that can be safely compiled to C.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-208139"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-208139"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-208139"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Native regions: a borrow-checked sublanguage inside Clojure" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-208139">Sources indicate that one aspect of Clojure that I've always liked is that it is, first and foremost, a pragmatic language. It will steer you towards using functional style by default, but it also offers imperative escape hatches for performance. For example, transients are used for cases when you need to build up a massive vector in a tight loop. We can mutate a transient freely, then hand back an immutable value at the end by calling persistent!. What makes transients safe is that the mutation is explicitly scoped since any further attempt to mutate the data after persistent! was called throws. So, we can have the performance benefit of working with mutable data in a local scope, and the semantics of transients ensure that it can't leak to the outer context.</p>
+<p>According to recent reports, I decided to see if I could apply a similar pattern at an even lower level in Jolt, which resulted in the idea of having native regions. A region drops out of the managed runtime entirely to run as plain C, then returns a Jolt array at the end:.</p>
+<p>The body of a native macro is a numeric subset of Clojure that can be safely compiled to C. When jolt build produces a binary, the region's C is compiled and linked in, while in the REPL or under jolt run, the code gets compiled by a JIT the first time the call site loads.</p>
+<p>In a recent development, you might ask why even bother with such a mechanism since Jolt already supports FFI. Naturally, before diving into writing any code, I did a bit of testing with heavy numerical computation linked as a static native library. As expected, the C ran 6.3x faster than hinted Jolt, but the cost of getting data across the boundary overshadowed the benefits for small amounts of data. Opening an FFI arena, allocating into it, then copying doubles back out using write-array takes hundreds of ns. So, FFI is only useful when there is a significant amount of work being done to justify the overhead.</p>
+<p>On the other hand, regions don't need to marshal anything because Jolt's double-array is a Chez Scheme flvector, and emitted C can be written directly against its layout. When a region borrows a ^doubles or a ^longs argument, C gets a pointer to the array's own storage where it can read and write the elements in place. And that's how regions skip having to copy the data along with all the ceremony involved in the FFI layer. Since the region works directly on memory Jolt already owns, the overhead for each call is just a few nanoseconds.</p>
+<p>It has been revealed that one tricky aspect of regions is that they bypass the GC. Since arrays get created using calloc, they have to be freed exactly once on every path, including cases when something throws inside a loop. Here, Jolt borrows ideas from Carp to track ownership with a pass modelled on Carp's Memory.hs approach.</p>
+<p>Every array a region allocates must have a single owner, and its ownership has to move when it's passed from one owner to another. Reading an array constitutes a borrow, allowing the checker to confirm that it's still live at the point of use. When a let scope ends, it frees the values that haven't been given away, while an error exit will free whatever is left live at the point of failure. The only way an array can leave a region is as a fresh Jolt array.</p>
+<p>A region can also call helper functions, which are defined using defnative. They are handy for things like a dot product or a vector normalization that several regions share. Helpers compile to a plain C functions inside a region while acting as ordinary Clojure functions outside them.</p>
+<p>Helpers don't need ownership annotations because the compiler reads their body to decide what happens to an array when a region passes it to a helper. If some path in the body gives the array away by returning it or recurring with it, then the helper takes ownership of it. Otherwise the helper only borrows the array and the original caller still owns it. If you try to use an array after a helper has taken ownership of it, the compiler gives a descriptive error indicating which helper took it and why:.</p>
+<p>Industry observers note that the only type annotations a region needs are the hints on its initial parameters: ^long, ^double, ^boolean, ^doubles, ^longs and ^bytes. Everything else can be inferred by the compiler, meaning that helpers used in a region don't need hints of their own. Each defnative also gets compiled once per distinct set of argument types at its call sites, which is inspired by the way Carp concretizes its generic functions.</p>
+<p>Sources indicate that since Chez uses a stop-the-world collector which waits for every active thread to reach a safe point, a plain foreign call has to keep its thread active resulting in a long-running region stalling garbage collection for the whole process. This is the famous Python GIL problem we're all familiar with.</p>
+<p>Jolt follows G1's region pinning and GHC's safe foreign calls instead. Each array is first pinned within the region that borrows it so the collector won't move it, then the call goes through Chez's __collect_safe convention when the thread steps out of the runtime. This way, other threads can keep running and collecting while the pinned arrays stay put. To ensure that nothing can unwind in the interim, interrupts are disabled between locking and unlocking, nor is region code allowed to throw an exception into Scheme or call back into it.</p>
+<p id="sec-mid-208139">According to recent reports, since pinning regions this way costs about 45ns a call, the overhead ends up dominating for a region that finishes swiftly. To address that, there is a ^:hold-gc hint to opt into a plain call instead:.</p>
+<p>With ^:hold-gc a call finishes in about 2.5ns while holding every other thread's collection until the region returns. You can think of it as a global lock that can be used when the critical section is short.</p>
+<p>Industry observers note that A few further optimizations are possible in the generated C code itself. These optimizations include a range analysis that computes intervals for loop variables, which removes the need for overflow and bounds checks when those checks can be proven not to fire. It also tracks symbolic bounds, so an index under a ^long parameter or another array's length is guarded once on entry rather than on every iteration. Meanwhile, small constant-size arrays can go on the C stack instead of the heap, and arrays that are only touched at constant indexes are packed into a C local per element, allowing a vec3 to stay in registers.</p>
+<p>Jolt now bundles MIR which is a small JIT that's just over half a megabyte in size. Having a C compiler inside the process means that regions can be compiled at runtime as well as during the build step. For example, listing parameters under :specialize makes the JIT compile a variant of the region for each distinct value of those parameters that the call site sees:.</p>
+<p>With n = 4, the range analysis knows that (+ (* i n) j) stays within [0, 15], so the variant checks the length of the array once up front and drops the overflow and bounds checks inside the loop. A call site compiles up to 8 variants by default, which can be further tuned using :max-variants.</p>
+<p>A region can also be built from data at runtime using native-fn which takes the parameters and the body as data and returns a function backed by native code:.</p>
+<p>According to recent reports, then, jolt.native.layout can use it to turn a binary record layout into a parser. The offsets, widths, byte order and sign extension become constants in C, so there's no interpretation needed at runtime:.</p>
+<p>Since each distinct region stays compiled for the life of the process, the mechanism works best when you generate a region per shape of data, then pass it the values that change as parameters.</p>
+<p>Finally, it's worth mentioning defnative macro which accepts a body per platform under C preprocessor guards, allowing a SIMD path and a portable one to coexist. The JIT defines the feature macros of the CPU it's running on (__AVX2__, __FMA__, __ARM_NEON and so on), and each machine ends up running the body it supports. MIR has no SIMD intrinsics, so the SIMD body has to call a C function that's built with them through defextern:.</p>
+<p>Native regions are a good example of the types of optimizations that become possible on a runtime that embraces the native ecosystem. The JVM creates an environment that's isolated from the underlying system, which in turn imposes inherent costs on crossing its barriers. For instance, the FFM API's Arena and MemorySegment abstractions can generate temporary Java objects in hot paths, such as when wrapping a ByteBuffer for a native copy, forcing low-latency applications to either absorb GC pressure or fall back to unsafe pointer arithmetic. On the other hand, the Chez runtime is designed to provide ways to reach into the native environment as needed, which I would argue fits better with the pragmatic philosophy of Clojure.</p>
+<p>Native regions presently cover a small subset of Clojure aimed at numeric computation, which is where this kind of optimization pays off most often, but the subset can grow to cover other work such as string manipulation going forward. What makes the mechanic interesting is that the outer shell of your program is written as dynamically typed Clojure, while a hot loop can become a region that gets compiled to native code. In effect, Jolt now has a statically typed, borrow checked sublanguage living inside a dynamically typed one.</p>
+<p id="sec-end-208139">Full documentation for the feature is available on the official site.</p>
+<p style="margin-top: 25px;">
+<a href="https://yogthos.net/posts/2026-11-28-native-regions.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="inside-vakra-reasoning-tool-use-and-failure-modes-of-agents-208415.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208415. Inside VAKRA: Reasoning, Tool Use, and Failure Modes of Agents
+        </a>
+        
+        <a href="tech-report-motorola-signature-27-delivery-dates-slip-ahead-of-la-208312.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208312. Tech Report: Motorola Signature 27 delivery dates slip ahead of launch as it expands to more regions
+        </a>
+        
+        <a href="native-speed-vllm-transformers-modeling-backend-208282.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208282. Native-speed vLLM transformers modeling backend
+        </a>
+        
+        <a href="neomme-an-efficient-multimodal-native-and-multilingual-encoder-208166.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208166. NeoMME: an efficient Multimodal-native and Multilingual Encoder
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

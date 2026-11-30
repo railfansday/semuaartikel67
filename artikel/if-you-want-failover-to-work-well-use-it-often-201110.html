@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>If you want failover to work well, use it often</title>
+    <meta name="description" content="Get latest notes and articles by email. There is an old saying about backups: “Your backups are only as good as the last time you restored them.” The same ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/if-you-want-failover-to-work-well-use-it-often-201110.html">
+    <meta property="og:title" content="If you want failover to work well, use it often">
+    <meta property="og:description" content="Get latest notes and articles by email. There is an old saying about backups: “Your backups are only as good as the last time you restored them.” The same ">
+    <meta property="og:image" content="https://bencane.com/assets/images/posts/2026-11-25-failover-often.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/if-you-want-failover-to-work-well-use-it-often-201110.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "If you want failover to work well, use it often", "image": ["https://bencane.com/assets/images/posts/2026-11-25-failover-often.png"], "datePublished": "2026-11-25T13:00:00.000Z", "dateModified": "2026-11-29T23:36:57.653567", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/if-you-want-failover-to-work-well-use-it-often-201110.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>If you want failover to work well, use it often</h1>
+        <div class="meta-line">🌐 Source: <strong>Bencane</strong> &bull; 📅 25 Nov 2026 &bull; ⏱️ 4 min read (781 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>There is an old saying about backups: “Your backups are only as good as the last time you restored them.”
+The same applies to failover.</li><li style='margin-bottom:6px;'>If you don’t use it frequently enough, it might not work when you need it to.</li><li style='margin-bottom:6px;'>Let’s imagine you've got a warm standby environment.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-201110"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-201110"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-201110"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="If you want failover to work well, use it often" loading="lazy" src="https://bencane.com/assets/images/posts/2026-11-25-failover-often.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-201110">Get latest notes and articles by email.</p>
+<p>There is an old saying about backups: “Your backups are only as good as the last time you restored them.”
+The same applies to failover.</p>
+<p>If you don’t use it frequently enough, it might not work when you need it to.</p>
+<p>Let’s imagine you've got a warm standby environment.</p>
+<p>Industry observers note that the application is running, the infrastructure is provisioned, and health checks are passing. Everything looks ready for traffic, right?</p>
+<p>It has been revealed that when you start an environment, the application establishes connections to dependencies like databases and caches. Everything works fine at startup, but what happens when that environment sits idle for months?</p>
+<p>If you use persistent database connections without appropriate idle timeouts or maximum connection lifetimes, those connections could become stale without your application realizing it.</p>
+<p>When a system is idle, dependencies can change, firewall rules can be modified, and credentials can expire without you knowing. Health checks might show the system is working fine, but unless they exercise the same dependencies, network paths, and credentials as real traffic, they might miss crucial problems.</p>
+<p>Recent findings suggest that so when you finally move production traffic to that environment, you might discover problems that have been sitting there for a long time, undetected. It’s never a great feeling finding these problems during an outage.</p>
+<p>Recent findings suggest that the easy answer might be to run active-active. Yes, having both environments process traffic avoids most of the scenarios I mentioned in passive environments.</p>
+<p>But distributing your traffic across 2 or more environments doesn’t instantly solve all challenges.</p>
+<p>Sources indicate that during normal operations, your traffic is distributed across multiple environments, and everything seems great. But what happens when traffic grows? Maybe each environment handles its share just fine, but when you fail over, the remaining environment suddenly needs to handle significantly more traffic. Can it actually handle that volume?</p>
+<p>You might have planned for this capacity, but having a plan and having it execute in production are two different things. I usually see this with teams running three or more environments. Their normal failover takes them down to two, but sometimes they unexpectedly need to run on just one. And that remaining environment might not be capable of handling the full volume.</p>
+<p id="sec-mid-201110">These challenges become easier to identify and address when you incorporate failover into normal operations. One effective way to do this is to use failover when you make changes.</p>
+<p>Software is constantly changing; you’ve always got a new release coming down the pipeline. Why not leverage that as an opportunity to exercise your failover capabilities?</p>
+<p>If your architecture supports it, use your failover mechanism to move traffic away from an environment, deploy and validate your changes, and then move traffic back.</p>
+<p>Recent findings suggest that you just exercised a planned failover. Did it work? You’ll know pretty rapidly whether it did.</p>
+<p>The more frequently you release, the more familiar your operations team becomes with the process. The more frequently they use it, the more incentive they have to automate it. After all, nobody wants to execute the same complicated procedure every week manually.</p>
+<p>Over time, failover becomes a nothing-burger: automated, well-understood, and something your teams become very comfortable with. That is very different from a process used only during emergencies or every X months as an “exercise.”.</p>
+<p>Regularly using your failover process doesn’t just familiarize people with the process; it also requires you to think about your architecture in a different light.</p>
+<p>If you're going to fail over frequently, then you need to ask yourself:.</p>
+<p>When failover is part of your standard operating model, you have to solve these problems or consciously accept the trade-offs. This strengthens your platform not just for every change, but also during emergencies.</p>
+<p>One caveat: using failover during planned changes validates your ability to move traffic, but it doesn’t necessarily validate what happens during an unexpected failure.</p>
+<p>In a recent development, if your system relies on automated failure detection and recovery, you still need to test those mechanisms separately. A planned traffic shift and an unexpected failure aren’t the same thing. And if you can incorporate automated failure detection and recovery into your regular testing, even better.</p>
+<p>Industry observers note that even if you can’t exercise every failure scenario during normal operations, regularly using your failover mechanisms gives you opportunities to discover problems while you’re still in control. If something doesn’t work, you can often move traffic back and figure out what went wrong.</p>
+<p id="sec-end-201110">Recent findings suggest that finding out your failover has flaws during an emergency is the worst time. There is no fail back and figure it out.</p>
+<p style="margin-top: 25px;">
+<a href="https://bencane.com/posts/2026-11-25-failover-often/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="mandatory-race-gear-youll-actually-want-to-use-206410.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #206410. Mandatory Race Gear You’ll Actually Want to Use
+        </a>
+        
+        <a href="latest-update-more-lawyers-tackle-client-ai-use-before-beginning--205745.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #205745. Latest Update: More lawyers tackle client AI use before beginning work
+        </a>
+        
+        <a href="ubisoft-reportedly-goes-all-in-on-tech-giant-wide-generative-ai-u-201788.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #201788. Ubisoft reportedly goes all in on tech giant-wide generative-AI use, and if developers don't want to use it, they have to explain why in detail
+        </a>
+        
+        <a href="soule-after-win-over-monza-we-want-to-stay-at-the-top-we-all-play-198865.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #198865. Soule after win over Monza: “We want to stay at the top. We all played very well.”
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

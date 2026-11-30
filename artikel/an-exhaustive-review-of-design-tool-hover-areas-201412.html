@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>An exhaustive review of design tool hover areas</title>
+    <meta name="description" content="This weekend, while working on a re-design of tldraw's overlays, I found myself reviewing the geometries that we use for our selection box. When a user has">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/an-exhaustive-review-of-design-tool-hover-areas-201412.html">
+    <meta property="og:title" content="An exhaustive review of design tool hover areas">
+    <meta property="og:description" content="This weekend, while working on a re-design of tldraw's overlays, I found myself reviewing the geometries that we use for our selection box. When a user has">
+    <meta property="og:image" content="https://cdn.sanity.io/images/ij3ytvrl/production/a375128226d836e98c9595e1c1f1e3b9f5c27c97-1200x630.png?w=1200&fit=max">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/an-exhaustive-review-of-design-tool-hover-areas-201412.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "An exhaustive review of design tool hover areas", "image": ["https://cdn.sanity.io/images/ij3ytvrl/production/a375128226d836e98c9595e1c1f1e3b9f5c27c97-1200x630.png?w=1200&fit=max"], "datePublished": "2026-11-28T14:49:00", "dateModified": "2026-11-29T23:37:12.536706", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/an-exhaustive-review-of-design-tool-hover-areas-201412.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>An exhaustive review of design tool hover areas</h1>
+        <div class="meta-line">🌐 Source: <strong>Tldraw</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 6 min read (1229 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This weekend, while working on a re-design of tldraw's overlays, I found myself reviewing the geometries that we use for our selection box.</li><li style='margin-bottom:6px;'>Recent findings suggest that like many features in tldraw, my design here was meant to follow the conventions of design tools.</li><li style='margin-bottom:6px;'>With the selection box, I remember being surprised by how much variation I found between tools.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-201412"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-201412"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-201412"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="An exhaustive review of design tool hover areas" loading="lazy" src="https://cdn.sanity.io/images/ij3ytvrl/production/a375128226d836e98c9595e1c1f1e3b9f5c27c97-1200x630.png?w=1200&amp;fit=max" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-201412">This weekend, while working on a re-design of tldraw's overlays, I found myself reviewing the geometries that we use for our selection box. When a user has one or more shapes selected, we display an interactive overlay that allows the user to transform their selection: a drag inside the box will translate the selection; a drag on the edges will resize along that axis; a drag from the corner will resize along both axes; and a drag from further out on the corners will rotate the selection.</p>
+<p>Recent findings suggest that like many features in tldraw, my design here was meant to follow the conventions of design tools. This meant a broad survey of other applications, both new and old, reconciling differences between them, and picking a design that I felt best served the user while remaining conventional.</p>
+<p>With the selection box, I remember being surprised by how much variation I found between tools. Some apps let me resize from edges, some didn't. The rotation corners were less common than I thought, perhaps because they're less discoverable than a rotation handle. Even the interactions, like flipping from a right edge side across the left edge, were only variously supported or weirdly divergent.</p>
+<p>Sources indicate that one of the most interesting questions was: where are the different hover areas? If a user could drag both the edges and the corners, how did those two hit areas fit together? Where was the rotation area? Every app I tried seemed to do things in a slightly different way. Working on my design in 2021, I struggled to find the patterns. Because there was no way to see the hit areas, my investigations were limited to moving my mouse around very carefully and seeing where the cursor changed.</p>
+<p>Coming back to the issue five years later, I decided to find out for sure.</p>
+<p>To do this, I fired up Claude Code and put together a Hammerspoon script that would move my mouse in a 50x50 grid, keep track of what the cursor was at every position, and then generate a PNG of the result.</p>
+<p>As a baseline of correctness and perfection, here are tldraw's own hit areas looks. The resize corner area is a square slightly offset from the box geometry's corner, with an area slightly bigger than the edges. The rotate area is also a square with its inside corner at the geometry corner.</p>
+<p>Recent findings suggest that in Figma, the edges are bigger, the rotate area a circle that shares the outer edges with the edge hit areas, but is smaller than the edges. The rotate area is an arc segment that wraps around the corner. The yellow area is the corner radius control.</p>
+<p>Sketch uses a similar wrapping corner radius, though it is a square centered on the corner control. Its edges are smaller, with a slightly larger corner area, similar to tldraw's.</p>
+<p>Paper's results were unusual: it looks like the app uses a square rotation handle, pinned to the inside corner of its edges, with a "teardrop" shaped resize handle formed of a circle and square.</p>
+<p>Framer sadly must lose a point due to its right edge overlapping slightly the top edge. The corner resize area is a circle centered on the corner of the shape geometry with the same radius as the edges, and a healthy rotate area aligned to the inside of the edges.</p>
+<p>It has been revealed that A beacon of rationality, Excalidraw uses the same size used for edges and corner. No rotation handle here, as the app uses a rotation knob instead. The yellow area here indicates a resize cursor. Most applications surveyed here don't show this until the user starts a click, or long press in tldraw's case.</p>
+<p>In a recent development, A newly introduced entrant to the design tools space, Pencil also uses the same size for both its corner and edge areas, with an offset square rotation area centered on the geometry corner and clipped from the internal space of the geometry. Similar to Sketch but without the slightly more narrow edges.</p>
+<p id="sec-mid-201412">Similar to Excalidraw, Mural also uses the same size for both its corner and edge areas, though with more generous spacing overall, and a healthy offset for its rotation area.</p>
+<p>Canva also uses the same size for its corner and edge areas, though Canva's outside corner is rounded off. Fantastic! It uses a separate knob for rotation, so no area for rotation here.</p>
+<p>Miro's hover areas are in a poor state, with a corner area smaller than its edges as well as edges that overlap. It also uses a rotation knob so no rotation area here either.</p>
+<p>Industry observers note that spline is an interesting case because it actually appears twice on this list. These are the areas for its 3D app's corner and edge areas. Rotation is handled with a widget. The app gets extra credit because it handles edge and corner resizing in three dimensions quite reliably.</p>
+<p>It has been revealed that spline's other editor is their 2D application, Hana, that has my personal favorite in niche designs for hover areas. Its edges are tapered! Its corner is a circle, centered on the corner of the selection geometry, with a second circle for rotation aligned to the inside corner. How strange!</p>
+<p>With no edges, Draw.io's only claim to fame on this list is that its rotation area is placed in front of its corner resize area.</p>
+<p>This unusual result from Adobe Illustrator is quite interesting. Illustrator has separate interaction controls for its edges, which do not include a change in cursor, and which take precedence over the corner resize and rotate controls. These are centered on the outside of the selection geometry.</p>
+<p>Well, at least JSPaint. What is lost from edge resizing is made up for by a massive honking corner resize.</p>
+<p>In a recent development, finally, the most unusual of the group belongs to Rive, an animation tool whose selection box features large edges, a very large corner rotation, and a bizarre arc for rotation that to my practiced eyes appears to be rotated by degrees, rather than radians, or perhaps a misplaced decimal. -4.5° rather than -45°?</p>
+<p>What a lovely collection of hover areas, and so diverse as well.</p>
+<p>Upon reflection, maybe I shouldn't have been so surprised: every time I've done these deep explorations of application features, I've found the canvas to be filled with slight variations and interpretations of the conventions of canvas software. There are just so many.</p>
+<p>In any case, I might tweak tldraw's resize areas to be even more general and rational in design. While there are many ways to do this design, at least all of the downstream applications that use the tldraw SDK will benefit from having consistency among their hover areas. If we do our jobs right, and those designs diffuse via the SDK to thousands of dependent apps, then perhaps we'll define the next conventions. I hope we get it right!</p>
+<p id="sec-end-201412">After I posted about this on Twitter/X, Egor Chistyakov pointed out another article on the same topic by the team at Bjango. If you need even more design tool area discourse, check it out here. If you would like to read more like this about tldraw, you're on the right blog! Follow me on Twitter/X at steveruizok and follow tldraw, too.</p>
+<p style="margin-top: 25px;">
+<a href="https://tldraw.dev/blog/a-review-of-design-tool-hover-areas" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="what-is-the-best-ui-design-tool-8-tools-compared-by-the-job-they--208455.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208455. What Is the Best UI design Tool? 8 Tools Compared by the Job They Do (2026)
+        </a>
+        
+        <a href="introducing-ai-sheets-a-tool-to-work-with-datasets-using-open-ai--208663.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208663. Introducing AI Sheets: a tool to work with datasets using open AI models!
+        </a>
+        
+        <a href="tech-report-the-design-workflow-is-broken-here-is-how-vitalii-kho-208645.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208645. Tech Report: The Design Workflow Is Broken. Here Is How Vitalii Khomenko Thinks It Should Be Fixed
+        </a>
+        
+        <a href="makita-power-tool-battery-pack-adapter-tested-as-portable-laptop--208576.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #208576. Makita power tool battery pack adapter tested as portable laptop power solution
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
