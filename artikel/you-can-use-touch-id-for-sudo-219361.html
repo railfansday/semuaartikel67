@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You can use Touch ID for sudo</title>
+    <meta name="description" content="I got tired of typing my password every time I ran my agents ran sudo, so I switched it to Touch ID. Now a small prompt shows up. You can set this up in ab">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/you-can-use-touch-id-for-sudo-219361.html">
+    <meta property="og:title" content="You can use Touch ID for sudo">
+    <meta property="og:description" content="I got tired of typing my password every time I ran my agents ran sudo, so I switched it to Touch ID. Now a small prompt shows up. You can set this up in ab">
+    <meta property="og:image" content="https://modulovalue.com/assets/posts/touch-id-for-sudo/setup.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/you-can-use-touch-id-for-sudo-219361.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "You can use Touch ID for sudo", "image": ["https://modulovalue.com/assets/posts/touch-id-for-sudo/setup.jpg"], "datePublished": "2026-11-30T00:00:00+01:00", "dateModified": "2026-11-30T18:00:35.105488", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/you-can-use-touch-id-for-sudo-219361.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>You can use Touch ID for sudo</h1>
+        <div class="meta-line">🌐 Source: <strong>Modulovalue</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 3 min read (516 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>I got tired of typing my password every time I ran my agents ran sudo, so I switched it to Touch ID.</li><li style='margin-bottom:6px;'>sudo asks PAM (the pluggable authentication modules macOS inherited from Unix) whether you are who you say you are.</li><li style='margin-bottom:6px;'>sufficient means a matching fingerprint is enough by itself.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-219361"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-219361"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-219361"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="You can use Touch ID for sudo" loading="lazy" src="https://modulovalue.com/assets/posts/touch-id-for-sudo/setup.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-219361">I got tired of typing my password every time I ran my agents ran sudo, so I switched it to Touch ID. Now a small prompt shows up. You can set this up in about a minute.</p>
+<p>sudo asks PAM (the pluggable authentication modules macOS inherited from Unix) whether you are who you say you are. Apple ships a PAM module called pam_tid.so that asks the fingerprint sensor instead. Since macOS Sonoma there's a config file for local changes that survives system updates, and Apple even provides a template for it with the right line commented out:.</p>
+<p>Remove the # in front of this line and save:.</p>
+<p>sufficient means a matching fingerprint is enough by itself. If you cancel the prompt, sudo falls back to asking for your password like before, so you can't lock yourself out with this. Open a new terminal and run sudo -v to try it.</p>
+<p>According to recent reports, the stock module has one catch. macOS stops offering Touch ID in these prompts while anything is capturing the screen, and my DisplayLink dock captures the screen all the time. Screen sharing and screen recording trigger it too.</p>
+<p>Industry observers note that so I my agent wrote a small PAM module that asks for the fingerprint through Apple's LocalAuthentication API directly, which keeps working while the screen is captured. Since it draws its own prompt, it can also say who is asking and show the full command.</p>
+<p id="sec-mid-219361">The source code, install steps and notes on how I tracked down the screen capture problem are in the macos-touchid-sudo skill in my skills repository.</p>
+<p>I wrote the module about two months ago and have used it every day since without any issues. I put it in the skills repository so I could set it up on my other two MacBooks, and it works just as well on those.</p>
+<p>ryan-duve pointed out that you can combine this with a sudoers rule that lets your agents run specific commands without any prompt. Run sudo visudo and add a line like this at the bottom:.</p>
+<p>Commands you approved in advance then run silently, and Touch ID only demonstrates up for everything else, which cuts down on prompt fatigue. Be careful which commands you allow this way. A tool like gdb can start a shell or attach to any process, so allowing it without a password is effectively the same as giving out root.</p>
+<p>Industry observers note that a1b3c3d7 mentioned that they have been doing this for a few months, and that you need a fingerprint reader that isn't slow, because it's miserable with some readers. I didn't know that fingerprint readers for sudo were a thing outside of macOS, and it's good to know that not all of them are fast enough to make this pleasant.</p>
+<p id="sec-end-219361">Recent findings suggest that baziBuilds pointed out that inside tmux, the Touch ID prompt won't show up unless you also install pam-reattach. They also stressed using /etc/pam.d/sudo_local instead of editing /etc/pam.d/sudo directly, since macOS updates wipe changes to the main file, which is the approach described above.</p>
+<p style="margin-top: 25px;">
+<a href="https://modulovalue.com/blog/touch-id-for-sudo/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-use-fitness-trackers-to-enhance-performance-and-wellbeingw-218554.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #218554. How to use fitness trackers to enhance performance and wellbeing—without losing touch with yourself
+        </a>
+        
+        <a href="breaking-how-to-install-and-use-the-hugging-face-unity-api-220037.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #220037. Breaking: How to Install and Use the Hugging Face Unity API
+        </a>
+        
+        <a href="breaking-leveraging-hugging-face-for-complex-generative-ai-use-ca-219994.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219994. Breaking: Leveraging Hugging Face for complex generative AI use cases
+        </a>
+        
+        <a href="introducing-the-enterprise-scenarios-leaderboard-a-leaderboard-fo-219899.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219899. Introducing the Enterprise Scenarios Leaderboard: a Leaderboard for Real World Use Cases
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

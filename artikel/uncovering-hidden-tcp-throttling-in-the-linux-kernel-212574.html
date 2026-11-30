@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uncovering Hidden TCP Throttling in the Linux Kernel</title>
+    <meta name="description" content="One day, a customer was complaining about slow download speeds from one of our edge servers. Since the internet is full of unpredictability, complaints lik">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/uncovering-hidden-tcp-throttling-in-the-linux-kernel-212574.html">
+    <meta property="og:title" content="Uncovering Hidden TCP Throttling in the Linux Kernel">
+    <meta property="og:description" content="One day, a customer was complaining about slow download speeds from one of our edge servers. Since the internet is full of unpredictability, complaints lik">
+    <meta property="og:image" content="https://images.prismic.io/cdn77-blog/sKgtw9P7RKYTqoid_CDN77-download-speed-graph_miniatura_4.jpg?auto=format,compress&rect=0,53,2048,1072&w=1200&h=628">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/uncovering-hidden-tcp-throttling-in-the-linux-kernel-212574.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Uncovering Hidden TCP Throttling in the Linux Kernel", "image": ["https://images.prismic.io/cdn77-blog/sKgtw9P7RKYTqoid_CDN77-download-speed-graph_miniatura_4.jpg?auto=format,compress&rect=0,53,2048,1072&w=1200&h=628"], "datePublished": "2026-11-30T13:15:32", "dateModified": "2026-11-30T17:54:53.882248", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/uncovering-hidden-tcp-throttling-in-the-linux-kernel-212574.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Uncovering Hidden TCP Throttling in the Linux Kernel</h1>
+        <div class="meta-line">🌐 Source: <strong>Cdn77</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 6 min read (1258 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>One day, a customer was complaining about slow download speeds from one of our edge servers.</li><li style='margin-bottom:6px;'>Recent findings suggest that CDNs are usually built in a multi-layer setup.</li><li style='margin-bottom:6px;'>Industry observers note that here's what we could see internally about the complaint: The download speed would collapse for certain connections, stay low for hours, and then recover without anyone touching anything.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-212574"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-212574"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-212574"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Uncovering Hidden TCP Throttling in the Linux Kernel" loading="lazy" src="https://images.prismic.io/cdn77-blog/sKgtw9P7RKYTqoid_CDN77-download-speed-graph_miniatura_4.jpg?auto=format,compress&amp;rect=0,53,2048,1072&amp;w=1200&amp;h=628" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-212574">One day, a customer was complaining about slow download speeds from one of our edge servers. Since the internet is full of unpredictability, complaints like that occasionally happen, but this time, there were no error codes. We couldn't reproduce the issue. The only thing we could see was lower traffic on the network interface. The strangest part was that it happened randomly, recovered on its own, and it didn't affect all clients connected to that server.</p>
+<p>Recent findings suggest that CDNs are usually built in a multi-layer setup. When a client requests content, the closest edge node serves it from its cache. If the content isn't there, the edge fetches it from an upper layer. The request can travel further up until it reaches a shield node, which finally fetches the content from the customer's origin. At CDN77, all these layers run heavily modified nginx. As we would eventually discover, nginx was an important part of this story.</p>
+<p>Industry observers note that here's what we could see internally about the complaint: The download speed would collapse for certain connections, stay low for hours, and then recover without anyone touching anything. In one instance, it dropped just before 3 a.m., stayed flat for five hours, and returned to normal around 8 a.m. Nothing told us why.</p>
+<p>So we started with the usual suspects: Maybe it was an ISP, peering, or transit concern; some network problem outside our infrastructure. Maybe one of the kernel's TCP settings was misconfigured - the well-known tcp_rmem, tcp_wmem, or tcp_mem. Or perhaps something in the nginx configuration, like proxy buffering. We also considered disk I/O stalling the cache, CPU or memory saturation, something hidden in the kernel logs, or a particular kernel version.</p>
+<p>All reasonable possibilities. And every one of them led to a dead end. Over time, the issue appeared in multiple regions, ruling out a specific ISP or network path. The sysctl settings and nginx configuration were identical to those on healthy neighboring servers. So were the nginx and kernel versions. CPU utilization, memory usage, and kernel logs revealed no discrepancies either.</p>
+<p>But we noticed something interesting: The issue only appeared on HTTP cache misses. So, when the bug was happening and actively throttling, we launched a curl command on that server to test the download speed. But it was working; only nginx downloaded it slowly. We also noticed that rebooting the server fixed the issue for quite some time. Until, of course, it happened again. At this point, we had a pretty strange combination of symptoms. The problem was:.</p>
+<p>Static config reviews weren't getting us anywhere. We needed to see what was actually happening.</p>
+<p>Industry observers note that since only nginx seemed to be affected, we were suspicious of userspace. Maybe nginx was delaying its read syscalls. Maybe it wasn't reading enough bytes per call. We were even desperate enough to suspect that epoll itself was broken. We hooked into the entry and exit points of the read and epoll related syscalls, capturing function arguments, return codes, and syscall durations. If nginx was spending too much time waiting, or doing something strange while reading data, we should have been able to see it. But the experiments showed no anomalies whatsoever. Nginx wasn't delaying its read syscalls. It was issuing them as fast as possible. Was it reading too few bytes? No. It was reading everything available until it hit EAGAIN, exactly as expected.</p>
+<p>So userspace probably wasn't the culprit.</p>
+<p>Sources indicate that what if... the bug was in the kernel?</p>
+<p>In a recent development, we hooked a kprobe into tcp_rcv_established using bpftrace and started printing fields from struct tcp_sock that could plausibly explain a throughput collapse. Fields like rcv_ssthresh, the advertised maximum segment size, the send congestion window, app_limited, the receive window, etc. (Note: The receive window was our main suspect.).</p>
+<p id="sec-mid-212574">And finally, we started seeing a pattern. The value of rcv_ssthresh was tiny. Exactly four times the advertised maximum segment size. And that value is only ever written by tcp_adjust_rcv_ssthresh(). In our case, the only viable path leading to that function was through tcp_grow_window(), but only when tcp_under_memory_pressure() returned true.</p>
+<p>Recent findings suggest that but that was suspicious. Earlier in our debugging, we'd checked the SNMP counters and they reported zero memory pressure, none whatsoever. And yet, tcp_under_memory_pressure() was returning true. Something didn't add up.</p>
+<p>It turns out that the TCP variant of the memory pressure check is implemented differently from others. Besides checking global TCP memory pressure, it also checks whether the socket's cgroup is under memory pressure. This additional check happens when the cgroup memory controller is loaded, which it is by default on most distributions.</p>
+<p>And then it clicked. It was the cgroup memory controller all along. We launch nginx as a systemd service, and systemd places each service into its own cgroup and sets default controllers, like the already mentioned memory controller. The memory controller helps you set limits for the maximum memory consumption of a service, which we are actually not using. It's the well-known memory.high, memory.max, etc. But the memory controller has an undocumented feature, which activates when the controller is only loaded.</p>
+<p>In a recent development, the next diagram summarises what was happening. There's a flag which is set per cgroup, not per socket. So one reclaim shortfall throttles every connection nginx owns. When there's memory pressure inside a cgroup, reclaim falls short, and it sets a pressure flag on the memcg, which is a cgroup-wide option that shrinks every socket buffer, basically collapsing all the throughput. Once the pressure clears, it gets back to the normal state.</p>
+<p>According to recent reports, the pressure is raised through the vmpressure() function, which returns immediately for the root cgroup. So it only does anything for non-root cgroups. If the level rises above low, it writes jiffies + HZ into the memcg socket pressure, and every socket in that cgroup is throttled for at least one second.</p>
+<p>You might be asking, what actually raised that pressure?</p>
+<p>Sources indicate that memory reclaim reports how many pages it scanned and how many it managed to free per cgroup. Once roughly two megabytes' worth of pages have been scanned, the kernel turns that into a ratio. If it freed less than about 40% of what it walked, that counts as memory pressure, and every socket in the cgroup gets throttled for that one second. What's NOT in the formula is how much free memory the machine has. It's purely a measure of reclaim efficiency over a tiny two-megabyte window. So a cache-heavy server where reclaim keeps walking pages fails constantly, even though it has hundreds of gigabytes of free RAM. The two-megabyte window was a hardcoded constant in the kernel version we were debugging, with a TODO: in the kernel asking it to scale with the machine size.</p>
+<p>So, our temporary fix. Remember that vmpressure() returns immediately for the root cgroup? We moved the nginx processes into the root cgroup. No more socket pressure from a reclaim shortfall on a few pages. Also no out-of-memory kills. So even the throttling wasn't justified.</p>
+<p>Recent findings suggest that we reported this upstream, because at the time there was no way to even observe this pressure, no counter for it anywhere. With help from the Linux memory subsystem maintainers, we contributed a patch. Since Linux 6.19, there's a new counter in the memory.events file for sockets throttled by this mechanism.</p>
+<p id="sec-end-212574">It has been revealed that P.S. The added counter is nice, but we'll share a proper fix. Stay tuned.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.cdn77.com/blog/debugging-nginx-linux-contribution" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="nvdriver-is-a-clean-room-open-source-rust-linux-kernel-driver-for-212549.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #212549. Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs
+        </a>
+        
+        <a href="linus-torvalds-loses-it-over-a-41000-line-linux-kernel-fix-then-m-212449.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #212449. Linus Torvalds loses it over a 41,000-line Linux kernel ‘fix’ – then merges it anyway
+        </a>
+        
+        <a href="is-buy-now-pay-later-bnpl-worth-it-the-hidden-costs-220238.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #220238. Is Buy Now Pay Later (BNPL) Worth It? The Hidden Costs
+        </a>
+        
+        <a href="ai-uncovers-hidden-ozempic-side-effects-across-400000-reddit-post-219775.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219775. AI uncovers hidden Ozempic side effects across 400,000 Reddit posts
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

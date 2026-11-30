@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Deriving Black-Scholes</title>
+    <meta name="description" content="It has been revealed that even if it feels unintuitive, the price of an option does not depend on whether you expect the underlying to moon or tank. Under ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/industry-news-deriving-black-scholes-219199.html">
+    <meta property="og:title" content="Industry News: Deriving Black-Scholes">
+    <meta property="og:description" content="It has been revealed that even if it feels unintuitive, the price of an option does not depend on whether you expect the underlying to moon or tank. Under ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdavid.alvarezrosa.com%2Fimages%2Fhome-illustration.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/industry-news-deriving-black-scholes-219199.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Deriving Black-Scholes", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdavid.alvarezrosa.com%2Fimages%2Fhome-illustration.png"], "datePublished": "2026-11-30T17:50:21", "dateModified": "2026-11-30T18:00:24.650158", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/industry-news-deriving-black-scholes-219199.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Deriving Black-Scholes</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 4 min read (789 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that even if it feels unintuitive, the price of an option does not depend on whether you expect the underlying to moon or tank.</li><li style='margin-bottom:6px;'>A European call gives the right, but not the obligation, to buy an underlying at a fixed price 
+
+K!K!K!</li><li style='margin-bottom:6px;'>In a recent development, stock moves scale with price, so it is common to model the returns instead of the price.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-219199"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-219199"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-219199"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Industry News: Deriving Black-Scholes" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdavid.alvarezrosa.com%2Fimages%2Fhome-illustration.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-219199">It has been revealed that even if it feels unintuitive, the price of an option does not depend on whether you expect the underlying to moon or tank. Under some reasonable market hypotheses, we can build a fully hedged portfolio by holding the underlying and shorting the option. Since it is riskless, by no-arbitrage assumption, it must return the same as the risk-free interest rate. That allows to put together an equation (the Black-Scholes equation), and solve for the option price (the Black-Scholes formula).</p>
+<p>A European call gives the right, but not the obligation, to buy an underlying at a fixed price 
+
+K!K!K! , the strike, on a fixed date 
+
+T!T!T! , the maturity. Its value 
+
+V!V!V! is the premium you need to pay for having that optionality, and it depends on time and on the underlying stock price 
+
+S!S!S! . At maturity it is the payoff1.</p>
+<p>In a recent development, stock moves scale with price, so it is common to model the returns instead of the price. Over a short time the return is a small drift plus noise. The noise is the sum of many small, unpredictable2 sources. Such sum can be modeled as a Brownian motion 
+
+W!W!W! ,3 so the return is.</p>
+<p>It has been revealed that with drift 
+
+μ\muμ
+
+ and volatility 
+
+σ!\sigma!σ! . For our model, we will assume constant drift, volatility and interest rate 
+
+r!r!r! . We will also assume "perfect" trading, with fractional shares allowed, no fees, no taxes, no dividends, and no arbitrage.</p>
+<p>The trick of Black-Scholes is to build a fully hedged portfolio combining the option and the underlying in the right proportion. By the no-arbitrage hypothesis, its returns must be the same as the interest rate 
+
+r!r!r! , and that way we can put together an equation.</p>
+<p>When the stock moves a little, the option moves by 
+
+Δ\DeltaΔ
+
+ times as much, with.</p>
+<p>In a recent development, if you short one option and hold 
+
+Δ\DeltaΔ
+
+ shares, then the two moves cancel. This is a delta hedge.</p>
+<p>It has been revealed that **One step.* From today (left) to maturity (right), the stock moves from $100 to $110 or $90, and a call at $100 pays $10 or $0. Half a share minus the call is worth $45 either way, so it is riskless. Without interest it is also worth $45 today, so the call costs $50 − $45 = $5.*.</p>
+<p>Note that 
+
+Δ\DeltaΔ
+
+ changes with the stock price and time. The portfolio is riskless only over an instant, and stays so only if it is rebalanced continuously.</p>
+<p>According to recent reports, use the Taylor expansion of the option value and keep the terms up to order 
+
+dtdtdt
+
+. Since 
+
+(dW)2=dt(dW)^2=dt(dW)2=dt
+
+, the 
+
+(dS)2(dS)^2(dS)2
+
+ term is one of them,.</p>
+<p>Substituting the stock model gives.</p>
+<p>Now, we can use the same hedged portfolio 
+
+Π\PiΠ
+
+ as before, short one option and long 
+
+Δ\DeltaΔ
+
+ shares, which is worth 
+
+−V+ΔS!-V+\Delta S!−V+ΔS! . Holding 
+
+Δ\DeltaΔ
+
+ fixed over an instant,.</p>
+<p>Recent findings suggest that and substituting 
+
+dSdSdS
+
+ and 
+
+dV!dV!dV! gives.</p>
+<p id="sec-mid-219199">It has been revealed that see how noise and drift cancel. No 
+
+dW!dW!dW! term is left, and everything else is known at time 
+
+ttt
+
+, so over the next instant the portfolio change is fixed.4  We've built a riskless portfolio, that by the no-arbitrage assumption, it must earn the risk-free rate, 
+
+dΠ=rΠ dt.d\Pi=r\Pi\,dt.dΠ=rΠdt. Equating both expressions gives us the Black-Scholes equation.</p>
+<p>Note that 
+
+μ\muμ
+
+ is gone, so the option price does not depend on the drift.</p>
+<p>I won't bore you with the technical details,5 but the above equation can be solved by a change of variables to turn it into the heat equation, whose solution is known. Define.</p>
+<p>Sources indicate that where 
+
+www
+
+ is the option value at maturity. Substituting, all terms but two cancel, and we get the heat equation.</p>
+<p>With the payoff as initial condition, the solution is.</p>
+<p>Completing the squares gives the Black-Scholes formula.</p>
+<p>where 
+
+NNN
+
+ is the standard normal CDF and.</p>
+<p>That's all, lads, go make Ken Griffin broke.</p>
+<p>Sources indicate that for example, pay $5 today for the right to buy one AMZN share for $200 in a month. If AMZN then trades at $230, you buy at $200 and the option is worth $30. If it trades at $180, you walk away and the option is worth nothing. ↩.</p>
+<p>Sources indicate that weak-form efficient market hypothesis: past prices do not predict future moves. ↩.</p>
+<p>According to recent reports, by the central limit theorem, the sum of many small independent variables is normal. ↩.</p>
+<p>Sources indicate that A known return with no randomness is precisely what riskless means. ↩.</p>
+<p id="sec-end-219199">For the details, see John C. Hull, Options, Futures, and Other Derivatives, 11th edition, Pearson, 2021. The Bible of derivatives. ↩.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/david-alvarez-rosa/deriving-black-scholes-58cb" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-personal-consumer-issues-re-best-black-friday-deals-218078.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #218078. Industry News: Personal Consumer Issues • Re: Best Black Friday Deals of 2026
+        </a>
+        
+        <a href="industry-news-the-best-black-friday-deals-on-edc-gear-knives-mult-217917.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #217917. Industry News: The Best Black Friday Deals on EDC Gear: Knives, Multi-Tools, and Flashlights
+        </a>
+        
+        <a href="industry-news-black-friday-deals-on-thermal-scopes-these-sale-pri-217885.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #217885. Industry News: Black Friday Deals on Thermal Scopes: These Sale Prices Will Save you Thousands
+        </a>
+        
+        <a href="industry-news-bosch-tools-are-up-to-72-off-for-black-fridaylasers-217390.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #217390. Industry News: Bosch Tools Are Up to 72% Off for Black Friday—Lasers, Drills, and More From $7.76
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

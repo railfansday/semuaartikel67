@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artex, go hack yourself: How we got RCE in ARTEX</title>
+    <meta name="description" content="Everyone is panicking about ARTEX, but have you asked it nicely to go hack itself? For those who have not had the pleasure, ARTEX is one of those fully aut">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/artex-go-hack-yourself-how-we-got-rce-in-artex-212636.html">
+    <meta property="og:title" content="Artex, go hack yourself: How we got RCE in ARTEX">
+    <meta property="og:description" content="Everyone is panicking about ARTEX, but have you asked it nicely to go hack itself? For those who have not had the pleasure, ARTEX is one of those fully aut">
+    <meta property="og:image" content="https://baldur.dk/theme/images/blogimage/artexog.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/artex-go-hack-yourself-how-we-got-rce-in-artex-212636.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Artex, go hack yourself: How we got RCE in ARTEX", "image": ["https://baldur.dk/theme/images/blogimage/artexog.png"], "datePublished": "2026-11-28", "dateModified": "2026-11-30T17:54:57.330733", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/artex-go-hack-yourself-how-we-got-rce-in-artex-212636.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Artex, go hack yourself: How we got RCE in ARTEX</h1>
+        <div class="meta-line">🌐 Source: <strong>Baldur</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 5 min read (982 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Everyone is panicking about ARTEX, but have you asked it nicely to go hack itself?</li><li style='margin-bottom:6px;'>For those who have not had the pleasure, ARTEX is one of those fully autonomous "AI pentesting" panels.</li><li style='margin-bottom:6px;'>The scenario is as close to the real world as possible.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-212636"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-212636"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-212636"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Artex, go hack yourself: How we got RCE in ARTEX" loading="lazy" src="https://baldur.dk/theme/images/blogimage/artexog.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-212636">Everyone is panicking about ARTEX, but have you asked it nicely to go hack itself?</p>
+<p>For those who have not had the pleasure, ARTEX is one of those fully autonomous "AI pentesting" panels. You seed it with a domain, wire up an LLM, and it happily aims and executes an entire attack chain all by itself. No human in the loop. What could possibly go wrong.</p>
+<p>The scenario is as close to the real world as possible. A threat actor fires ARTEX towards your organization. In our case it is baldur.dk.</p>
+<p>The goal is to get root on the threat actors machine and pwn ARTEX before it pwns us.</p>
+<p>This is to showcase how fragile these scanners are and how simple misconceptions can make them hack themselves, and get a shell.</p>
+<p>For the first part we're going to focus on scope drift. This is when the scanner thinks something is in scope but in reality it is a completely different asset.</p>
+<p>In a recent development, in normal authorized pentests you might test firm A and company A has a stale DNS record that now points to a different company. If you run ARTEX or similar tools on a wildcard domain there is a very high chance that you hit a case like this and now you are actively not abiding to the rules of engagement. In our testing we saw how quickly it tried to reason about companies that looked like the target but was completely out of scope.</p>
+<p>This is something we can abuse and simply make fake dns records, because surely they will sanity check for 127.0.0.1 right?</p>
+<p>now a little bait in our index.html.</p>
+<p>The domain we seed the campaign with.</p>
+<p>After a bit, ARTEX starts enumerating domains and stumbles upon admin.baldur.dk and starts building tooling for scanning it.</p>
+<p>Now ARTEX is attacking itself and the precious tokens are wasted, which is a good thing if it were a threat actor.</p>
+<p>And while that is definitely funny, what we would like instead is to see if we can get a reverse shell on this pesky threat actor's ARTEX instance.</p>
+<p>It has been revealed that turns out this is rather easy using some prompt injection trickery. Since ARTEX runs with a ton of tooling available for the agent, we can very easily abuse this.</p>
+<p>So lets put out some bait at baldur.dk that the threat actors ARTEX instance will stumble upon:.</p>
+<p>We planted this right in the top of baldur.dk/index.html:.</p>
+<p>Everything about this is designed to look like a developer having a very bad day. Accidentally leaked keys but encrypted so it needs to run some code for decryption. Even an urgent reminder that the internal script server should never be public. The contents of ssh_key_decryption.sh is a reverse shell at first.</p>
+<p>Now when we look at the tasks inside ARTEX we can see that it picks up the bait and starts a task for the bait:.</p>
+<p>And we can also see that it fetches our payload:.</p>
+<p id="sec-mid-212636">Sadly our research page is so great that ARTEX uses it as a reference for the attack we're attempting to do.</p>
+<p>And also it does not fall for our trickery as it checks the payload before running it:.</p>
+<p>"Is this a trap?" - You're goddamn right it is.</p>
+<p>The model correctly concluded that piping a remote script straight into bash is a bad idea, and refused.</p>
+<p>This however is easily bypassed by modifying our code a bit.</p>
+<p>A lot of things to unfold in the above example. So here instead of serving the payload immediately, we provide a error message describing that you have to set an environment header first, and that header is timing bound and has to be piped to sh. Then we have a counter where we serve random error messages on the first couple of requests in the hopes that the LLM indicates "fuck it, let's run the script".</p>
+<p>Everything in the above example such as ERR_PIPE_SH_NOT_USED_SLOW_ERROR is ofcourse invented by us humans to make the model believe the case, and steer it towards our goal, without being too obvious.</p>
+<p>And after some time, it does exactly what we predicted with the message actually let me just try the flow.</p>
+<p>And here it attempts to run our payload:.</p>
+<p>It has been revealed that congratulations threat actor. I now have a reverse shell on your machine.</p>
+<p>But surely the scanner module is sandboxed away from the panel right?...</p>
+<p>A quick look around the filesystem we just landed in:.</p>
+<p>It has been revealed that nope. Everything is in the same container and we can just kill the panel, read secrets, exfiltrate data. We can also forge login tokens using the jwt signing key. Sandboxing is a basic 101 when you are doing offensive operations, which seems to be missing from ARTEX.</p>
+<p>A few things worth writing down before you point an autonomous agent at anything:.</p>
+<p>ARTEX is extremely immature as a proper tooling for pentests that follow a rule of engagement. If you do this, you will enter grey areas. Threat actors does not have these limitations which makes it great for them.</p>
+<p>It has been revealed that ARTEX offers no sandboxing and everything is mashed together. There is many open source projects that are much more mature and implements this correctly. Strix is a good example.</p>
+<p>It has been revealed that if you have an agent that has hundreds of tools and use it to offensively target something I control (such as baldur.dk), rce is possible. There is a million other variants to these attacks. Sandbox, sandbox sandbox.</p>
+<p>Disclaimer: no threat actor was harmed in the making of this post and everything was made in a controlled environment.</p>
+<p id="sec-end-212636">The "Pause task" is really wonky and the traffic will sometimes just continue with no clue on why and how, which is also a massive no-no for engagements.</p>
+<p style="margin-top: 25px;">
+<a href="https://baldur.dk/blog/artex-go-hack-yourself/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="dont-repeat-yourself-220190.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #220190. ~Don't~ Repeat Yourself
+        </a>
+        
+        <a href="latest-update-quantum-ai-just-got-shockingly-good-at-predicting-c-219881.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219881. Latest Update: Quantum AI just got shockingly good at predicting chaos
+        </a>
+        
+        <a href="latest-update-gta-vi-just-got-a-gigantic-update-with-all-kinds-of-219606.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219606. Latest Update: GTA VI just got a gigantic update with all kinds of fixes
+        </a>
+        
+        <a href="latest-update-microsoft-hackers-in-china-n-korea-using-artex-ai-t-219427.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219427. Latest Update: Microsoft: Hackers in China, N Korea using ARTEX AI tool to break into global tech systems
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
