@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building a Fully Local RAG Pipeline from Scratch with Python, Ollama, and ChromaDB</title>
+    <meta name="description" content="According to recent reports, large Language Models (LLMs) are great at reasoning and writing, but they have one major limitation: they only know what they ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/building-a-fully-local-rag-pipeline-from-scratch-with-python-olla-230977.html">
+    <meta property="og:title" content="Building a Fully Local RAG Pipeline from Scratch with Python, Ollama, and ChromaDB">
+    <meta property="og:description" content="According to recent reports, large Language Models (LLMs) are great at reasoning and writing, but they have one major limitation: they only know what they ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1z40cxa2r8jjotlu75ey.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/building-a-fully-local-rag-pipeline-from-scratch-with-python-olla-230977.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building a Fully Local RAG Pipeline from Scratch with Python, Ollama, and ChromaDB", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1z40cxa2r8jjotlu75ey.jpg"], "datePublished": "2026-12-01T08:14:44", "dateModified": "2026-12-01T08:21:06.923750", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/building-a-fully-local-rag-pipeline-from-scratch-with-python-olla-230977.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Building a Fully Local RAG Pipeline from Scratch with Python, Ollama, and ChromaDB</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 5 min read (986 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, large Language Models (LLMs) are great at reasoning and writing, but they have one major limitation: they only know what they were trained on.</li><li style='margin-bottom:6px;'>That is where RAG (Retrieval-Augmented Generation) comes in.</li><li style='margin-bottom:6px;'>Industry observers note that understanding the RAG Pipeline: Offline vs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-230977"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-230977"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-230977"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Building a Fully Local RAG Pipeline from Scratch with Python, Ollama, and ChromaDB" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F1z40cxa2r8jjotlu75ey.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-230977">According to recent reports, large Language Models (LLMs) are great at reasoning and writing, but they have one major limitation: they only know what they were trained on. They have no idea what is inside your private PDFs, company docs, or personal study notes.</p>
+<p>That is where RAG (Retrieval-Augmented Generation) comes in. Instead of relying solely on a model's pretraining, RAG connects an LLM to an external knowledge base so it can fetch relevant facts at query time and generate grounded, accurate answers.</p>
+<p>Industry observers note that understanding the RAG Pipeline: Offline vs. Online (and Local vs. Cloud)
+Every RAG system is built around two core pipelines working together:.</p>
+<p>Sources indicate that the Offline Ingestion Pipeline: Runs when you add documents. It extracts text, splits it into smaller overlapping chunks, converts those chunks into numerical vectors (embeddings), and stores them in a vector database.</p>
+<p>It has been revealed that the Online Query Pipeline: Runs in real time when you ask a question. It embeds your question, searches the vector database for the most relevant chunks, injects them into a prompt, and asks the LLM to answer strictly using that context.</p>
+<p>It has been revealed that when people talk about a Local RAG Pipeline versus an Online (Cloud) RAG Pipeline, the difference is where the brains live. An online/cloud RAG sends your documents and prompts to third-party APIs (like OpenAI or Gemini) and managed cloud databases. A Local RAG Pipeline runs everything—the embedding model, the vector database, and the LLM—directly on your own machine. That means 100% data privacy, zero API costs, and full offline capability.</p>
+<p>This project is a local "Chat with Your PDFs" assistant built from scratch in Python without heavy abstraction frameworks. You drop PDF files into a folder, index them into a local vector database, ask questions in your terminal, and get grounded answers with source citations—plus an automated evaluation script to measure how accurate the system actually is.</p>
+<p>To truly learn how RAG works under the hood, I avoided black-box frameworks and built three focused Python scripts:.</p>
+<p>Industry observers note that ingest.py (Document Ingestion): Reads PDFs from a local docs/ folder, splits the text into overlapping chunks, generates vector embeddings locally, and persists them into ChromaDB. It also syncs deletions so removed PDFs don't linger in the database.</p>
+<p>chat.py (Retrieval &amp; Generation): Takes a user question from the terminal, retrieves the top matching chunks via semantic search, streams a grounded answer from a local LLM, and cites the source PDF filenames.</p>
+<p>eval.py (Automated Evaluation): Uses an LLM-as-a-Judge approach against a custom JSON test set (eval_dataset.json) to score Retrieval Recall (did search find the right text?) and Answer Faithfulness (did the LLM avoid hallucinating?).</p>
+<p>Here is how data flows through the system:.</p>
+<p>Ingestion: PDFs → pypdf (text extraction) → Chunker (overlapping slices) → nomic-embed-text (embeddings) → ChromaDB (local persistent storage).</p>
+<p id="sec-mid-230977">Querying: User Question → nomic-embed-text → ChromaDB (cosine similarity search) → Top-K Chunks + Prompt → llama3.2:3b → Streamed Answer + Citations.</p>
+<p>Step 1: Setting Up the Local Models.</p>
+<p>First, I installed Ollama and pulled the two local models—one for embeddings and one for chat:.</p>
+<p>Then I created a Python virtual environment and installed the only three packages needed:.</p>
+<p>Step 2: Building the Ingestion Pipeline (ingest.py)
+The ingestion script extracts text from every PDF in ./docs, breaks it into overlapping chunks (so sentences aren't cut off mid-thought), embeds each chunk with nomic-embed-text, and saves the vectors + metadata into ChromaDB's.</p>
+<p>Real-world gotcha I hit: When I deleted a PDF from my docs/ folder, its old chunks still revealed up in search results! Deleting a file doesn't automatically wipe its vectors from ChromaDB. I fixed this by adding a sync check in ingest.py that compares the current docs/ folder against the source metadata stored in ChromaDB and deletes any orphaned records.</p>
+<p>Step 3: Building the Query &amp; Chat Loop (chat.py)
+When the user types a question, chat.py embeds the query using the exact same embedding model (nomic-embed-text), fetches the top matching chunks from ChromaDB, and passes them into a strict system prompt for llama3.2:3b:.</p>
+<p>According to recent reports, debugging lesson: Early on, the assistant refused to answer a question even though I knew the answer was in the PDF. Printing the retrieved chunks before sending them to the LLM immediately showed why: my initial 500-character chunks were too small and were cutting off context. Increasing the chunk size and fetching more chunks (n_results) 
+solved it.</p>
+<p>Step 4: Measuring Quality with eval.py.</p>
+<p>Industry observers note that to stop guessing whether tweaks actually improved the pipeline, I built eval.py. It loads a set of test questions and ground-truth answers from eval_dataset.json, runs the RAG pipeline, and asks llama3.2:3b to return a structured JSON score (0.0 to 1.0) for both Retrieval Recall and Answer Faithfulness.</p>
+<p>To keep it fast on local hardware, I batch-embedded all test questions upfront (so Ollama doesn't repeatedly swap between the embedding model and chat model) and combined both metrics into a single judge call.</p>
+<p>Building this from scratch made one thing crystal clear: most RAG bugs are retrieval bugs, not LLM bugs. Getting chunking, metadata syncing, and evaluation right matters far more than tweaking prompts.</p>
+<p>The orphaned-chunk gotcha is the part that would have bitten me. Deleting a PDF and still getting its chunks back in search results is exactly the kind of silent failure that looks like a model problem when it is really a sync problem — your line that most RAG bugs are retrieval bugs, not LLM bugs, lands because you show the work behind it.</p>
+<p id="sec-end-230977">One question on the eval side: eval.py uses llama3.2:3b as the judge for Retrieval Recall and Answer Faithfulness, and the same model writes the answers. Did you notice any self-grading bias there, and did the scores actually move when you raised the chunk size past 500 characters? I am curious which test question still fails even after the fix.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/devkshitij7/building-a-fully-local-rag-pipeline-from-scratch-with-python-ollama-and-chromadb-4l4d" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="reachy-mini-goes-fully-local-231498.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231498. Reachy Mini goes fully local
+        </a>
+        
+        <a href="building-cost-efficient-enterprise-rag-applications-with-intel-ga-219806.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219806. Building Cost-Efficient Enterprise RAG applications with Intel Gaudi 2 and Intel Xeon
+        </a>
+        
+        <a href="serving-a-local-llm-to-several-owners-ollama-lm-studio-llamacpp-a-219684.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219684. Serving a Local LLM to Several Owners: Ollama, LM Studio, llama.cpp and vLLM Benchmarked
+        </a>
+        
+        <a href="kv-cache-from-scratch-in-nanovlm-231747.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231747. KV Cache from scratch in nanoVLM
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

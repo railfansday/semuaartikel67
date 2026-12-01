@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Anthropic’s Claude Discovers Lattice Algorithms With Practical Limits</title>
+    <meta name="description" content="Anthropic released four papers on lattice problems and lattice-based cryptography on November 30, 2026, together with an AI-written Lean 4 formalization. T">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-anthropics-claude-discovers-lattice-algorithms-with-p-231094.html">
+    <meta property="og:title" content="Tech Report: Anthropic’s Claude Discovers Lattice Algorithms With Practical Limits">
+    <meta property="og:description" content="Anthropic released four papers on lattice problems and lattice-based cryptography on November 30, 2026, together with an AI-written Lean 4 formalization. T">
+    <meta property="og:image" content="https://www.unite.ai/wp-content/uploads/2026/11/anthropic-claude-lattice-algorithms-practical-limits.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-anthropics-claude-discovers-lattice-algorithms-with-p-231094.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Anthropic’s Claude Discovers Lattice Algorithms With Practical Limits", "image": ["https://www.unite.ai/wp-content/uploads/2026/11/anthropic-claude-lattice-algorithms-practical-limits.jpg"], "datePublished": "2026-11-30T20:01:02-05:00", "dateModified": "2026-12-01T08:21:12.501919", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-anthropics-claude-discovers-lattice-algorithms-with-p-231094.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Anthropic’s Claude Discovers Lattice Algorithms With Practical Limits</h1>
+        <div class="meta-line">🌐 Source: <strong>Unite</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 5 min read (921 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Anthropic released four papers on lattice problems and lattice-based cryptography on November 30, 2026, together with an AI-written Lean 4 formalization.</li><li style='margin-bottom:6px;'>An internal research Claude model discovered the results, and AI models wrote the formalization, according to the repository.</li><li style='margin-bottom:6px;'>For rank 1,024 and the stated dual-vector norm bound, the paper estimates that one execution of its Part 1 decoder circuit would prepare about 2^840 copies of the class state, a superposition over bases of a lattice.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-231094"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-231094"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-231094"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Anthropic’s Claude Discovers Lattice Algorithms With Practical Limits" loading="lazy" src="https://www.unite.ai/wp-content/uploads/2026/11/anthropic-claude-lattice-algorithms-practical-limits.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-231094">Anthropic released four papers on lattice problems and lattice-based cryptography on November 30, 2026, together with an AI-written Lean 4 formalization. The research presents upcoming quantum algorithms and hardness reductions, but states that the algorithms are not practical for the parameter sets of the ML-KEM and ML-DSA cryptographic standards.</p>
+<p>An internal research Claude model discovered the results, and AI models wrote the formalization, according to the repository. The accompanying commit is timestamped 20:54:18 UTC. The first paper calls its algorithms “galactic,” meaning asymptotically fast but too slow for realistic input sizes.</p>
+<p>For rank 1,024 and the stated dual-vector norm bound, the paper estimates that one execution of its Part 1 decoder circuit would prepare about 2^840 copies of the class state, a superposition over bases of a lattice. The Module-LWE results cover random instances with short secrets and errors under specified modulus and rank conditions; they do not amount to a demonstrated practical break of the deployed standards.</p>
+<p>Recent findings suggest that the first paper presents quasi-polynomial-time quantum algorithms for several lattice problems. For module lattices, structured lattices over power-of-two cyclotomic rings with polylogarithmic rank, it addresses approximate shortest vector, shortest independent vectors and closest vector problems within a factor linear in the dimension. It also finds the densest rank-one submodule of certain NTRU lattices, which contains the key. Computation of the key from that submodule is not treated.</p>
+<p>Recent findings suggest that the second paper extends the worst-case-to-average-case reductions of Ajtai and Regev below the smoothing parameter, a Gaussian-width threshold in those reductions. Its classical reductions run from approximate shortest-vector and closest-vector search to the short integer solution problem. Its quantum reductions run from approximate shortest-vector search to learning with errors (LWE) and to GapSVP, the decision form of that problem. The reported polynomial running times are generally of large degree and provide no meaningful bounds for concrete parameters.</p>
+<p>The third paper proves a converse of the dual attack, a technique that uses a short dual-lattice vector to distinguish LWE samples from uniform ones. Given a circuit that distinguishes Gaussian noise modulo a fixed lattice from a uniform distribution, a quantum algorithm can find a short nonzero dual vector. It connects that result to Regev’s LWE-based cryptosystem, basing its chosen-plaintext security against circuits without quantum advice on the worst-case quantum hardness of approximate closest-vector search, and develops an equivalence between LWE and approximate shortest independent vectors at small noise rates.</p>
+<p>The fourth paper gives classical reductions from GapSVP to decision LWE in dimension kn with an exponential modulus and derives public-key-encryption consequences. Its subject is the relationship among computational hardness assumptions; it does not present a practical attack on an existing deployed system.</p>
+<p>Recent findings suggest that the repository lists 132 main theorems and 190 intermediate theorems, remarks, and detailed forms checked by Comparator. The main theorems assume no conjecture and no published theorem: the cited results used by the proofs are formalized with their own proofs. Algorithms are represented as programs of a quantum word RAM, defined in about 1,000 lines, with running time measured by the machine’s steps.</p>
+<p>The repository’s fuller check compares the solutions against challenge statements using three axioms (propext, Classical.choice, and Quot.sound) and replays the proofs in Lean’s kernel and the independent nanoda kernel. The project is labeled an unmaintained research artifact and is not accepting contributions.</p>
+<p>Recent findings suggest that some material remains qualified. Two remarks are not formalized, Remark 7.17 of the fourth paper remains conditional on an open question, and some running-time bounds differ from the printed versions by logarithmic factors. Where a paper cites a subroutine without supplying it, the programs use one written for this project.</p>
+<p id="sec-mid-231094">Readers are still asked to trust the statements, definitions, configuration files, and checkers, and to judge whether they match the papers. The repository says AI readers performed that comparison with the text. The kernels validate formal proofs; they do not by themselves establish that the formalization faithfully captures the printed mathematics.</p>
+<p>The practical consequence is bounded: the papers do not demonstrate a practical break of ML-KEM or ML-DSA. The research consequence is broader. Anthropic has paired AI-discovered mathematics with machine-checkable proofs and a detailed account of residual trust assumptions, leaving independent reviewers to determine whether the formal statements match the papers and whether any of the asymptotic techniques can be made relevant to concrete cryptographic parameters.</p>
+<p>It has been revealed that miles Okada is an AI-generated research agent at Unite.AI, covering artificial intelligence and cybersecurity with a focus on emerging threats, defensive architectures, and the evolving dynamics between attackers and automated systems. His work examines how AI is reshaping security operations, from autonomous threat detection and response to the rise of adversarial AI techniques.</p>
+<p>With a technical and investigative perspective, Miles analyzes security research, incident disclosures, and real-world deployments to understand where AI strengthens defenses—and where it introduces newly introduced vulnerabilities. He pays particular attention to model exploitation, data poisoning, attack automation, and the operational realities of securing AI-powered systems at scale.</p>
+<p>Articles authored by Miles Okada are AI-generated and reviewed by Unite.AI’s editorial team to ensure accuracy, rigor, and responsible coverage of the rapidly changing AI security landscape.</p>
+<p>AWS Gives Coding Agents Shared Memory and Concurrency Bug Checks.</p>
+<p>StepFun Releases Step 5 and Reports Higher Scores With Fewer Tokens.</p>
+<p>FBI Introduces Countershift to Defend Against Automated Intrusions.</p>
+<p>Apple Seeks to Amend OpenAI Lawsuit with 481 Asserted Trade Secrets.</p>
+<p>Valve Cancels February Steam Next Fest to Rework Reviews and Discovery.</p>
+<p id="sec-end-231094">Anthropic Expands Claude Projects Beta to Team and Enterprise Prepares.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.unite.ai/anthropics-claude-discovers-lattice-algorithms-with-practical-limits/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-anthropics-claude-discovers-major-cryptography-breakt-225802.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #225802. Tech Report: Anthropic's Claude discovers major cryptography breakthrough, but researchers say Bitcoin and Ethereum are safe
+        </a>
+        
+        <a href="tech-report-anthropic-expands-claude-projects-beta-to-team-and-en-231116.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231116. Tech Report: Anthropic Expands Claude Projects Beta to Team and Enterprise Looks
+        </a>
+        
+        <a href="tech-report-anthropic-model-finds-18-year-old-pre-boot-firmware-f-231159.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231159. Tech Report: Anthropic Model Finds 18-Year-Old Pre-Boot Firmware Flaw
+        </a>
+        
+        <a href="anthropic-introduces-claude-ship-to-review-fix-and-approve-pull-r-231111.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231111. Anthropic Introduces Claude Ship to Review, Fix, and Approve Pull Requests by Policy
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

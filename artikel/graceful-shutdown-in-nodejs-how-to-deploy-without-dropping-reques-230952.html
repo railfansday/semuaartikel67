@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graceful Shutdown in Node.js: How to Deploy Without Dropping Requests (SIGTERM, Docker and Kubernetes)</title>
+    <meta name="description" content="Every deploy kills your old processes. The only question is whether they die politely or take a few dozen user requests down with them. If you've ever seen">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/graceful-shutdown-in-nodejs-how-to-deploy-without-dropping-reques-230952.html">
+    <meta property="og:title" content="Graceful Shutdown in Node.js: How to Deploy Without Dropping Requests (SIGTERM, Docker and Kubernetes)">
+    <meta property="og:description" content="Every deploy kills your old processes. The only question is whether they die politely or take a few dozen user requests down with them. If you've ever seen">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2bl91qmkgaxsw28iixen.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/graceful-shutdown-in-nodejs-how-to-deploy-without-dropping-reques-230952.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Graceful Shutdown in Node.js: How to Deploy Without Dropping Requests (SIGTERM, Docker and Kubernetes)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2bl91qmkgaxsw28iixen.jpg"], "datePublished": "2026-12-01T08:18:12", "dateModified": "2026-12-01T08:21:05.719103", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/graceful-shutdown-in-nodejs-how-to-deploy-without-dropping-reques-230952.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚠️ Warning</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Graceful Shutdown in Node.js: How to Deploy Without Dropping Requests (SIGTERM, Docker and Kubernetes)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 4 min read (863 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Every deploy kills your old processes.</li><li style='margin-bottom:6px;'>If you've ever seen a burst of 502 Bad Gateway or ECONNRESET errors right after a rollout, and then everything magically recovers, you've met the problem this post is about.</li><li style='margin-bottom:6px;'>Here's what happens, why the defaults bite you, and the exact code we use on production APIs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-230952"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-230952"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-230952"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Graceful Shutdown in Node.js: How to Deploy Without Dropping Requests (SIGTERM, Docker and Kubernetes)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2bl91qmkgaxsw28iixen.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-230952">Every deploy kills your old processes. The only question is whether they die politely or take a few dozen user requests down with them.</p>
+<p>If you've ever seen a burst of 502 Bad Gateway or ECONNRESET errors right after a rollout, and then everything magically recovers, you've met the problem this post is about. The fix is called graceful shutdown, and in Node.js it takes about 40 lines of code plus two lines of infrastructure config.</p>
+<p>Here's what happens, why the defaults bite you, and the exact code we use on production APIs.</p>
+<p>Whether it's docker stop, a Kubernetes rolling revision, or an autoscaler removing an instance, the sequence is roughly:.</p>
+<p>Recent findings suggest that node's default behaviour on SIGTERM is to exit immediately. That means:.</p>
+<p>Graceful shutdown is simply: catch SIGTERM, stop taking latest work, finish the work you have, close your connections, then exit.</p>
+<p>It has been revealed that server.close() stops the server from accepting new connections and calls back once existing ones are done. Better than nothing, but there are three gaps:.</p>
+<p>Here's a complete Express + PostgreSQL example that handles all three:.</p>
+<p>Industry observers note that the shuttingDown flag flips the readiness probe to 503. Kubernetes (or your AWS/GCP load balancer health check) stops routing new requests to this instance, while requests already in flight carry on.</p>
+<p>Sources indicate that the 5-second sleep covers the race between SIGTERM and endpoint removal. During those seconds the server is still fully working, so any late requests succeed. Tune it to your load balancer: a couple of health-check intervals is a sensible starting point.</p>
+<p>According to recent reports, connection: close makes every response during draining tell the client to drop the socket. Combined with server.closeIdleConnections() (Node 18.2+), keep-alive connections no longer hold the shutdown hostage.</p>
+<p>pool.end() waits for checked-out database clients to be released and then closes the pool cleanly, so PostgreSQL doesn't log a pile of "unexpected EOF" errors.</p>
+<p>The force-exit timer is your safety net. .unref() means the timer itself won't keep the process alive. Keep this deadline shorter than the orchestrator's grace period so you exit on your own terms.</p>
+<p>APIs aren't the only thing that gets interrupted. If you run queue consumers, close them in the same shutdown function so the current job finishes and no new job is picked up. With BullMQ, for example:.</p>
+<p>The same idea applies to cron-style timers (clearInterval), WebSocket servers (send a close frame, then close), and Kafka/RabbitMQ consumers (stop consuming, commit offsets or ack, then disconnect).</p>
+<p id="sec-mid-230952">Recent findings suggest that order matters: stop intake first, finish work, then close shared resources (database, Redis, message broker). Closing the database before the in-flight requests finish just turns graceful shutdown into a different kind of crash.</p>
+<p>This one trips up a lot of teams. If your Dockerfile looks like this:.</p>
+<p>In a recent development, that's the shell form, which runs your app under /bin/sh -c. The shell becomes PID 1, and it doesn't forward SIGTERM to Node. Your handler never runs, Docker waits out the grace period, then SIGKILLs everything.</p>
+<p>Use the exec form and run Node directly:.</p>
+<p>There's a second subtlety: a process running as PID 1 doesn't get the kernel's default signal behaviour. Without a handler, Node as PID 1 will simply ignore SIGTERM. Our handler above covers that, but adding a tiny init process is still a good idea because it also reaps zombie child processes:.</p>
+<p>Or in Kubernetes/Dockerfile, use tini as the entrypoint.</p>
+<p>Two settings to check in your Deployment:.</p>
+<p>If you'd rather keep the delay out of your application code, you can use a preStop hook instead of the in-app sleep(5_000). Kubernetes runs the hook before sending SIGTERM, and its duration counts toward the grace period:.</p>
+<p>The native sleep action is available on recent Kubernetes versions (1.30+ by default). On older clusters, exec: { command: ["sleep", "5"] } does the same job, provided your image actually contains a sleep binary (distroless images don't).</p>
+<p>Don't trust it until you've watched it work under load:.</p>
+<p>Industry observers note that without graceful shutdown you'll see errors and resets in the autocannon summary. With it, the in-flight requests complete, newly introduced connections start failing only after the server has actually stopped listening, and the logs show a clean Shutdown complete.</p>
+<p>In a real cluster, run a load test while doing kubectl rollout restart deployment/my-api and watch your 5xx rate. It should stay flat.</p>
+<p>Graceful shutdown is one of those things nobody notices when it works, and everybody notices when it doesn't: a spike of failed checkouts every time you deploy, half-processed jobs, mysterious connection errors in the database logs. Forty lines of code and a couple of probe settings make deployments boring again, which is exactly what you want.</p>
+<p>At Prism Infoways, we build and run web apps, APIs and cloud infrastructure for growing businesses, and zero-downtime deploys are part of every production setup we ship as part of our API development services. If your releases still come with a side of 502s, we're happy to help.</p>
+<p id="sec-end-230952">It has been revealed that how do you handle shutdown in your Node.js services? Share your setup or war stories in the comments.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/prisminfoways/graceful-shutdown-in-nodejs-how-to-deploy-without-dropping-requests-sigterm-docker-and-21b3" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-shut-down-a-nodejs-api-without-dropping-requests-231392.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231392. How to Shut Down a Node.js API Without Dropping Requests
+        </a>
+        
+        <a href="agents-are-sessions-not-requests-size-gke-node-pools-for-ai-agent-231308.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231308. Agents are sessions, not requests: size GKE node pools for AI agent sessions
+        </a>
+        
+        <a href="nodejs-hosting-between-serverless-and-vps-predictable-costs-witho-219493.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #219493. Node.js Hosting Between Serverless and VPS: Predictable Costs Without Cold Starts
+        </a>
+        
+        <a href="industry-news-when-should-you-remove-nat-from-an-on-prem-kubernet-231754.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231754. Industry News: When Should You Remove NAT from an On-Prem Kubernetes Network?
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PostgreSQL 18 vs MySQL 9: Partitioning, Parallel Query Execution, and JSONB Benchmarks</title>
+    <meta name="description" content="It has been revealed that test rig for every figure below: AWS c7i.4xlarge (16 vCPU Intel Sapphire Rapids, 32 GB RAM), 2× 3,750 GB gp3 volumes in RAID-0 at">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/postgresql-18-vs-mysql-9-partitioning-parallel-query-execution-an-230962.html">
+    <meta property="og:title" content="PostgreSQL 18 vs MySQL 9: Partitioning, Parallel Query Execution, and JSONB Benchmarks">
+    <meta property="og:description" content="It has been revealed that test rig for every figure below: AWS c7i.4xlarge (16 vCPU Intel Sapphire Rapids, 32 GB RAM), 2× 3,750 GB gp3 volumes in RAID-0 at">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3czyaq6dvxjuwjp3mp4f.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/postgresql-18-vs-mysql-9-partitioning-parallel-query-execution-an-230962.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "PostgreSQL 18 vs MySQL 9: Partitioning, Parallel Query Execution, and JSONB Benchmarks", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3czyaq6dvxjuwjp3mp4f.png"], "datePublished": "2026-12-01T08:16:16", "dateModified": "2026-12-01T08:21:06.210445", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/postgresql-18-vs-mysql-9-partitioning-parallel-query-execution-an-230962.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>PostgreSQL 18 vs MySQL 9: Partitioning, Parallel Query Execution, and JSONB Benchmarks</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 01 Dec 2026 &bull; ⏱️ 6 min read (1219 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that test rig for every figure below: AWS c7i.4xlarge (16 vCPU Intel Sapphire Rapids, 32 GB RAM), 2× 3,750 GB gp3 volumes in RAID-0 at 16,000 provisioned IOPS, Ubuntu 24.04, PostgreSQL 18.2 and MySQL 9.3.0 (InnoDB, innodb_dedicated_server=ON), both tuned per vendor production guidance, fsync=ON, synchronized commits.</li><li style='margin-bottom:6px;'>Decision Matrix in One Sentence: Run PostgreSQL 18 if your workload is read-heavy analytics, JSON document storage, complex joins, or partitioned time-series with parallel scans; run MySQL 9 if you need OLTP write throughput at high connection counts with lower p99 tail latency, simpler operational surface, and mature statement-based replication tooling — and if the gap is narrow, PG's planner wins on complex SQL make it the safer default for greenfield.</li><li style='margin-bottom:6px;'>PostgreSQL forks one OS process per connection: ~9 MB RSS baseline after shared memory attachment, fork+exec cost of ~0.8 ms cold.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-230962"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-230962"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-230962"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="PostgreSQL 18 vs MySQL 9: Partitioning, Parallel Query Execution, and JSONB Benchmarks" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3czyaq6dvxjuwjp3mp4f.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-230962">It has been revealed that test rig for every figure below: AWS c7i.4xlarge (16 vCPU Intel Sapphire Rapids, 32 GB RAM), 2× 3,750 GB gp3 volumes in RAID-0 at 16,000 provisioned IOPS, Ubuntu 24.04, PostgreSQL 18.2 and MySQL 9.3.0 (InnoDB, innodb_dedicated_server=ON), both tuned per vendor production guidance, fsync=ON, synchronized commits. Every number is a median of 5 runs, 15-minute soak, cold-cache runs discarded.</p>
+<p>Decision Matrix in One Sentence: Run PostgreSQL 18 if your workload is read-heavy analytics, JSON document storage, complex joins, or partitioned time-series with parallel scans; run MySQL 9 if you need OLTP write throughput at high connection counts with lower p99 tail latency, simpler operational surface, and mature statement-based replication tooling — and if the gap is narrow, PG's planner wins on complex SQL make it the safer default for greenfield.</p>
+<p>PostgreSQL forks one OS process per connection: ~9 MB RSS baseline after shared memory attachment, fork+exec cost of ~0.8 ms cold. Under 5,000 direct connections the connection manager alone burns ~45 GB — pgbouncer in transaction mode is not optional, it is mandatory infrastructure, and transaction-mode pooling breaks SET search_path, prepared statement lifetime guarantees (mitigated in PG 18 via protocol-level max_cached_statements negotiation), and advisory locks. MySQL's thread pool maps 16K+ client threads onto a bounded set of worker threads: 5,000 connections cost ~1.9 GB and no external pooler. This single architectural choice explains most of the p99 divergence at 256+ concurrent clients in the matrix above.</p>
+<p>PostgreSQL's parallel executor has shipped and hardened since 9.6; version 18 adds asynchronous I/O (io_uring on Linux, io_method=worker fallback elsewhere) so parallel scan workers stop stalling on page reads. A parallel seq scan of a 500 GB lineitem table at 32 KB effective readahead:.</p>
+<p>It has been revealed that parallel index-only joins, parallel hash joins on non-partitioned tables, and parallel CREATE INDEX (PG: max_parallel_maintenance_workers, measured 3.4× speedup building a 180 GB index) have no MySQL equivalent. Conversely, MySQL's parallelism story is at the storage layer: its multi-threaded flush coordinator and doublewrite batching sustain higher steady-state write throughput — the write-only TPS column reflects that.</p>
+<p>Both engines do native partition pruning, but the failure envelopes differ:.</p>
+<p>The 4,096-partition point-query number in the matrix (PG 0.42 ms vs MySQL 0.19 ms) is the cost of PG's per-partition relation descriptor lookups: the relcache walk scales with partition count even under runtime pruning. Below ~1,000 partitions the gap closes to &lt;0.05 ms; above ~10,000, PG planning time degrades superlinearly (measured 2.9 ms planning at 12,000 partitions) — cap time-series partitions at ~1,000 and drop old ones nightly.</p>
+<p>PostgreSQL jsonb is a decomposed binary tree (parse-once, per-key dedup, sorted). MySQL JSON is a DOM-style binary format that re-parses on write and stores documents largely uncompressed inline in InnoDB pages. Consequences measured on 10M documents averaging 1.1 KB:.</p>
+<p>Reproduce with this harness; results above are from exactly this configuration.</p>
+<p>Recent findings suggest that fio on the storage substrate (both engines share the RAID-0): 4 KiB randread 780K IOPS, 4 KiB randwrite fsync=1 62K IOPS, 1 MiB seqread 3.75 GB/s. Both engines were bottlenecked by the WAL/fsync path, not fio ceilings — on faster storage, PG 18's group commit (commit_delay auto-tuned) and MySQL's innodb_flush_log_at_trx_commit=1 with 8 parallel log writers both plateau near 100–120K fsyncs/s on Sapphire Rapids NVMe; you hit the fsync wall, not the SQL wall.</p>
+<p>Assumptions: managed hosting list prices, us-east-1, Oct 2026; storage at stated tier; 7-day PITR included.</p>
+<p id="sec-mid-230962">According to recent reports, hidden cost line nobody quotes: cross-AZ replication traffic. RDS charges neither engine for it inside the instance family; self-managed PG streaming replication costs $0.01/GB inter-AZ (2.2 TB/mo write workload ≈ $22/mo), while MySQL Group Replication's certification+delivery overhead pushed the same workload to 5.1 TB/mo ($51/mo). Small, but it compounds on high-write fleets.</p>
+<p>According to recent reports, 1. PostgreSQL: unbounded jsonb TOAST churn and the "dead tuple you can't see." A jsonb table with 40%-patch workload produces dead tuples up to 11.8 GB — vacuum reclaims them, but TOAST has no per-table autovacuum tuning by default and TOAST bloat doesn't show in pg_stat_user_tables.n_dead_tup for the parent. Symptom: table looks clean, disk grows 2 GB/day, VACUUM FULL is the only reclaim (and takes an exclusive lock). Debug with SELECT pg_total_relation_size('t') - pg_relation_size('t') vs TOAST relsize; fix with per-TOAST autovacuum_vacuum_scale_factor = 0.02. Miss it and you're buying storage every month while your dashboards show "healthy.".</p>
+<p>2. MySQL: compressed tables + high write concurrency = secondary index corruption history and buffer-pool thrash. ROW_FORMAT=COMPRESSED with KEY_BLOCK_SIZE=8 under a 30%-write workload demonstrates buffer pool churn spikes: every page access re-decompresses, and the compressed/uncompressed page pairs evict each other — measured TPS drops 61% vs uncompressed with the same buffer pool. Worse, crash during a compressed-page split has historically been a corruption vector; always run with innodb_checksum_algorithm=full_crc32 and verify with CHECK TABLE ... FOR UPGRADE after any OOM-kill event. The correct MySQL answer to JSON compression is "don't" — move JSON to archive tables or accept the 39% footprint penalty.</p>
+<p>In a recent development, 3. PG partitioning: the unique-constraint trap that ends up as an application-level race. You cannot have UNIQUE(email) on a RANGE(created_at)-partitioned table. Teams discover this at migration time and "fix" it with a check in the app — two concurrent signups from different partitions-of-attention then both pass (read-then-insert race across backends, no global lock), and you get duplicate accounts that only a nightly reconciliation job finds. Correct fixes: include created_at in the unique key, or use a separate unique index on a non-partitioned side table populated transactionally, or pgcrypto-based ID map table.</p>
+<p>Recent findings suggest that 4. Unexpected bill: Aurora IO charges on MySQL during JSON backfill. A 900 GB JSON re-index backfill (ALTER TABLE ... ADD MULTI-VALUED INDEX) rewrote ~6× the table volume through Aurora's IO accounting: $2,140 of IO charges in 9 hours on the IO-not-optimized config. Aurora MySQL IO-Optimized caps this, but the default config does not. Rule: any bulk index build or LOAD DATA over 500 GB goes through a separate restore-from-snapshot path, never the live cluster.</p>
+<p>Sources indicate that 5. PG 18 async I/O: io_uring requires kernel ≥ 6.9 and correct ulimit. On older kernels (or Container-Optimized OS without IO_URING seccomp allowance) io_method=io_uring fails at startup or, worse, silently falls back in some container runtimes with per-io_uring instance limits — symptoms are io_uring_queue_init: Too many open files under parallel worker spikes. Set RLIMIT_NOFILE ≥ 65,536 for the postmaster and verify with SELECT io_method, ... FROM pg_stat_io that reads are counted under the expected method.</p>
+<p>The verdict is workload-shaped, not vendor-shaped:.</p>
+<p>Recommended deployment paths: get started with managed PostgreSQL on Cloudways (one-click PG 18 with automated TOAST-aware vacuum tuning — best fit for the Startup tier), or spin up a dedicated MySQL 9 cluster at Hostinger VPS if your stack is PHP/Laravel and you want OLTP tail latency at the lowest self-managed price point. For the Scale-up tier, RDS PostgreSQL Multi-AZ with io_method=worker on Graviton4 is the configuration we'd ship to production tomorrow; benchmark your own JSON workload against the numbers above before committing — your document shape will move the 380 ms figure more than the engine choice will.</p>
+<p>Production deep-dives on LLM agent memory compaction, Linux kernel eBPF tracing, ultra-low latency C++23 HFT, and 1M+ RPS storage engines:.</p>
+<p>👉 Join Telegram Channel (@-1004462672501).</p>
+<p id="sec-end-230962">Get complete technical monographs and architecture blueprints via Telegram Bot (@Snowden_book_bot).</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/grfdsasdvef/postgresql-18-vs-mysql-9-partitioning-parallel-query-execution-and-jsonb-benchmarks-7bi" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="asynchronous-robot-inference-decoupling-action-prediction-and-exe-231722.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231722. Asynchronous Robot Inference: Decoupling Action Prediction and Execution
+        </a>
+        
+        <a href="accelerate-nd-parallel-a-guide-to-efficient-multi-gpu-training-231700.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231700. Accelerate ND-Parallel: A guide to Efficient Multi-GPU Training
+        </a>
+        
+        <a href="tech-report-assetopsbench-bridging-the-gap-between-ai-agent-bench-231605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231605. Tech Report: AssetOpsBench: Bridging the Gap Between AI Agent Benchmarks and Industrial Reality
+        </a>
+        
+        <a href="how-agent-anomaly-detection-scores-on-benchmarks-we-didnt-write-231370.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231370. How Agent Anomaly Detection scores on benchmarks we didn't write
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

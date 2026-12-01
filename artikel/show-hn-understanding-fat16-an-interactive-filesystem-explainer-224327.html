@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show HN: Understanding FAT16 – an interactive filesystem explainer</title>
+    <meta name="description" content="ASCII Tweezers Â· 22 November 2026. Industry observers note that computer software evolves rapidly - there is a constant flux of new ideas coming to life a">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/show-hn-understanding-fat16-an-interactive-filesystem-explainer-224327.html">
+    <meta property="og:title" content="Show HN: Understanding FAT16 – an interactive filesystem explainer">
+    <meta property="og:description" content="ASCII Tweezers Â· 22 November 2026. Industry observers note that computer software evolves rapidly - there is a constant flux of new ideas coming to life a">
+    <meta property="og:image" content="https://fat16.asciitweezers.com/og.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/show-hn-understanding-fat16-an-interactive-filesystem-explainer-224327.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Show HN: Understanding FAT16 – an interactive filesystem explainer", "image": ["https://fat16.asciitweezers.com/og.png"], "datePublished": "2026-11-22", "dateModified": "2026-12-01T08:15:17.031020", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/show-hn-understanding-fat16-an-interactive-filesystem-explainer-224327.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Show HN: Understanding FAT16 – an interactive filesystem explainer</h1>
+        <div class="meta-line">🌐 Source: <strong>Asciitweezers</strong> &bull; 📅 22 Nov 2026 &bull; ⏱️ 17 min read (3378 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that computer software evolves rapidly - there is a constant flux of new ideas coming to life and old ones dying out.</li><li style='margin-bottom:6px;'>Let's take a close look at the inner workings of FAT16, part of a long lineage of filesystems which was invented in the 70s and is still widely used in 2026.</li><li style='margin-bottom:6px;'>Along the way we'll get our hands dirty and poke at the machinery while it's running, from formatting to defragmentation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-224327"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-224327"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-224327"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Show HN: Understanding FAT16 – an interactive filesystem explainer" loading="lazy" src="https://fat16.asciitweezers.com/og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-224327">ASCII Tweezers Â· 22 November 2026.</p>
+<p>Industry observers note that computer software evolves rapidly - there is a constant flux of new ideas coming to life and old ones dying out. But some pieces of software have incredible sticking power, persisting long after the factors that shaped their design are gone. They have adapted a bit over time, but have basically the same bones as they did when they were invented.</p>
+<p>Let's take a close look at the inner workings of FAT16, part of a long lineage of filesystems which was invented in the 70s and is still widely used in 2026.</p>
+<p>Along the way we'll get our hands dirty and poke at the machinery while it's running, from formatting to defragmentation.</p>
+<p>The filesystem, in its omnipresence, is mostly invisible. "What the hell is water?", as the fish asks. The short answer is that it's a subtle, understated jewel.</p>
+<p>It has been revealed that computer storage hardware has no concept of files or folders - there are only (billions and billions of) bytes. The filesystem is a set of algorithms that track and manage which bytes belong to which files, like a table of contents that maps out which pages belong to which chapters of a book.</p>
+<p>A filesystem normally takes over most or all of the disk and gatekeeps all access. In day-to-day use, we are happy to let that happen, because in return we get to have files and folders11 Yay! Files and folders! We love organizing our files hierarchically! without having to worry at all about the Tetris problem of how files should be arranged on disk.</p>
+<p>According to recent reports, the original version of FAT was created in 1977, and followed by FAT12 in 1980 as part of 86-DOS, which would later be acquired by Microsoft. This was an era where most personal computers didn't have internal storage, and most software ran from floppy disks which had capacities in the hundreds of kilobytes. The filesystem and its own data structures needed to be simple and compact to make the most of that limited space.</p>
+<p>Sources indicate that for software that booted from a floppy, the tiny, 448-byte bootloader program would need to contain enough logic to navigate the filesystem and load the rest of the program. So it's safe to say that the FAT filesystem was originally designed to be so simple that a 448-byte program can at least read it22 In general, this is not a good heuristic for whether something seems simple to a human layperson..</p>
+<p>According to recent reports, as hard drives became more common and grew to be tens of megabytes in size, the design of FAT12 hit its limits and so FAT16 was introduced in 1984 as a conceptually similar but extended version. It would later be succeeded by FAT32 in 1996 as hard drives kept getting bigger33 Just keep making the FAT bigger! Another decade can't hurt us!.</p>
+<p>According to recent reports, by this time, even competing operating systems like Mac OS, Linux, BeOS, Amiga and Acorn had some level of FAT support, making it possible to transfer files back and forth over floppy44 From what I'm told, this was still a risky process, and putting a DOS-formatted floppy into a Mac or vice versa always carried the possibility of losing all your data. Floppies in particular had a deeper level of possible incompatibility: how the binary data itself was encoded into magnetic fluxes. So having a filesystem driver isn't enough - you also need to have a mutually compatible disk controller. This is why tools like Greaseweazle are so useful for archival.. In their dominance, Microsoft never bothered to support the filesystems of their competitors.</p>
+<p>With the introduction of Windows XP in 2001, most PCs adopted NTFS, a different Microsoft filesystem with a much more modern and sophisticated design. But FAT32 stuck around in various memory cards, USB sticks, and whatever other drives needed cross-OS write support55 When Apple adopted Intel CPUs, it became possible to dual boot Windows and Mac on the same computer. To make it easier to pass files back and forth between the two OSes, one strategy was to keep the Windows partition formatted as FAT32, or else to carve out a shared FAT32 partition that both OSes would access.. If you were writing digital camera firmware in the early 2000s, FAT32 was the easy, definitely correct choice. Filesystems are high stakes - if there's a bug in your implementation, you corrupt people's data. So if you find yourself implementing one from scratch (and without an AI assistant or even Stack Overflow), you will reach for the simple, high-capacity and ubiquitous option.</p>
+<p>Although FAT32 supported large total volume sizes even by the standards of the era, typically up to 2 TB, any individual file couldn't be more than 4 GB, a ceiling that remained unchanged from FAT16. So there is one final successor version, exFAT, released in 2006, which bumps all the limits one last time. Still, FAT32 is both so old and so close to good enough that it probably remains the most ubiquitous.</p>
+<p>But let's rewind to that transitional period between floppies and hard drives, and get comfortable with FAT16.</p>
+<p>It has been revealed that as a historical note, there were several patches and updates to FAT16 over the years. We'll focus on the version known as FAT16B from 1987, which became the standard, along with a few minor additions.</p>
+<p>Before getting into the details, let's look at a high-level overview of how a FAT16 filesystem is organized. When you format a disk and create a FAT16 partition, it carves it up into a few regions that are specialized for different purposes.</p>
+<p>According to recent reports, the largest is the data area, which lives at the end of the disk and stores all the contents of every file. By itself, it's not very usable since all the files are broken into units called clusters and scattered across the disk, so any file might have its clusters appear out of order and be interleaved with clusters of other files or even fragments of deleted data. The data area largely doesn't label which clusters belong to which file or even where clusters start or end - it's just data soup.</p>
+<p>Recent findings suggest that returning to the start of the disk, the first 512 bytes are dedicated to the boot sector. This records key parameters about the filesystem, mostly sizing-related, like defining how big a cluster is. But most of the boot sector - 448 bytes of it - is reserved for the bootloader - executable code which tries to locate and load the operating system. In the case of DOS and Windows, this means partial logic for reading the filesystem itself66 In practice, some simplifying assumptions are made, such as only reading files in the root directory, and assuming they are contiguous. This is sufficient for a bootloader but allows omission of any logic to do with the FAT itself.. So in a way, the filesystem can ship with its own driver, albeit a very limited one - the raw text in this paragraph alone already blows past 448 bytes. This extreme constraint is a carryover from the floppy disk origins of the filesystem, but is completely unnecessary on a bigger hard drive. In any case, it's how FAT16 works.</p>
+<p>After the boot sector comes the File Allocation Table, after which FAT16 is named! It is a scale map of the data area77 The scale varies from 1:256 to 1:16k depending on how the disk is formatted. that lays out the ordering of clusters that make up each file. It also tracks free space. It has a fixed size that is baked in when the disk is formatted, of up to 128 KB. Since it plays such a crucial role, there are usually two copies of the FAT in case one gets corrupted.</p>
+<p>In a recent development, the last major region is the root directory. It has filenames, sizes and other metadata on files in the root directory. It has a fixed number of slots, so there's a strict limit to how many files can exist in the root directory. Note that this only applies to the root directory though - subdirectories work differently! Special treatment for the root directory is a carryover from FAT12, which originally did not have subdirectories at all. On FAT16, the limit is almost always set to 512 slots, resulting in 16 KB on disk dedicated to this metadata.</p>
+<p>Industry observers note that formatting the disk effectively wipes it and initializes the boot sector, FAT and root directory the way that FAT16 expects. During a quick format, the data area isn't touched, to save time and wear and tear on the disk88 There could be some leftover deleted data there, but according to the filesystem it's empty ð.</p>
+<p>Sources indicate that most filesystem parameters are baked into the boot sector at formatting time and don't change afterwards. A lot of them are size-related, like the number of bytes per sector or the number of sectors per cluster.</p>
+<p>A cluster is FAT16's smallest unit of data. The number of sectors per cluster is a tradeoff - a smaller number means more granular bookkeeping - more to keep track of when reading and writing - and a larger number means more wasted space, since even an empty file will take up at least one cluster.</p>
+<p>According to recent reports, each cluster is numbered in the FAT, which uses 16-bit entries in FAT16. This means that FAT16 can't manage more than 65,536 clusters99 In practice, the cap is slightly less than 65,536 due to some values being reserved., and together with 512 bytes per sector and sectors per cluster, which caps out at 641010 Confusingly, this field is 1 byte, which could hypothetically go up to 255, but (1) the spec insists that the value be a power of 2, which brings it down to 128, and (2) DOS-era implementations would multiply in bytes per sector to calculate bytes per cluster - at 128, this hits 65,536 bytes and would overflow the 16-bit CPU registers of the day, so down we go to 64., the largest FAT16 partition that can exist is 2 GB.</p>
+<p>It has been revealed that below is an interactive disk formatting demo. As you vary disk and cluster size, you can see how the contents of the boot sector change accordingly. Each field is visualized in a human-friendly way but the underlying bytes are rendered in hexadecimal. You can click any field to see more details.</p>
+<p>For the rest of this page, we will be using a disk with some non-traditional choices of parameters - this is less rigidly realistic, but it will make it easier to explore the disk and filesystem without getting bogged down.</p>
+<p>Here are the most significant liberties I'm taking:.</p>
+<p>With that, let's try reading some files!</p>
+<p id="sec-mid-224327">To read a file, we need to know which clusters it occupies as well as its size, since most files will not be an exact multiple of the cluster size.</p>
+<p>Directory listings are the fundamental entry point - they contain file names, sizes and the number of the first cluster in the file. For files which fit in a single cluster, that's the complete set of information needed. For bigger files, the FAT must be consulted.</p>
+<p>Recent findings suggest that but let's start with something simple. Below is an interactive display of the root directory of a disk. It highlights the key pieces of information but you can expand each row to show all fields and their underlying representation in individual bytes. Take a look at the directory listing for ALICE.TXT and then try reading its contents from the data area - it's below the cluster size of 512 bytes so there's no need to consult the FAT.</p>
+<p>You can explore the root directory and data area freely, but here are some points of interest to verify for yourself:.</p>
+<p>Reading larger files requires looking at the FAT, since directory listings only identify the first cluster belonging to the file. The FAT maps out each sequence of clusters belonging to the same file, regardless of how scattered and out-of-order they might be on disk.</p>
+<p>Each cluster in the data area gets a 2-byte entry in the FAT, plus 2 reserved entries at the start. Each entry either contains a special marker for free space (i.e. an unused cluster), the index of the next cluster in the chain, or else a special end-of-chain marker1313 Yes, this is just a linked list..</p>
+<p>Try it out in the next interactive exercise, by reading the entirety of DIRENT.INC - fittingly, it's the MS-DOS 4.0 source's own description of a directory entry. Start by checking its entry in the root directory, then move to the FAT and figure out the sequence of clusters to read from the data area.</p>
+<p>This system is very basic but flexible. Flipping back and forth between the FAT and the data area is annoying, but for small numbers of clusters you can just memorize the sequences (so can the computer!) and it's fairly efficient.</p>
+<p>To delete a file, you need to free up its entries in the FAT, and remove the directory listing so that nothing points to it. Nothing needs to happen in the data area itself - as long as the space is marked as free, it will eventually be overwritten by other files. But immediately after deletion, the contents of the file are still floating around on disk.</p>
+<p>Actually, even the directory listing remains mostly intact - in FAT16, the convention is to substitute 0xE5 as the first byte of the filename to mark it as deleted1515 0xE5 can be used in valid filenames - it means Ï (lower-case sigma) in MS-DOS's CP437 character encoding, as well as coming up frequently in Japanese kanji in Shift JIS encoding. In this case, the filesystem driver stores 0x05 in its place on disk and swaps it back when reading the name., after which the computer starts hiding that file from the user, but not to touch anything else.</p>
+<p>It has been revealed that why leave the directory listing intact? When the filesystem driver sees a truly empty directory entry - all zeroes - it assumes that all the remaining entries are also empty, and stops reading early. This is handy in the root directory, which could have hundreds of empty entries, and this saves some time. If you delete a file in the middle though, it needs to mark it as deleted, but not as the final entry, so it uses that 0xE5 marker instead to signify that there may be additional file entries afterward.</p>
+<p>As a happy side effect, if you delete a file accidentally, you may be able to recover it easily, especially if it fits in one cluster.</p>
+<p>Try it out for yourself below by deleting ALICE.TXT.</p>
+<p>Since this is a multi-step operation, it's interesting to consider what would happen in the case of a power outage.</p>
+<p>If you free up the clusters in the FAT first and then lose power, then you have a directory entry that doesn't point to anything. However, if you delete the directory entry and lose power before you can patch the FAT, then the result is "lost clusters" that eat up free space but can't be used by any file, at least until CHKDSK.EXE is run to scan and repair the filesystem.</p>
+<p>Writing a file is much like deleting a file in reverse, with the additional step that the data actually needs to get written to the data area. This usually happens before the FAT is updated so that even during a crash, the FAT doesn't end up pointing at corrupted or stale data.</p>
+<p>Before writing the data though, the FAT is consulted to find free space to use. Depending on how major the file is, more free clusters need to be found. Microsoft's FAT16 driver will just take the first free clusters it finds after whatever cluster was last allocated. This can lead to fragmentation if there are little free pockets of space that are too small to contain the latest file.</p>
+<p>It has been revealed that fragmentation is not ideal since it means the drive physically needs to jump to different locations to perform a read or write of that file. Each seek takes tens to hundreds of milliseconds, which may sound quick but is actually a big bottleneck on disk I/O speeds1616 The infamous Latency Numbers Everyone Should Know table illustrates it well. A disk seek is on a glacial timescale compared to most other things a computer does..</p>
+<p>According to recent reports, unfortunately, normal use of the filesystem - creating files, deleting them, editing them to be slightly larger and smaller - generates tons of these little pockets of free space scattered across the disk. Combined with FAT16's simplistic algorithm for allocating space, it's an extremely fragmentation-prone filesystem and the performance suffers because of it.</p>
+<p>Recent findings suggest that since fragmentation is such a problem on FAT-based filesystems, MS-DOS and Windows included a defragmentation utility that users could run as needed to optimize their disks. Actually, it was originally a third-party paid utility - Norton Speed Disk1717 Paying $150 in 1987 dollars to Mr. Norton himself for the ability to optimize some floppies is both incredibly quaint and incredibly hardcore. - that was so badly needed that Microsoft licensed a version of it for distribution with every copy of MS-DOS 6.0 and later.</p>
+<p>Defragmentation rearranges the clusters on disk so that each file's clusters are packed together in order instead of being mixed up with clusters from other files. If you were trying to repack a suitcase, you might take everything out and start over. Unfortunately, when repacking a disk, there is no comparable move of "take everything out" - everything has to be rearranged in place. If the disk is nearly full, it takes a lot more moves to complete the process.</p>
+<p>It has been revealed that similar to writing or deleting files, there is a careful order of operations so that corruption is minimized in the case of a crash or power outage. Defragmentation touches every file on disk, so it's critically important for it to be safe and reliable.</p>
+<p>As filesystems modernized, fragmentation suddenly ceased to be such a scourge on performance. And with solid state storage, additional seeks from fragmented files are not a bottleneck in the same way. Windows still does it, but it's a quiet background thing now. If you grew up diligently running DEFRAG.EXE overnight every weekend, it almost feels melancholic!</p>
+<p>Recent findings suggest that so, as a final toast to the defrag utility1818 and a final test of your esteemed abilities, I have prepared a tiny game where you can defragment a disk by hand. The goal is just to reach a fully defragmented state, but you can challenge yourself to do it in as few moves or as little time as possible.</p>
+<p>Sources indicate that during play, you switch back and forth between two modes - a directory listing mode where you see the first cluster for each distinct file, and a FAT mode where you see all the clusters for a given file. Try to memorize what you see to avoid wasting time.</p>
+<p>You can rearrange clusters by selecting them in FAT mode and then clicking on a free cluster to move them. It's not allowed to swap two clusters that are both occupied - that's unsafe during a crash!</p>
+<p>Try it out in easy mode first and move on to hard mode if you get the idea. Enjoy!</p>
+<p>Recent findings suggest that this article could keep going. How do long filenames work? How are subdirectories represented? What architectural choices were kept vs. revised for each FAT iteration? What were the technical challenges during the transition to NTFS? Reality has a surprising amount of detail, but even in the ephemeral world of software, so do filesystems that have stuck around for decades.</p>
+<p id="sec-end-224327">I hope this satisfies some curiosity in you1919 if it hasn't thoroughly destroyed your capacity for wonder and inspires a bit of appreciation for the mundane.</p>
+<p style="margin-top: 25px;">
+<a href="https://fat16.asciitweezers.com/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="introducing-waypoint-1-real-time-interactive-video-diffusion-from-231609.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231609. Introducing Waypoint-1: Real-time interactive video diffusion from Overworld
+        </a>
+        
+        <a href="waypoint-15-higher-fidelity-interactive-worlds-for-everyday-gpus-231556.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231556. Waypoint-1.5: Higher-Fidelity Interactive Worlds for Everyday GPUs
+        </a>
+        
+        <a href="industry-news-qwen-incidents-show-self-hosted-ai-models-need-stro-231081.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231081. Industry News: Qwen Incidents Show Self-Hosted AI Models Need Stronger Steering
+        </a>
+        
+        <a href="what-are-flour-enzymes-understanding-a-common-flour-ingredient-230915.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #230915. What are flour enzymes?: Understanding a common flour ingredient.
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

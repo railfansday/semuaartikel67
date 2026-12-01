@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes on the Martinez-Rueda Polygon Clipping Algorithm: Segments to Paths</title>
+    <meta name="description" content="In a recent development, the Martinez-Rueda algorithm computes boolean operations between polygons. It works at the segment level. This article describes t">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/notes-on-the-martinez-rueda-polygon-clipping-algorithm-segments-t-224297.html">
+    <meta property="og:title" content="Notes on the Martinez-Rueda Polygon Clipping Algorithm: Segments to Paths">
+    <meta property="og:description" content="In a recent development, the Martinez-Rueda algorithm computes boolean operations between polygons. It works at the segment level. This article describes t">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/notes-on-the-martinez-rueda-polygon-clipping-algorithm-segments-t-224297.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Notes on the Martinez-Rueda Polygon Clipping Algorithm: Segments to Paths", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-30T07:12:59", "dateModified": "2026-12-01T08:15:15.729540", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/notes-on-the-martinez-rueda-polygon-clipping-algorithm-segments-t-224297.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Notes on the Martinez-Rueda Polygon Clipping Algorithm: Segments to Paths</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 9 min read (1827 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, the Martinez-Rueda algorithm computes boolean operations between polygons.</li><li style='margin-bottom:6px;'>Recent findings suggest that this is part of a group of articles on the Martinez-Rueda Polygon algorithm.</li><li style='margin-bottom:6px;'>In a recent development, the Martinez-Rueda algorithm is a generic, versatile algorithm for calculating boolean operations between polygons such as intersections (also known as polygon clipping) as well as unions, differences, and XORs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-224297"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-224297"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-224297"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Notes on the Martinez-Rueda Polygon Clipping Algorithm: Segments to Paths" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-224297">In a recent development, the Martinez-Rueda algorithm computes boolean operations between polygons. It works at the segment level. This article describes the graph faces computation algorithm which is used to convert those segments to paths (lists of ordered points).</p>
+<p>Recent findings suggest that this is part of a group of articles on the Martinez-Rueda Polygon algorithm. The other articles are:.</p>
+<p>In a recent development, the Martinez-Rueda algorithm is a generic, versatile algorithm for calculating boolean operations between polygons such as intersections (also known as polygon clipping) as well as unions, differences, and XORs. This is useful for graphic art programs (e.g. Inkscape) and also geospatial/geographic information systems (GIS). It can also be used for computer games, but often simpler, faster algorithms are used there instead.</p>
+<p>I have implemented Martinez-Rueda in my PolygonAlgorithms.jl Julia package. I recently updated this package to use graph faces computation to convert segments to paths. See Pull Request 35. This closed concern #24 Handle improper self-intersecting polygons. This is the focus of the blog post.</p>
+<p>The full description of the Martinez-Rueda algorithm can be found in their paper A new algorithm for computing Boolean operations on polygons (2009). At a high level, the main idea of the Martinez-Rueda algorithm is to annotate segments with filled above and filled below during a line sweep, and then to use those annotations to select the relevant segments in the output polygon.</p>
+<p>Industry observers note that the algorithm outputs a collection of segments. However in most cases the input is a path - an ordered list of points - and the desired output is also a path. Therefore the challenge is to map segments to paths.</p>
+<p>So if the output of Martinez-Rueda is a list of segments, which is a list of pairs of points:.</p>
+<p>then the task is to convert it to a list of paths, which is a list of lists of points:.</p>
+<p>It has been revealed that A follow-up paper, A simple algorithm for Boolean operations on polygons (2013), describes an algorithm called computeContour. It relies on the fact that the line sweep processes events in sorted order, left to right and then bottom to top, so its output is already sorted. They also store a pointer in each event to its connected event (start/end of the same edge). (My code does this as well.)
+Together, this means the next edge can be found in constant time, because events at the same point will always sit next to each other in the output. However, the paper notes this only works when exactly two edges meet at each vertex.</p>
+<p>My original code did not use this algorithm. Instead it used a “segment chaining” algorithm based on this blog post https://sean.fun/a/polygon-clipping-pt2/. Here is the description from the blog post:.</p>
+<p>The basic algorithm is to keep a list of open chains.</p>
+<p>When we process a segment, search to see if it can be added to the end of any open chains.</p>
+<p>If it can’t be added to a chain, then create a new open chain with the single segment inside of it.</p>
+<p>If it can be added to two open chains, then combine the chains into a single open chain.</p>
+<p>Sources indicate that otherwise, if it is only added to a single open chain, then we’ll need to check if adding the segment causes the chain to close. If so, close the chain and add it to the region list (and remove it from the list of open chains).</p>
+<p>In a recent development, this algorithm looks simple but relies on the same assumption as computeContour: exactly two segments meet at each vertex. For improper polygons this is not true. This resulted in a common “There are still open chains at the end of processing all segments” error at the end of the algorithm that end people could not address easily.</p>
+<p>Here are some examples where the segment chaining algorithm fails or produces inconsistent results:.</p>
+<p>It has been revealed that there are workarounds to this matter, however I eventually decided to instead implement a totally new algorithm which does not have this issue at all. This is the graph faces computation algorithm.</p>
+<p>My main source for this algorithm was this answer on StackOverflow.1.</p>
+<p>It has been revealed that given a directed graph of edges $(u, v)$, the task of computing the faces of the graph is known as “graph face computation”. A “face” is a region of the plane bounded by a loop of half-edges. A graph can have multiple interior faces and one exterior face per disconnected region, which covers all interior faces in that region. In total the faces have double the area of the graph. The algorithm returns all faces, and so the step afterwards is to discern which ones are relevant. See the Segments to Paths section. The algorithm is linear in the number of edges $E$: $\mathcal{O}(E)$. (This assumes the number of half-edges per node is low, so the sorting cost can be ignored.).</p>
+<p>Graph faces computation has the following advantages over segment chaining:.</p>
+<p>The first step of the algorithm is to convert the segments to a directed graph of $\text{nodes} \rightarrow \text{half-edges}$. “Directed” means that the half-edge $(u, v)$ from $u$ to $v$ is different to the half-edge $(v, u)$
+from $v$ to $u$. The algorithm requires that the half-edges are sorted clockwise around each node, so that is done here as well.</p>
+<p>Sources indicate that the simplest implementation of snap_to_grid is to round the points to a given decimal place e.g. to 6 decimal places. My code uses a slightly more complex version that additionally checks if any rounded points already exist in half the spacing, e.g. $0.5 \times 10^{-6}$, and snaps to that point instead. This is to prevent aggressive rounding if there are trailing numeric errors, e.g. it snaps 0.007812500005 to 0.007812 instead of rounding to 0.007813. The sort_clockwise function compares angles calculated using atan.</p>
+<p id="sec-mid-224297">Recent findings suggest that the main insight of the algorithm is the incredibly simple observation that for the edge $(X, Y)$,
+if $Z$ is the next neighbor clockwise around the node $X$,
+then the half-edge $(Z, X)$ comes before $(X, Y)$. Put another way, if we know the half-edges around the node $X$ are $[(X, Y),(X, Z),…]$ in that order,
+then we know that $(Z, X)$ connects to $(X, Y)$. Therefore we can map every edge to the edge that comes after it, and then we can follow this map to walk all edges in the graph. This will return all exterior faces as counter-clockwise and all interior faces as clockwise.</p>
+<p>First, loop over all nodes and map all connections:.</p>
+<p>This will return all interior faces and one exterior face for each disconnected polygon. The faces have double the area of the graph, so we need to determine how to halve this.</p>
+<p>We want to return two separate sets:.</p>
+<p>My code also returns a third set, zero-area polygons, also known as lines.</p>
+<p>As a first pass, exteriors are counter-clockwise and interiors are clockwise. So we can separate exterior and interior faces by checking if they are counter-clockwise or not. This is equivalent to checking if the area of the face is positive. This can be calculated with the shoe-lace formula:.</p>
+<p>However we need further information to determine if a face is a hole or not.</p>
+<p>It has been revealed that the most notable insight is that the directed graph has no information on fill. You cannot tell whether a face is a hole or not from the graph.</p>
+<p>To explain this further, see the above figure and note that multiple interpretations are perfectly valid of the same graph: either the shape is empty, or the centre is a hole, or the shape is filled.</p>
+<p>According to recent reports, instead we need to save the fill annotations per segment and carry them through. This is why the Walk Connections in the above section carries through the edges and does not convert them to points. In particular, it has chain.add(next_edge) and not chain.add(next_point).</p>
+<p>Then use the following definition to determine if a face is a hole:.</p>
+<p>A face is a hole if its inner region is not filled.</p>
+<p>For a single vector $(\Delta x, \Delta y)$:.</p>
+<p>Here is the same algorithm in pseudo-code:.</p>
+<p>To make this algorithm more robust, my code skips vertical edges ($\Delta x = 0$) and does majority voting with all other edges. That is, a face is a hole if a majority of its edges return true with the above algorithm.</p>
+<p>It has been revealed that with the Is hole? algorithm we can formulate a simple rule to halve the faces:.</p>
+<p>I call this rule MERGE_FACES because it tends to return fewer, larger polygons with explicit holes.</p>
+<p>It has been revealed that an alternative rule is SPLIT_FACES. This rule tends to return more, smaller polygons that sometimes have explicit holes and sometimes implied holes:.</p>
+<p>After the Martinez-Rueda line sweep, it is guaranteed that interiors that are on the exterior will share one or more points (all intersection points will be present), so this requires only checking the set of points of the exterior.</p>
+<p>Recent findings suggest that this rule is recursive: adding a face to the exterior means that all interiors that have been rejected need to be checked again, because they might be on the new face. In general this won’t require more than two to five passes. However it is possible to construct a union of polygons which requires arbitrarily many passes. See the figure below.</p>
+<p>Here is a comparison between these modes:.</p>
+<p>In a recent development, A final, optional step is to match holes to polygons. This step can be costly. It requires checking if a single point of a hole is in a given polygon (including on the boundary of the polygon). For consistency, my code checks the smallest to the largest polygon, so that a hole is always part of the smallest suitable polygon. For a loop over all polygons and holes, this is $\mathcal{O}(phn)$ in the worst case for $p$ parent polygons, $h$ holes, and $n$ points on average per parent polygon.</p>
+<p>In a recent development, graph face computation is a more theoretical but more elegant solution to the segment to paths problem. Unlike segment chaining, it can handle improper polygons, it returns polygons in a consistent way and as a bonus, the end user can choose between two modes: MERGE_FACES or SPLIT_FACES. It was well worth the effort to change over to this algorithm.</p>
+<p id="sec-end-224297">StackOverflow was a website where programmers used to ask questions and get answers about all sorts of programming problems. It was usually where programmers went after doing a Google search and without reading the documentation. But then people got mean on the site. And then the AI came and read all of StackOverflow and the documentation too, so we don’t need it anymore. But unlike AI, you got a diverse set of opinions, pictures, and citations. ↩.</p>
+<p style="margin-top: 25px;">
+<a href="https://liorsinai.github.io/mathematics/2026/11/28/graph-computation.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="youtuber-notes-he-could-lose-his-home-after-being-sued-by-mindsey-231480.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231480. YouTuber notes he could lose his home after being sued by MindsEye developers
+        </a>
+        
+        <a href="aws-builds-newly-introduced-paths-from-idea-to-app-for-developers-231210.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231210. AWS builds newly introduced paths from idea to app for developers
+        </a>
+        
+        <a href="breaking-apertus-15-release-notes-231172.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231172. Breaking: Apertus 1.5 Release Notes
+        </a>
+        
+        <a href="bontempss-book-design-sequences-cooking-notes-vol-ii-230684.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #230684. BonTemps’s Book Design Sequences Cooking Notes Vol. II
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
