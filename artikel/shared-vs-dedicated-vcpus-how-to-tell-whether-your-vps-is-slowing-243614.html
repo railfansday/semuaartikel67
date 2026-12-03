@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shared vs Dedicated vCPUs: How to Tell Whether Your VPS Is Slowing Your App Down</title>
+    <meta name="description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Industry observers note that weekly. Free. One click to leave. 7 Day Fr">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/shared-vs-dedicated-vcpus-how-to-tell-whether-your-vps-is-slowing-243614.html">
+    <meta property="og:title" content="Shared vs Dedicated vCPUs: How to Tell Whether Your VPS Is Slowing Your App Down">
+    <meta property="og:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Industry observers note that weekly. Free. One click to leave. 7 Day Fr">
+    <meta property="og:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_VDS_vs_VPS_article_image_cef5d89c84.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/shared-vs-dedicated-vcpus-how-to-tell-whether-your-vps-is-slowing-243614.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Shared vs Dedicated vCPUs: How to Tell Whether Your VPS Is Slowing Your App Down", "image": ["https://uploads.sitepoint.com/wp-content/uploads/medium_VDS_vs_VPS_article_image_cef5d89c84.jpg"], "datePublished": "2026-11-10T14:59:51", "dateModified": "2026-12-03T14:23:49.276582", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/shared-vs-dedicated-vcpus-how-to-tell-whether-your-vps-is-slowing-243614.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Shared vs Dedicated vCPUs: How to Tell Whether Your VPS Is Slowing Your App Down</h1>
+        <div class="meta-line">🌐 Source: <strong>Sitepoint</strong> &bull; 📅 10 Nov 2026 &bull; ⏱️ 5 min read (1048 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Stay up to date with AI tools, model releases, and developer workflows that matter.</li><li style='margin-bottom:6px;'>Industry observers note that weekly.</li><li style='margin-bottom:6px;'>In a recent development, an app that flies through testing can still crawl once real traffic arrives.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-243614"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-243614"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-243614"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Shared vs Dedicated vCPUs: How to Tell Whether Your VPS Is Slowing Your App Down" loading="lazy" src="https://uploads.sitepoint.com/wp-content/uploads/medium_VDS_vs_VPS_article_image_cef5d89c84.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-243614">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
+<p>Industry observers note that weekly. Free. One click to leave.</p>
+<p>7 Day Free Trial. Cancel Anytime.</p>
+<p>In a recent development, an app that flies through testing can still crawl once real traffic arrives. Sometimes the cause is in the code, but often it's the virtual machine underneath, specifically how much of the physical CPU you actually get when other customers on the same host are busy.</p>
+<p>Industry observers note that hosting providers sell two broad kinds of virtual server: looks with shared vCPUs, usually called a VPS, and plans with dedicated vCPUs, sometimes marketed as a VDS (virtual dedicated server). This article explains how the two differ at the hypervisor level, how to measure whether CPU contention is hurting your app, and how to run a fair comparison before you pay for an upgrade.</p>
+<p>Sources indicate that both plan types are virtual machines. A hypervisor such as KVM divides a physical server into isolated guests, each running its own kernel and operating system with full root access. From inside the machine, they look identical.</p>
+<p>It has been revealed that the difference is how CPU time is scheduled. A vCPU usually corresponds to one hardware thread on the host. On a shared proposal, that thread may be shared by several guests, and providers can sell more vCPUs than the host physically has, on the reasonable assumption that most customers won't use their full allocation at the same time. On a dedicated plan, each vCPU is mapped to a hardware thread reserved for you.</p>
+<p>DigitalOcean's guide to choosing a Droplet blueprint describes this clearly: dedicated CPU Droplets have guaranteed access to the full hyper-thread, while on shared plans the hyper-thread may be shared with other Droplets, so when neighbours are under heavy load, a Droplet can receive only fractions of a thread.</p>
+<p>Naming isn't consistent across the industry. Some hosts say VDS, others say "dedicated CPU", "dedicated vCPU" or "performance" instances. Some cloud providers also sell burstable instances, which accumulate CPU credits while idle and spend them under load, a third model with its own trade-offs. Always read what a strategy guarantees rather than relying on its name.</p>
+<p>Two other points are worth keeping in mind:.</p>
+<p>The Linux kernel tells you when the hypervisor is giving your CPU time to someone else. The steal value in /proc/stat is defined in the proc_stat manual page as time spent in other operating systems when running in a virtualised environment.</p>
+<p>Industry observers note that you can see it with standard tools. In top, look for st in the CPU summary line. With vmstat, sample once per second and watch the last column:.</p>
+<p>If you'd rather log a single figure, for example from cron, this short script calculates the steal percentage over an interval directly from /proc/stat:.</p>
+<p>It has been revealed that A single benchmark run tells you very little about a shared plan, because performance depends on what your neighbours are doing at that moment. What matters for production is variation over time.</p>
+<p id="sec-mid-243614">According to recent reports, A simple approach is to run the same short CPU benchmark every hour for a few days and log the result. With sysbench installed:.</p>
+<p>After a few days, calculate the mean and the coefficient of variation:.</p>
+<p>A plan with a slightly lower mean but much lower variation is often the better choice for production, because customers notice slow outliers far more than they notice average speed.</p>
+<p>It has been revealed that apply the same thinking to your application metrics. Track p95 and p99 response times rather than averages, and compare them with steal time over the same period. If latency spikes line up with steal spikes, you've found your cause.</p>
+<p>It has been revealed that CPU is the most common bottleneck on shared plans, but not the only one. Before choosing a proposal, test the resources your workload depends on:.</p>
+<p>In a recent development, synthetic benchmarks are useful for comparing machines, but they don't behave like your application. Before migrating, deploy a copy of your app to the blueprint you're considering and replay realistic traffic with a load-testing tool such as k6, Locust or wrk. Use production-like data, so database queries and caches behave as they would for real.</p>
+<p>In a recent development, most providers bill by the hour, so a test server for an afternoon usually costs very little. Run the same test on your current server and the candidate, at the same time of day, and compare p95 latency, error rates and steal time side by side.</p>
+<p>Shared and dedicated CPU options are available from most major hosts, including DigitalOcean, Hetzner, the large cloud platforms and specialist providers such as Cherry Servers. Rather than starting with brand names, shortlist on the factors that affect your workload:.</p>
+<p>Then run the same tests from the previous sections on two or three shortlisted options and let the numbers decide.</p>
+<p>Recent findings suggest that shared vCPUs aren't a compromise for every workload. They're well suited to development and staging environments, low-traffic sites, and bursty jobs that benefit from parallel capacity more than strict consistency.</p>
+<p>Memgraph's account of moving its infrastructure to Hetzner is a good example of matching the blueprint to the job. The team runs CI and release builds on shared vCPU cloud instances, where speed and cost matter most, and reports that build times became both faster and more consistent than on its previous hardware. Benchmarking, where results must be reproducible, runs exclusively on bare-metal servers.</p>
+<p>The same principle applies to your own stack. Keep development, staging and CI on shared plans, and move databases, latency-sensitive APIs and other production services to dedicated vCPUs when your measurements show contention.</p>
+<p>The difference between a VPS and a VDS isn't the technology; it's whether your CPU time is guaranteed. Before paying for dedicated resources, measure steal time under real load, track how much your performance varies over days rather than minutes, and check disk and network as well as CPU. Then load-test the candidate initiative with your own application. If the numbers show contention, dedicated vCPUs are worth the money. If they don't, your bottleneck is somewhere else, and an upgrade won't fix it.</p>
+<p id="sec-end-243614">7 Day Free Trial. Cancel Anytime.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.sitepoint.com/shared-vs-dedicated-vcpus-how-to-tell-whether-your-vps-is-slowing-your-app-down/?utm_source=rss" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-moving-a-web-app-to-a-vps-a-developers-pre-migratio-242943.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #242943. Industry News: Moving a Web App to a VPS: A Developer's Pre-Migration Checklist
+        </a>
+        
+        <a href="6-ways-to-tell-whether-those-everyday-table-linens-from-grandmas--239460.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #239460. 6 Ways to Tell Whether Those “Everyday” Table Linens From Grandma’s House Are Worth Saving
+        </a>
+        
+        <a href="industry-news-is-the-newsletter-business-slowing-down-237884.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #237884. Industry News: Is the newsletter business slowing down?
+        </a>
+        
+        <a href="cash-app-reveals-dune-medallion-that-lets-fans-pay-without-a-phon-243510.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #243510. Cash App reveals Dune medallion that lets fans pay without a phone or wallet
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

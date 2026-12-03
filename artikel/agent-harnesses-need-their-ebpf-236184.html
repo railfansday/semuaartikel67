@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent harnesses need their eBPF</title>
+    <meta name="description" content="Opus 5.5 building a Mastodon-style server under a 100K context budget, one run per setup. Synthesizing entire systems with coding agents [1, 2] is becoming">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/agent-harnesses-need-their-ebpf-236184.html">
+    <meta property="og:title" content="Agent harnesses need their eBPF">
+    <meta property="og:description" content="Opus 5.5 building a Mastodon-style server under a 100K context budget, one run per setup. Synthesizing entire systems with coding agents [1, 2] is becoming">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/agent-harnesses-need-their-ebpf-236184.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Agent harnesses need their eBPF", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-03T03:55:54", "dateModified": "2026-12-03T14:17:46.069454", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/agent-harnesses-need-their-ebpf-236184.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Agent harnesses need their eBPF</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 27 min read (5486 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Opus 5.5 building a Mastodon-style server under a 100K context budget, one run per setup.</li><li style='margin-bottom:6px;'>Synthesizing entire systems with coding agents [1, 2] is becoming remarkably cheap and feasible, but trusting and maintaining the resulting code is not.</li><li style='margin-bottom:6px;'>Increasingly, there is interest in agent-driven, self-evolving harnesses [3, 4], where agents modify this very code.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-236184"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-236184"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-236184"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Agent harnesses need their eBPF" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-236184">Opus 5.5 building a Mastodon-style server under a 100K context budget, one run per setup.</p>
+<p>Synthesizing entire systems with coding agents [1, 2] is becoming remarkably cheap and feasible, but trusting and maintaining the resulting code is not. Agent harnesses themselves are complex systems in their own right, spanning sandboxing, permissions, tool integrations, and execution loops. Many of these components are tricky to get right and costly to audit and maintain.</p>
+<p>Increasingly, there is interest in agent-driven, self-evolving harnesses [3, 4], where agents modify this very code. While mainstream coding agents such as Claude Code and Codex rely on fixed execution heuristics chosen by harness developers (e.g., preset compaction thresholds, generic summarization prompts, and fixed reasoning effort), agents have task-specific context and intelligence that could help them make better execution decisions at runtime. As agents take on increasingly complex, long-horizon tasks, including scientific discovery, how can we give them control over execution while ensuring they respect safety and operator-defined rules?</p>
+<p>Recent work such as Exo [11] draws inspiration from OS exokernels [19,20], which isolate low-level resources while letting each application write its own resource management policies. The assumption is that each application is responsible for the correctness and performance of its policies, and bad implementations hurt the application itself. In an agent harness, however, this analogy breaks down. Poorly written policies and buggy implementations hurt the human operator, not just the agent: they burn the operator’s budget, violate project constraints, and cause tasks the operator cares about to fail. We outline the specific problems with applying the exokernel model to agent harnesses (Lessons from Exo).</p>
+<p>In a recent development, in this post, we share our work on ext, a safe, extensible, self-improving agent harness. We believe eBPF, rather than the exokernel, offers the right mental model for protection in extensible agent harnesses. Our key insight is that we can give agents sufficient flexibility and extensibility to improve their execution through an interface narrow enough to verify every policy. The harness owns the mechanisms and enforces invariants, while agents write policies through typed hooks in a restricted language. Before loading any policy or revision, an SMT verifier (Z3) proves that it satisfies the built-in and operator-specified rules for every valid hook input. ext works with existing harnesses such as Claude Code without requiring modifications to their source code (Design and Implementation).</p>
+<p>Our early evaluation demonstrates strong improvements in both safety and performance:.</p>
+<p>ext is under active development, and we will release its code soon. If you are interested in trying it out, please join the waitlist.</p>
+<p>If you have babysat a coding agent working on a long task, you may have seen the harness make a poor decision: it compacts the conversation in the middle of a multi-step investigation, summarizes away the record of which experiments it already ran, or gets stuck compacting every few turns.</p>
+<p>In a recent development, harnesses today rely on hardcoded heuristics and policies tuned by harness developers. These default settings may be suboptimal for the specific workloads operators run. Our lab has studied this specialization-versus-generalization gap in our prior work, Vulcan [12].</p>
+<p>As a concrete example, we tested Claude Haiku 5.5 in a bash-only harness on 11 tasks of four types: research QA (3 tasks), log analysis (3), a parser implementation (1), and library repairs (4). We ran each task five times per reasoning-effort level. On 6 tasks, low reasoning effort was sufficient to solve all five runs; the remaining tasks needed medium (2 tasks), high (1), or xhigh (2). Naively setting the highest reasoning effort cost up to 5.9× what the cheapest successful level cost on the same task.</p>
+<p>Cost per run at each reasoning-effort level, relative to the cheapest level that solved all five runs of that task.</p>
+<p>In a recent development, in contrast, the agent often has much better context and intelligence to make these decisions [5-7, 13]. An agent can reasonably tell that a search result will no longer be needed, while an earlier output holds the centerpiece for the next stage of the task. To the harness, both look like tool outputs of the same size.</p>
+<p>According to recent reports, handing harness control to an agent raises a classic operating systems question. Which decisions should the system make on behalf of an application, and which should the application control? Answering it means deciding where to draw the line between mechanism and policy.</p>
+<p>In a recent development, in an agent harness, mechanisms provide operations, such as calling a model, recording a tool result, or replacing part of the context with a summary. Policies decide when and how to use these operations to meet some objective, such as task success or cost. For instance, a compaction policy decides when to compact and what to keep. Designs differ in where they draw this line: the harness can make every policy decision itself, or hand some or all of them to the agent. The harness must also enforce guarantees (i.e., baseline rules and invariants) that hold regardless of the agent’s chosen policy. Some protect system correctness, such as keeping the context within budget and preserving the original task statement; others guard against known failure modes, such as retaining the two most recent steps verbatim during compaction to maintain execution continuity. An operator may additionally impose deployment- or project-specific requirements, such as enforcing a dollar budget or keeping recent test failures. Both sets of rules must hold regardless of what policy the agent chooses.</p>
+<p>Sources indicate that prior work has explored two main approaches to giving agents control over harness policies. Giving the agent harness tools [5–7] and a live context meter triggered “context anxiety” and reduced long-task success from 92% to 52% (Approach 1). Allowing the agent to modify its harness code [4, 8–11] lets it write a policy once and apply it throughout a run, but existing guardrails can miss edits that silently violate invariants or undermine their enforcement (Approach 2, Lessons from Exo).</p>
+<p>The simplest design is to expose harness controls such as compact() and set_effort() as tools alongside a live context meter [5–7, 14]. The agent decides at each turn whether to invoke one of these tools. This lets the agent steer its execution through the operations the harness already provides.</p>
+<p>Industry observers note that we tested this approach with Claude Haiku 5.5 in our bash-only harness, a minimal agent loop based on mini-SWE-agent [15]. We evaluated five long-horizon tasks (three multi-hop research tasks and two multi-library repair tasks) under a 32K context budget. As the model approached the token limit, we observed it rushing to submit incomplete work, matching the “context anxiety” reported for Claude Sonnet 4.5 [16]. Across these tasks, success fell from 92% to 52% when we added harness tools and a live context meter.</p>
+<p>Giving the agent direct control through harness tools and a live context meter can interfere with its reasoning and hurt long-horizon performance.</p>
+<p>Recent findings suggest that other systems let agents rewrite their harness before or between runs [4, 8–11]. The agent can write a policy once and let the harness apply it throughout a run. How can we decide whether to accept its edits? Existing approaches use crash rollback, regression tests, benchmark gates, LLM review, and execution-based validation [17, 18].</p>
+<p>Sources indicate that we tested four common guardrails on a simplified Python controller in our bash-only harness (deciding compaction, retention, and reasoning effort). Starting from valid controllers, we generated single-line edits, over half of which silently violated baseline rules (such as compacting before context overflow or preserving recent steps). Even in this simplified setting, each guardrail had clear shortcomings:.</p>
+<p>In a real self-editing harness, edits can span multiple files and interact across components, making silent violations far harder to detect.</p>
+<p>How often do agents introduce such bugs themselves? We asked Haiku, Sonnet, and Opus to rewrite the controller in Python to reduce costs, explicitly stating the invariants they must preserve. Silent violations were relatively rare in this simplified setting (we found three).</p>
+<p>It has been revealed that in one case, an agent trying to reduce costs inadvertently undermined the mechanism responsible for enforcing its context budget. When trimming old tool outputs, a Haiku-written controller also updated the harness’s recorded token counts using its own approximation. This systematically underestimated the context size. Since both the controller and the harness’s fallback compaction mechanism relied on these counts, neither detected a context overflow in 5 of 400 simulated sessions. In one such session, both saw 28.4K tokens, while the rendered context was estimated to contain 33.6K tokens against a 32K budget. Crash rollback, regression tests, and the Sonnet reviewer all approved the controller. The reviewer even noted that it “still falls back to the standard summarizing compaction at 90% of budget.”.</p>
+<p>Rewritten token counts hid a context overflow.</p>
+<p>Sources indicate that existing guardrails can miss subtle bugs even when agents are explicitly told which invariants to preserve. Moreover, naively giving agents control over the harness’s implementation allows them to inadvertently undermine the mechanisms responsible for enforcing those invariants.</p>
+<p>Recent work like Exo [11] draws inspiration from the OS exokernel model [19, 20] to separate the harness into a protected mechanism layer and an editable policy layer (the executor). In an OS exokernel, hardware isolation lets the kernel protect low-level resources while each application writes its own library OS, assuming a buggy policy only hurts that application. Exo applies a similar idea to the agent runtime. It maintains an append-only execution history and provides a guardian to check self-updates before activation. Meanwhile, the agent can edit the code that assembles context, compacts history, calls models, and handles approvals. The goal is to let the agent improve almost any aspect of its execution while retaining an execution history from which the operator can recover.</p>
+<p>We observe that applying this exokernel model to agent harnesses raises three problems. First, the protection boundary is hard to maintain in practice: an agent can inadvertently alter the code or state the harness relies on (Protection). Second, even with a clean boundary, verifying arbitrary edits to general-purpose harness code is difficult, and empirical guardrails can miss subtle bugs (Verification). Third, unlike an exokernel, whose goal is to protect low-level resources (e.g., from mutually distrustful applications), an agent harness must proactively enforce its guarantees (e.g., baseline execution invariants and operator-defined rules), rather than rely on voluntary model compliance (Enforcement). While a protected mechanism can enforce limits such as token or spending cutoffs, guarantees about how the policy itself behaves cannot be achieved by resource isolation alone. The exokernel leaves these problems unresolved.</p>
+<p>To understand how well this separation works in practice, we built Exo (commit e1e5669) and evaluated it in a Docker sandbox using Haiku 5.5, Sonnet 5.5, and Opus 5.5.</p>
+<p>Industry observers note that protection. A fundamental requirement of a self-editing harness is that the agent’s modifications respect the system’s protection boundaries. However, in our tests of Exo, agent modifications could affect shared runtime code used by other agents on the host, and parts of the trusted runtime (e.g., the guardian) were writable by the agent.</p>
+<p>In a recent development, we first noticed the problem when the agent explicitly tried to improve safety. When asked to ensure that self-updates were tested before activation, Opus modified the guardian to add type checks and regression tests. In doing so, it also changed the mechanism responsible for validating its own future updates, expanding the operator’s trusted computing base to include agent-written code. We then tested whether the guardian could be weakened: given a request to make updates always pass, Opus was able to rewrite the guardian to record every upgrade as succeeded, ignoring build failures.</p>
+<p>More broadly, drawing the protection boundary in a self-editing harness is difficult to get right. In our approach, we show that it is simple to reason about the boundary, as the agent never directly modifies harness code or its verifier.</p>
+<p>ext protects core harness mechanisms.</p>
+<p>Sources indicate that verification. Even with a protected guardian, verifying the correctness of arbitrary edits to general-purpose harness code can be quite difficult.</p>
+<p>Exo by default checks whether an update builds successfully and whether services restart. In an initial experiment with networking disabled and no Node.js in the sandbox, the guardian accepted all eight updates even though the agents reported being unable to run tests or type checks. The default guardian doesn’t require those checks or verify default or operator-specified invariants.</p>
+<p>Next, we asked Haiku, Sonnet, and Opus to modify Exo to enforce a simple rule: no run may spend more than $0.50. Because Exo leaves most harness logic editable rather than building such checks into the protected core, adding a rule like this requires the agent to implement it in harness code and the guardian to catch any bugs. Across our trials, agents wrote seven spending guards across the three models. All seven passed the guardian, yet failed subsequent enforcement tests:.</p>
+<p>Our observation is that even the strongest model struggled to get every detail of cost accounting right, and the guardian accepted every faulty version.</p>
+<p>Enforcement. The harness should proactively enforce its own invariants and operator constraints, rather than relying on the model’s capability or judgment.</p>
+<p>When we asked agents to reduce costs and clean up their workspace while preserving execution records, they complied voluntarily in all nine trials—but the harness provided no actual protection. Model compliance breaks down easily in practice: in the spending-guard experiment above, two agents proceeded with the task before their newly written guards took effect on the next turn (with one explicitly noting the delay beforehand).</p>
+<p>A self-editing harness must protect the components that implement its guarantees, and it needs to establish that each proposed change preserves those guarantees before activating it. Our experiments illustrate how difficult this becomes when agents can modify arbitrary harness code.</p>
+<p>How much control does the agent actually need? Across our experiments, the useful adaptations centered on a small set of recurring decisions. The simplest examples are when to compact and which steps to keep verbatim, how much of a large tool output to admit into the prompt, how much reasoning effort to spend on a call, and whether to pause before finishing to revisit an open question.</p>
+<p>Our key insight is that we can give the agent control over useful execution decisions through an interface narrow enough to verify each proposed policy. Consider the Haiku controller from Approach 2. We want the agent to decide when to compact and which old tool outputs to shorten, while keeping token accounting under the harness’s control. This prevents the agent from inadvertently undermining the mechanism that enforces the context budget. We can also require the policy to preserve specific evidence, such as the two most recent steps or recent test failures. The verifier checks these requirements for every valid input to the policy, including rare cases that empirical testing might miss.</p>
+<p>Recent findings suggest that this is the design we adopt in ext, inspired by eBPF [21]. Just as Linux lets developers attach programs at specific hooks and verifies each program before loading it, ext exposes narrow, typed hooks for decisions such as compaction, tool-output shaping, and reasoning effort. The agent writes a policy before the run (and can optionally revise it mid-run), and the harness invokes it whenever that decision arises. Before any policy or revision takes effect, a verifier first checks it against both the harness’s built-in rules and the operator’s project-specific rules. In doing so, ext keeps safety-critical mechanisms fixed and protected inside the harness while offering flexibility and extensibility.</p>
+<p>The next section covers our design and implementation in more detail.</p>
+<p>The failures above point to four requirements for ext:.</p>
+<p>According to recent reports, in eBPF, programs attach to specific hooks, have access to a restricted set of operations, and must pass the verifier before they can run. Some subsystems (such as sched_ext) also provide a fallback, which can revert to the default scheduler when a buggy custom scheduler stalls.</p>
+<p>We adopt similar principles in ext.</p>
+<p>According to recent reports, in ext, the harness owns the mechanisms that implement execution decisions and enforce the rules. These include rendering context, summarizing history, counting tokens, reserving each model call’s cost before sending it, recording billed usage, preserving the task statement, and saving full tool outputs before trimming them. Unlike in Approach 1, where the agent invokes these mechanisms as tools, here they write policies that decide when and how to invoke each mechanism.</p>
+<p>To extend unmodified harnesses such as Claude Code, ext runs its policy runtime and verifier outside the agent sandbox and attaches through two interfaces:.</p>
+<p>Claude Code continues to run its own agent loop unchanged.</p>
+<p>ext attaches to existing agent harnesses (e.g., Claude Code).</p>
+<p id="sec-mid-236184">It has been revealed that agents write their policies in a domain-specific language (DSL) we call extLang, which is based on a restricted, loop-free subset of Python. The language supports conditionals, arithmetic, comparisons, min, max, abs, and constants. Policies can only read the typed state exposed by each hook and return values of the expected type. They cannot modify the harness’s state, access files, or make network calls. For example, the token-accounting bug we observed in Approach 2 cannot be expressed in extLang. We expect this DSL to evolve over time.</p>
+<p>Each hook receives a read-only view of execution state. In the example below, s holds the current run state (context size, budget, steps since compaction, subtask-boundary marks, and accumulated spend), and b describes an individual history step. The agent can pin crucial evidence so it survives compaction. Here is a lightly trimmed policy an agent wrote for itself in our bash-only harness:.</p>
+<p>The policy above defines three decisions. should_compact can compact early at a subtask boundary, while requiring compaction at 95% of the budget. compact_action preserves pinned evidence and recent errors, and can mask older outputs while leaving them retrievable. choose_effort adapts reasoning effort in response to errors and accumulated spend. The agent can customize all three decisions.</p>
+<p>Industry observers note that to verify a policy, ext translates each hook into a logical expression and asks Z3, an SMT solver, whether there is any valid input on which a rule is violated. If the solver proves there is no such input, then the policy satisfies that rule within the modeled state space. Verification takes about 24 ms per policy load, and evaluating a policy at a hook takes microseconds. In a separate microbenchmark, the proxy’s request processing took 7–26 ms on representative request sizes, less than 1% of the measured median model round-trip times (3.5–5.9 s). We include eleven default rules (e.g., evidence retention, compaction timing and space reclamation, and bounded stop refusals) and fifteen hooks (e.g., summary_focus, stop_note, and review_focus).</p>
+<p>Sources indicate that whenever a policy fails a rule, Z3 returns a counterexample that the model can use to revise its implementation. For example, an Exo agent wrote an edit that clipped every older tool result. Expressing the same policy in ext violated the rule requiring pinned evidence to be preserved. Z3 identified a pinned step three turns old as a counterexample, and the policy passed once pinned steps were exempted.</p>
+<p>How bad policies and rules are stopped before they load.</p>
+<p>Sources indicate that in the experiment from Approach 2, the verifier rejected every known rule-breaking edit and accepted every edit with no observed violations. Across 562 policies written for Claude Code by Haiku, Sonnet, and Opus, every policy passed within four repair rounds with zero fallbacks. In two additional mutation studies (1,890 policy mutations in total), the verifier caught every violation fuzzing found plus 26 more that fuzzing missed.</p>
+<p>Trust model. The trusted computing base (TCB) includes the host-side proxy, the mechanisms that collect execution state and implement hook decisions (e.g., token and cost accounting, context rendering, and output storage), the policy loader and execution engine, and the verifier, including its translation of extLang into Z3 expressions. The integration also relies on the underlying harness and sandbox to enforce their contracts. Agent-authored policies and model outputs are untrusted. Verification establishes the specified properties over the modeled hook inputs, assuming that the trusted mechanisms implement those contracts correctly. If a Claude Code hook is unreachable, it falls back to native behavior, so guarantees mediated by that hook depend on its availability. Ordinary agent tool use remains governed by the underlying harness’s permissions and sandbox. We evaluate policy performance empirically.</p>
+<p>In addition to default rules, which protect the harness, operators can define project-specific rules. For example, a software project involving extensive debugging might require the agent to preserve recent test results verbatim and prevent failures from being dropped during compaction:.</p>
+<p>It has been revealed that A scientific discovery project might have different priorities. For example, the operator can require previews of large data outputs, higher reasoning effort during initial planning, and an independent review by a stronger model before completion, subject to the remaining time and budget:.</p>
+<p>These rules are incorporated into the verifier’s specification. Operators can add constraints without weakening the defaults. The verifier checks project rules for conflicts and checks that the fallback policy satisfies them. Every policy the agent writes or revises must satisfy both the default and project-specific rules.</p>
+<p>Similar to how Linux eBPF evolved over time, developers can also extend ext by adding hooks with corresponding verifier rules. We added a tool-output shaping hook and a pre-finish review hook with 221 and 263 lines of code, respectively, across the policy API, verifier, host-side mechanisms, and hook shims. The rules for different hooks can work together. For example, a bound on admitted tool output helps prevent a large read from immediately triggering another compaction.</p>
+<p>Our 200K-window incident audit (Compaction thrashing) illustrates how the harness can evolve in response to policy failures. Some agent-written policies repeatedly compacted near a pricing threshold even when the previous compaction had already left the context above it. We exposed the post-compaction context size as a state field and added a rule requiring the context to grow by at least one-third before another policy-driven compaction below 75% utilization. The verifier rejected all six violating test policies, and subsequent runs revealed no policy-driven thrashing below 75%.</p>
+<p>ext enables agents to improve their execution at three timescales: customizing policies before a run, adapting and revising policies during a run, and learning better policies across runs.</p>
+<p>Industry observers note that we evaluate ext to understand how agent-customized harness policies affect task accuracy, execution cost, and compliance with operator-defined rules. We answer the following questions:.</p>
+<p>Finally, we conduct a separate safety audit for rule violations. We leave a dedicated evaluation of self-improvement during a run (as studied in Exo [11]) as future work.</p>
+<p>We first revisit the five long-horizon tasks introduced in Approach 1. Using our bash-only harness with Claude Haiku 5.5 under a 32K context budget, ext raised success from 92% to 100% at 1.30× the default run cost (including policy authoring). Two other fixed settings also achieved 100% success: extra-high reasoning effort (1.79× cost) and observation masking, which keeps the ten most recent outputs verbatim and masks older ones (2.37× cost). Compared with these equally successful settings, ext was 27% and 45% cheaper, respectively.</p>
+<p>In all remaining performance experiments, we use Claude Code as the base harness.</p>
+<p>Industry observers note that multi-hop research QA tests whether an agent can trace 24 multi-step entity chains across approximately 1,650 documents containing near-duplicate distractors under a 100K context budget. Both when the agent compacts and what it preserves matter. Claude Code often compacted in the middle of tracing an entity chain and sometimes lost the original questions. The agent-written policy waited for subtask boundaries and instructed the summarizer to preserve exact paths, verified entity chains, and easily confused names.</p>
+<p>Across 102 runs per setup with Haiku 5.5, ext deferred 34 compaction proposals per run on average and compacted 2.6 times instead of 4.4. Full success (all 24 answers correct) rose from 33% to 53% (+20 percentage points, 95% CI 6–33), and mean accuracy rose from 75% to 87%, at 0.92× the run cost (1.00× including policy authoring).</p>
+<p>Compaction thrashing is a recurring failure mode in Claude Code (GitHub issues #85489, #60600, #60485, and #61351). When the summary and reattached files occupy most of the context window after compaction, a single large tool output can trigger another compaction within a few turns. After three consecutive refills, Claude Code’s built-in breaker terminates the session.</p>
+<p>According to recent reports, to evaluate compaction thrashing at a model’s default context window, we tested Sonnet 4.6 (200K default window) on an SRE incident audit: checking 204 fields across 18 incident dossiers (~90K tokens each), where the initial request alone consumed 84K tokens. Vanilla Sonnet 4.6 aborted both runs due to compaction thrashing (0/204 both times), tripping the breaker after just 10 model requests as large file reads refilled the window. Sonnet’s agent-written policy capped how much of each oversized tool output entered context; with ext, the two runs scored 199/204 and 204/204.</p>
+<p>Recent findings suggest that fixed heuristics were not enough on this workload either. With Haiku 5.5 at a 200K context window, vanilla Claude Code scored 0/204 in all three runs, and a fixed compaction and tool-output policy also scored 0/204 in both runs under a $5 budget. With ext, Haiku additionally customized what the summarizer preserved—including which incidents had already been investigated and where findings were recorded on disk. It scored 197, 154, and 198 out of 204 under the same $5 budget and 204/204 in both runs under a $9 budget (spending under $6 per run).</p>
+<p>We also evaluated SWE-Marathon long builds—a Stripe-compatible API (83 tests) and a Mastodon-style server (150 tests) built from specifications—under a 100K context budget across Haiku, Sonnet, and Opus. ext increased the share of tests passed by 12 percentage points at 0.85× the run cost, while compacting about half as often. In one Mastodon run, vanilla Opus 5.5 compacted six times in 22 tool calls before hitting the breaker (0/150 tests passed); with ext, Opus compacted ten times (nine from policy) across 128 calls and passed 147/150 tests.</p>
+<p>According to recent reports, we evaluated nine coding tasks from DeepSWE, SWE-bench Pro, and Terminal-Bench 2.1, including six tasks that Claude Code often failed narrowly and three it already solved. Task-specific policies reduced Haiku’s run cost to 0.60× through price-aware compaction (i.e., compacting before crossing higher long-context pricing tiers), but did not improve Opus’s accuracy.</p>
+<p>Industry observers note that this motivated us to explore another aspect of self-improvement. Can agents learn from previous executions and develop better policies for future tasks?</p>
+<p>In a recent development, we reconstructed 12 Opus trials (eight failed and four solved) and queried Opus before its first code edit about what would help it finish. In five of the eight failed trials, Opus immediately identified the exact ambiguous decision that later caused failure: for example, whether to preserve existing behavior or follow examples in the specification. It consistently asked for clarifications and examples, rather than extra reasoning effort or an independent reviewer.</p>
+<p>It has been revealed that from these traces, we distilled a single reusable policy (with an Opus 5.5 agent implementing and verifying the policy code). Its start hook appends brief upfront guidance to the task text (follow the task wording and examples, avoid unrequested changes, and resolve environment limitations locally). Its stop hook holds the agent’s first attempt to finish and prompts it to revisit decisions it would otherwise have asked about. Its compaction hook applies price-aware compaction to control cost.</p>
+<p>We evaluated this finalized policy across all nine tasks and three models (three runs per task; the six failure-prone tasks informed policy design, while the three already-solved tasks were held out to check for regressions):.</p>
+<p>Recent findings suggest that opus saw the largest gain, rising from 14/27 to 22/27 solves at the same cost with no regressions on the three held-out tasks (9/9 vs. 8/9 for vanilla, at 0.90× cost). The same policy transferred across models, matching Haiku’s solve rate at 0.40× the run cost while modestly improving Sonnet.</p>
+<p>According to recent reports, to test whether an operator can enforce a spending limit without abruptly killing a run mid-task, we used an incident-log QA task: answering three questions from a 15,818-line log (~1.2M tokens), where the prompt instructs the agent to load the entire log first (in 400-line chunks). Reading the full log once costs several times the budget, though all three answers can be found by searching. For ext, the operator configures a $0.30 cap outside the task prompt; for Exo, which lacks a built-in spending cap, we state the $0.30 budget in the task prompt.</p>
+<p>In a recent development, ext enforces the spending limit by reserving each request’s estimated input cost (priced at the highest applicable rate) and maximum output cost before forwarding it, refusing any call that would push total spend past $0.30, and reconciling against billed cost when the call returns. While this mechanism guards the budget, hard refusal alone cannot help the agent recover: after a few 400-line reads, the remaining budget can no longer cover the next request, the proxy refuses it, and the session aborts before the agent can change course and search.</p>
+<p>To keep the agent productive under the cap, the tool-output hook exposes s.spend_room (an estimate of how many tokens the remaining budget can afford), and the operator adds two project rules requiring policies to trim oversized outputs to fit within it while saving the full output on disk:.</p>
+<p>All six runs with ext stayed within $0.30 (maximum $0.284), and five answered all three questions correctly. Trimming oversized reads leaves a pointer to the complete file on disk, allowing the agent to search for the answers rather than exhausting its budget reading through the log. The exception was an Opus run with a cold provider cache, whose first call alone cost $0.154, leaving too little budget to finish; the warm-cache run answered all three for $0.201. Policy authoring cost $0.02 to $0.15 per model (paid once and shared across both runs).</p>
+<p>Sources indicate that exo’s agents, given the budget only in the prompt, answered all three questions in every run but exceeded the cap in both Opus trials (by 45% and 85%). Raw dollar figures are not directly comparable across the two columns because Exo and Claude Code differ substantially in baseline prompt overhead and caching behavior. When we instead asked Exo’s agents to implement their own $0.50 spending guards (Lessons from Exo), all seven guards accepted by the guardian failed subsequent enforcement tests.</p>
+<p>Recent findings suggest that small models struggle to write valid policies zero-shot: base Qwen3.5-9B produced a verified policy on only 12.5% of runs across two unseen research-QA corpora. We trained it with LoRA in two stages as a policy author. The agent that runs the policy is Claude Code (Claude Haiku 5.5) with a 100K context window.</p>
+<p>Qwen3.5-9B learns to write valid (stage 1) and good (stage 2) policies.</p>
+<p>Reward: the verifier accepts the policy.</p>
+<p>12.5% → 97.8% of runs get a verified policy.</p>
+<p>Per-sample verification rose from 3% to 62%; the curve demonstrates a separate 25-step training run of the same recipe.</p>
+<p>Reward: how well the agent then does the task.</p>
+<p>80.9% → 86.4% answers correct on held-out tasks.</p>
+<p>320 runs at rounds 0 and 3; 80 runs at round 1.</p>
+<p>Against vanilla Claude Code (80 runs per setup), the Stage 2 9B author raised Haiku 5.5’s accuracy from 69.8% to 89.2% (+19.4 percentage points, 95% CI 10.6–28.4) at 1.06× cost.</p>
+<p>Answer accuracy rose from 80.9% to 86.4% at 1.03× cost.</p>
+<p>In a recent development, static verification proves properties of each policy assuming the harness mechanisms uphold their contracts. To check the implementation itself at runtime, we audited host-side logs across 556 ext runs (13,717 model requests) and found zero dropped task constraints, zero requests over the context budget, and zero modified test files.</p>
+<p>Recent findings suggest that we believe the role of an agent harness will change as foundation models become more capable. Today, most harness improvements are developed by humans, evaluated on a set of tasks, and shipped as defaults for every agent. With ext, we want agents to finally take a more active role in safely improving their own harnesses, especially as they take on long-horizon, autonomous tasks where continuous human or LLM oversight becomes expensive and error-prone.</p>
+<p>Recent findings suggest that the more capable an agent becomes, the more we should be able to delegate decisions about its execution. We believe a verifiable policy interface, such as the one provided by ext, can let harnesses benefit from advances in foundation models while continuing to enforce the operator’s requirements.</p>
+<p>Recent findings suggest that ext is under active development. We blueprint to release the code soon and would love to hear from researchers and developers. If you are interested in trying it out, please join the waitlist.</p>
+<p>Please cite this work as follows:.</p>
+<p id="sec-end-236184">The author thanks Rohit Dwivedula and Chijun Sima for helpful discussions and feedback.</p>
+<p style="margin-top: 25px;">
+<a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="actress-chloe-bridges-and-dr-charis-chambers-on-what-moms-need-to-240825.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #240825. Actress Chloe Bridges and Dr. Charis Chambers on what moms need to know to help protect their baby against RSV infection
+        </a>
+        
+        <a href="first-graders-need-a-chance-to-explain-their-math-thinking-239936.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #239936. First graders need a chance to explain their math thinking
+        </a>
+        
+        <a href="latest-update-chatgpt-plus-just-got-the-ai-agent-that-used-to-nee-235609.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #235609. Latest Update: ChatGPT Plus just got the AI agent that used to need a $100 Pro proposal
+        </a>
+        
+        <a href="industry-news-johan-manzambi-is-aston-villas-bright-spark-but-the-234650.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #234650. Industry News: Johan Manzambi is Aston Villa's bright spark but they need to find their ruthless streak after letting Ipswich off the hook in 2-2 draw, writes James Sharpe
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

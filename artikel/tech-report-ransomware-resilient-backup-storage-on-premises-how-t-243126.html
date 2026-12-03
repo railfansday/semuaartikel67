@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Ransomware-Resilient Backup Storage On-Premises: How to Evaluate Immutability</title>
+    <meta name="description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. 7 Day Free Trial. Cancel Anytime. It ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-ransomware-resilient-backup-storage-on-premises-how-t-243126.html">
+    <meta property="og:title" content="Tech Report: Ransomware-Resilient Backup Storage On-Premises: How to Evaluate Immutability">
+    <meta property="og:description" content="Stay up to date with AI tools, model releases, and developer workflows that matter. Weekly. Free. One click to leave. 7 Day Free Trial. Cancel Anytime. It ">
+    <meta property="og:image" content="https://uploads.sitepoint.com/wp-content/uploads/medium_feature_onprem_backup_storage_2027_ed971938ae.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-ransomware-resilient-backup-storage-on-premises-how-t-243126.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Ransomware-Resilient Backup Storage On-Premises: How to Evaluate Immutability", "image": ["https://uploads.sitepoint.com/wp-content/uploads/medium_feature_onprem_backup_storage_2027_ed971938ae.jpg"], "datePublished": "2026-11-28T16:08:46", "dateModified": "2026-12-03T14:23:31.182511", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-ransomware-resilient-backup-storage-on-premises-how-t-243126.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Ransomware-Resilient Backup Storage On-Premises: How to Evaluate Immutability</h1>
+        <div class="meta-line">🌐 Source: <strong>Sitepoint</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 5 min read (1047 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Stay up to date with AI tools, model releases, and developer workflows that matter.</li><li style='margin-bottom:6px;'>It has been revealed that modern ransomware groups have learned an uncomfortable lesson: if they destroy the backups first, the victim has far fewer options.</li><li style='margin-bottom:6px;'>Almost every backup storage product now claims to be "immutable", but the word covers very different levels of protection.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-243126"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-243126"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-243126"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Ransomware-Resilient Backup Storage On-Premises: How to Evaluate Immutability" loading="lazy" src="https://uploads.sitepoint.com/wp-content/uploads/medium_feature_onprem_backup_storage_2027_ed971938ae.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-243126">Stay up to date with AI tools, model releases, and developer workflows that matter.</p>
+<p>Weekly. Free. One click to leave.</p>
+<p>7 Day Free Trial. Cancel Anytime.</p>
+<p>It has been revealed that modern ransomware groups have learned an uncomfortable lesson: if they destroy the backups first, the victim has far fewer options. That's why so many attacks now go after backup servers and backup storage before encrypting production systems. For teams that keep backups on-premises, the storage layer has become a security control, not just a place to put data.</p>
+<p>Almost every backup storage product now claims to be "immutable", but the word covers very different levels of protection. This guide explains how immutability actually works, compares the main architectural approaches on their strengths and weaknesses, and demonstrates how to test any platform's claims yourself before trusting it with your recovery blueprint.</p>
+<p>According to recent reports, at its simplest, immutable backup storage follows a write-once, read-many (WORM) model: once a backup is written, it can't be modified or deleted until a retention period ends. The vital question is who, if anyone, can bypass that rule.</p>
+<p>The S3 Object Lock model, documented in detail in Amazon's S3 Object Lock guide and implemented by many on-premises object stores, makes the distinction explicit with two modes:.</p>
+<p>Object Lock also supports legal holds, which protect an object indefinitely until someone explicitly removes the hold, independently of any retention period.</p>
+<p>For ransomware protection, the goal is compliance-style behaviour: a lock that the credentials an attacker is most likely to steal simply can't remove.</p>
+<p>Sources indicate that one caution from the same documentation: Object Lock works on versioned buckets. A simple delete request without a version ID still succeeds, but it only adds a delete marker; the locked version remains and can be restored. Make sure your monitoring and restore procedures account for that behaviour.</p>
+<p>Disk arrays attached directly to the backup server are fast, simple and inexpensive. Their weakness is trust: the storage sits inside the same security boundary as the backup application, so if the backup server is compromised, the attacker can usually reach and delete the backup data. DAS works well as a fast first landing zone, but it shouldn't be your only copy or your immutability layer.</p>
+<p>Purpose-built deduplication appliances, such as Dell PowerProtect DD, ExaGrid and HPE StoreOnce, significantly reduce storage consumption and are a mature, widely supported category. Many offer retention-lock or time-delayed deletion features designed to resist even administrative credentials.</p>
+<p>The trade-offs to evaluate are how those protections are enforced and how restores perform. Ask whether locks can be disabled through the appliance's management interface or operating system, and how restore throughput holds up for large recoveries, since rehydrating deduplicated data can slow restores. Some designs address this with an undeduplicated landing tier for recent backups.</p>
+<p id="sec-mid-243126">Several backup applications support a standard Linux server as a hardened backup target, using filesystem-level immutability and locked-down access, for example with SSH disabled after setup. This approach is cost-effective and runs on hardware you already know how to manage.</p>
+<p>According to recent reports, the protection is real, but it depends on discipline. The operating system has to stay patched and correctly configured, and anyone with root access or physical console access can potentially undo the protection. It suits teams with strong Linux operations skills and clear change control.</p>
+<p>Object storage that exposes the S3 API and enforces Object Lock at the protocol layer changes the trust model. The backup application writes objects over S3 rather than through a filesystem, and in compliance mode there's no API call it can make to delete a locked version early.</p>
+<p>This category includes open-source software you can run yourself, such as the Ceph Object Gateway, which supports versioning and Object Lock, commercial software-defined platforms such as Cloudian HyperStore and Scality Artesca, and preconfigured appliances such as Object First Ootbi that are built specifically as backup targets. Storage systems with filesystem-level WORM features, such as NetApp SnapLock, offer a comparable compliance-mode model for organisations already running that platform.</p>
+<p>In a recent development, the trade-offs here are operational: software-defined platforms need you to design, size and maintain the cluster, while appliances trade some flexibility for simpler deployment. And because protection depends on the implementation, it's key to verify it rather than assume it.</p>
+<p>Regardless of category, these questions separate genuine protection from marketing:.</p>
+<p>Don't take a datasheet's word for it. If a platform supports S3 Object Lock, you can verify the behaviour in a few minutes with the AWS CLI pointed at its endpoint. Use a separate test bucket and a short retention period, because a compliance-mode lock can't be removed once it's set:.</p>
+<p>According to recent reports, the final command should fail with an access-denied error. Then repeat the delete using the most privileged storage administrator account you have, and try to change the retention mode to governance or shorten the date. All of these attempts should fail.</p>
+<p>According to recent reports, this kind of testing is worth doing even on mature platforms. Implementations of the same API can differ: Red Hat's bug tracker, for example, records a since-fixed issue in which Ceph's gateway allowed an object's retention mode to be changed from compliance to governance, which would have made early deletion possible. Testing is how you catch problems like that before an attacker does.</p>
+<p>Immutable storage is one layer of a recovery plan, not the whole plan. The US Cybersecurity and Infrastructure Security Agency's #StopRansomware Guide recommends maintaining offline, encrypted backups of critical data and regularly testing that they can be restored. A few practices make any storage choice more resilient:.</p>
+<p>It has been revealed that there's no single best backup storage platform. The right choice depends on your backup application, your team's operational skills, your recovery time objectives and the budget you have to work with. What matters most is how immutability is enforced, and which credentials, if any, can override it.</p>
+<p>It has been revealed that shortlist options from more than one architectural category, ask every vendor or project the same hard questions, and run your own deletion and restore tests before committing. A backup you've never tried to delete, or never tried to restore, is an assumption, not a recovery plan.</p>
+<p id="sec-end-243126">7 Day Free Trial. Cancel Anytime.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.sitepoint.com/ransomware-resilient-backup-storage-on-premises-how-to-evaluate-immutability/?utm_source=rss" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="7-best-on-premises-storage-solution-for-backup-in-2027-231291.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #231291. 7 Best On-Premises Storage Solution for Backup in 2027
+        </a>
+        
+        <a href="tech-report-very-large-language-models-and-how-to-evaluate-them-243408.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #243408. Tech Report: Very Large Language Models and How to Evaluate Them
+        </a>
+        
+        <a href="tech-report-anker-cyber-week-e10-whole-home-backup-system-sale-fr-236890.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #236890. Tech Report: Anker Cyber Week E10 whole-home backup system sale from exclusive $3,799, Hiboy DK1 electric kids dirt bike $300 low, more
+        </a>
+        
+        <a href="the-tech-enthusiast-who-has-everything-still-needs-more-storage-235651.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #235651. The Tech Enthusiast Who Has Everything Still Needs More Storage
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

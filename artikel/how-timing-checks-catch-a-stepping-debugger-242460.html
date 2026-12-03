@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How timing checks catch a stepping debugger</title>
+    <meta name="description" content="Flatten the control flow, encrypt every string, and a determined attacker still has one move left: attach a debugger and watch the code run. They set a bre">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/how-timing-checks-catch-a-stepping-debugger-242460.html">
+    <meta property="og:title" content="How timing checks catch a stepping debugger">
+    <meta property="og:description" content="Flatten the control flow, encrypt every string, and a determined attacker still has one move left: attach a debugger and watch the code run. They set a bre">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyju0sdhyl8co8e221e4f.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/how-timing-checks-catch-a-stepping-debugger-242460.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How timing checks catch a stepping debugger", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyju0sdhyl8co8e221e4f.png"], "datePublished": "2026-12-03T14:18:22", "dateModified": "2026-12-03T14:22:57.087338", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/how-timing-checks-catch-a-stepping-debugger-242460.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How timing checks catch a stepping debugger</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 7 min read (1327 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Flatten the control flow, encrypt every string, and a determined attacker still has one move left: attach a debugger and watch the code run.</li><li style='margin-bottom:6px;'>A side-effect-free block of arithmetic costs microseconds.</li><li style='margin-bottom:6px;'>The naive version everyone writes first looks like this:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-242460"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-242460"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-242460"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="How timing checks catch a stepping debugger" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyju0sdhyl8co8e221e4f.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-242460">Flatten the control flow, encrypt every string, and a determined attacker still has one move left: attach a debugger and watch the code run. They set a breakpoint after your strings decrypt and read the plaintext out of memory; they step through your license check and flip the verdict. Static obfuscation does nothing against someone watching the program execute. But watching has a tell. A human stepping through code is thousands of times slower than a CPU running it, and that latency is measurable from inside the process. This post is about the specific stub Nebula injects to measure it — what it looks like in C# and IL, and the hard part nobody mentions: not firing on honest consumers.</p>
+<p>A side-effect-free block of arithmetic costs microseconds. Set a breakpoint inside it and the block now takes as long as it takes a person to notice the debugger stopped, look at a few locals, and press F10 — seconds, not microseconds. Single-stepping is the same story spread across every instruction. The ratio between "ran normally" and "someone is stepping through this" is not 2× or 10×; it is commonly five or six orders of magnitude. That enormous gap is what makes timing viable at all, because it leaves room for a threshold that honest jitter never reaches.</p>
+<p>The naive version everyone writes first looks like this:.</p>
+<p>It works in a demo and fails in production — it allocates a Stopwatch, it picks an absolute 50 ms threshold out of the air, and one GC pause makes it lie. Everything interesting is in fixing those three mistakes.</p>
+<p>Nebula does not ask you to write the loop. Mark a method for anti-debug protection and a post-build IL pass wraps the region: capture a timestamp on entry, run the real body, capture a timestamp on exit, and compare the delta against a calibrated budget. The counter is Stopwatch.GetTimestamp() — a static call returning the raw high-resolution tick (QueryPerformanceCounter on Windows, clock_gettime elsewhere) with no allocation, which matters because an allocation inside the measured window could trigger the very GC pause you are trying not to confuse with a debugger.</p>
+<p>Reduced to source, the woven method reads like this:.</p>
+<p>Industry observers note that _budgetTicks is not a constant in the source; it is derived at startup (next section). The comparison is a single long compare, and the reaction is folded into shared state rather than a throw, so there is no "Debugger detected" string and no stack trace pointing at the check.</p>
+<p>Sources indicate that the injected guard is small. Here is representative IL for the entry capture, the exit capture, and the branch — the original body sits between IL_0006 and the second call:.</p>
+<p>The load-bearing instruction is IL_001b, the ble.un. At runtime on an un-debugged process it is almost always taken, so the reaction block is skipped and the method behaves exactly as written. Note the comparison is unsigned (ble.un): the counter is monotonic so elapsed is non-negative, and unsigned compare sidesteps any wraparound edge case on the raw tick subtraction. The entire overhead on the honest path is two static calls, a subtract and a compare — nanoseconds.</p>
+<p>The timing window wraps the real body; only an elapsed time far above the calibrated budget — the size a human-in-the-loop produces — takes the reaction branch.</p>
+<p>In a recent development, A timing check that cries wolf is worse than none — it ships a crash that only some customers, on some hardware, some of the time, can reproduce. Four things stretch a legitimate reading, and each needs an answer.</p>
+<p id="sec-mid-242460">It has been revealed that A stop-the-world GC. If a gen-2 collection suspends your thread between t0 and t1, elapsed balloons through no fault of a debugger. Answer: keep the guarded region tiny and allocation-free so a collection is unlikely to start inside it, and — critically — never treat one reading as proof.</p>
+<p>Sources indicate that thread preemption. The OS scheduler can deschedule your thread mid-window. Same shape as a GC pause, same answer.</p>
+<p>According to recent reports, cold JIT. The first call to a method pays for jitting. If the guarded body is jitted inside the window, the first reading is huge. Answer: calibrate after warm-up, and discard the first sample.</p>
+<p>Sources indicate that slow or throttled hardware. An old CPU, a power-capped laptop, a contended VM — all run the honest workload slower. An absolute threshold like 50 ms is meaningless across that range.</p>
+<p>The fix for all four is the same idea: measure relative, sample repeatedly, and keep the minimum. At startup, after warm-up, time the same workload several times with no debugger present and record the baseline. Because noise is one-sided — a GC pause, a preemption or a cache miss can only ever make a reading longer, never shorter — the fastest of several samples is the one closest to the true cost. Build the budget from that minimum times a wide margin:.</p>
+<p>And at the check site, do not react to a single breach. Require a run of them — a stepping human produces many slow windows in a row, while a GC pause produces exactly one:.</p>
+<p>A single GC pause trips one strike and the next clean window clears it. A debugger trips strike after strike and never clears. That N-of-M gate, combined with a budget already a thousandfold above the clean minimum, is what separates a real detector from a flaky one.</p>
+<p>According to recent reports, detection is half the stub; the reaction is the other half, and it is where naive implementations give themselves away. Do not throw "Debugger detected" — that is a string to grep for and a stack trace that leads straight to the check. TamperState.Poison() in the examples does nothing visible; it flips shared state that a later, unrelated feature consults, so the symptom surfaces far from the detection in both code and time. The attacker who neutralises the obvious throw finds the program still misbehaves, with no breadcrumb back to why. Scatter several independent guards rather than one AntiDebug() method, and each one an attacker finds is a fraction of the problem, not the whole of it.</p>
+<p>Timing is a probabilistic signal, not a proof, and it has real limits. An attacker who never single-steps — who sets a conditional breakpoint, lets it fire once, and reads memory without stepping — produces far less inflation, though a breakpoint hit inside the window still costs more than clean execution. Someone who stubs Stopwatch.GetTimestamp() to return a fixed delta defeats the check entirely; that is why the check must itself be obfuscated, its calls hidden by control-flow flattening so they are not a neat pattern to hook. And on genuinely pathological hardware a thousandfold-plus margin can still be too tight, which is the argument for the N-of-M gate doing the real work rather than the threshold alone.</p>
+<p>Recent findings suggest that none of this makes timing worthless. It makes it a layer. On its own it is a speed bump. Woven in alongside control-flow flattening that hides the check, string encryption that removes the breadcrumbs, and anti-tamper that notices a patched-out guard, it becomes one more thing an attacker has to find, understand and defeat — quietly, under time pressure, without a single error message to guide them.</p>
+<p id="sec-end-242460">Anti-debug injection is a Nebula Pro capability, applied as a post-build IL pass so your source never carries the guards. You choose which methods get wrapped — the license check, the key derivation, the handful of regions where watching the code run is the attack — rather than paying the overhead everywhere. Pair it with controlFlow and encryptStrings so the guards themselves are not sitting in the open, and keep your renaming map so you can still read production stack traces. Start narrow, protect the methods that matter, and let the calibrated budget and the N-of-M gate keep honest customers out of the reaction path.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/zero_heartbeat_06a3625d7a/how-timing-checks-catch-a-stepping-debugger-p7g" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="twitch-ceo-dan-clancy-states-hes-stepping-down-and-aims-to-stream-243384.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #243384. Twitch CEO Dan Clancy states he’s stepping down and aims to stream more
+        </a>
+        
+        <a href="designing-apps-for-ai-glasses-6-checks-developers-should-make-bef-243344.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #243344. Designing Apps for AI Glasses: 6 Checks Developers Should Make Before Shipping
+        </a>
+        
+        <a href="how-to-build-api-health-checks-that-dont-lie-243054.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #243054. How to Build API Health Checks That Don't Lie
+        </a>
+        
+        <a href="timing-charts-a-blueprint-for-smil-animations-242038.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #242038. Timing Charts: A Blueprint For SMIL Animations
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
