@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streaming Every Bag: The Full AWS Architecture for Real-Time Airline Baggage Tracking, with Kafka and AI</title>
+    <meta name="description" content="In a recent development, disclosure: I wrote this article with AI assistance (Claude) for drafting, figures and simulation code. I designed the architectur">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/streaming-every-bag-the-full-aws-architecture-for-real-time-airli-277688.html">
+    <meta property="og:title" content="Streaming Every Bag: The Full AWS Architecture for Real-Time Airline Baggage Tracking, with Kafka and AI">
+    <meta property="og:description" content="In a recent development, disclosure: I wrote this article with AI assistance (Claude) for drafting, figures and simulation code. I designed the architectur">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fa8xikpx5i01zzsansf2w.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/streaming-every-bag-the-full-aws-architecture-for-real-time-airli-277688.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Streaming Every Bag: The Full AWS Architecture for Real-Time Airline Baggage Tracking, with Kafka and AI", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fa8xikpx5i01zzsansf2w.jpg"], "datePublished": "2026-12-06T05:03:47", "dateModified": "2026-12-06T05:09:27.686646", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/streaming-every-bag-the-full-aws-architecture-for-real-time-airli-277688.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Streaming Every Bag: The Full AWS Architecture for Real-Time Airline Baggage Tracking, with Kafka and AI</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 11 min read (2278 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, disclosure: I wrote this article with AI assistance (Claude) for drafting, figures and simulation code.</li><li style='margin-bottom:6px;'>According to recent reports, A transfer bag lands at 14:05.</li><li style='margin-bottom:6px;'>It has been revealed that A new series: real-time airline operations on AWS.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-277688"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-277688"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-277688"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Streaming Every Bag: The Full AWS Architecture for Real-Time Airline Baggage Tracking, with Kafka and AI" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fa8xikpx5i01zzsansf2w.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-277688">In a recent development, disclosure: I wrote this article with AI assistance (Claude) for drafting, figures and simulation code. I designed the architecture and the study, and I reviewed and checked the facts, numbers and code. Originally published on Medium.</p>
+<p>According to recent reports, A transfer bag lands at 14:05. Its connection leaves at 14:50. The scanner on Pier C loses Wi-Fi for six minutes, and the backend never hears that the bag arrived. This is the full AWS architecture that keeps every scan, from airport edge to standby Region, and the three places where AI on top of the stream helps people save the bag.</p>
+<p>It has been revealed that A new series: real-time airline operations on AWS. Same format as my Meridian Motors series on agentic AI for automotive supply chain, with a new fictional manufacturer: Cobalt Air, an airline with one busy transfer hub.</p>
+<p>Level 300 · Solution architecture · Industry: travel and transportation · Services: AWS IoT Greengrass, AWS IoT Core, Amazon MSK, MSK Connect, MSK Replicator, Amazon Managed Service for Apache Flink, AWS Lambda, Amazon DynamoDB, Amazon SageMaker AI, Amazon Bedrock, AWS Step Functions, Amazon API Gateway, Amazon Cognito, Amazon SNS, Amazon S3, AWS Glue, Amazon Athena, Amazon QuickSight, Amazon Timestream for InfluxDB, AWS KMS, AWS Secrets Manager, Amazon CloudWatch, AWS CloudTrail.</p>
+<p>Sources indicate that most baggage systems still connect scanners, sorters and loaders to a central backend through synchronous calls. When the network to a pier drops, or a weather disruption triples traffic, scans are lost, and so is the location of the bag. I designed the full AWS architecture for Cobalt Air, a fictional airline, and simulated 200 hub days to test it:.</p>
+<p>An Amazon Bedrock assistant drafts the paperwork for each exception, and a Step Functions workflow waits for a person to approve it. All data is synthetic.</p>
+<p>According to recent reports, airlines have improved: SITA's 2026 baggage report puts 2025 at 4.9 mishandled bags per 1,000 passengers. But transfers still cause 39% of mishandled bags, and each one costs an airline about $260. IATA Resolution 753 asks airlines to track every bag at four points: acceptance, loading, transfer and arrival.</p>
+<p>It has been revealed that recording those scans is the easy part. The hard part is acting while there is still time. If a transfer bag's arrival scan reaches the backend 20 minutes late, the runner who could have carried it across the ramp never gets the call.</p>
+<p>In a recent development, that is where synchronous integration fails. Each scanner calls the backend and waits. If the pier's network drops, the scanner retries for a minute and gives up. If a disruption sends rebooked bags through faster than the backend can answer, requests time out. The two worst moments for the network are the two moments operations most need the data.</p>
+<p>Across 200 simulated hub days, each with its own traffic, outages and disruption:.</p>
+<p>According to recent reports, figure 1. Business outcomes across 200 simulated hub days (synthetic data, fictional airline).</p>
+<p>Figure 2. Full AWS architecture in seven layers, with a standby Region.</p>
+<p>The architecture has seven layers:.</p>
+<p>It has been revealed that figure 3. Every AWS service, its role and its key configuration.</p>
+<p>Recent findings suggest that AI is not on the hot path for every scan. It sits in three places where data and decisions meet:.</p>
+<p>Figure 4. Where AI sits in the architecture, and why there.</p>
+<p>Follow bag tag 0016 123456, arriving on an inbound flight with a 45-minute connection:.</p>
+<p>According to recent reports, each station runs one Greengrass v2 core device, a small industrial PC in the bag room. It runs three things:.</p>
+<p>Industry observers note that video never leaves the station. The component publishes a box and an anonymous track number for each person and bag, nothing more.</p>
+<p>Industry observers note that figure 5. Kafka topic design on Amazon MSK.</p>
+<p>The single most vital choice is the partition key. Kafka keeps order only within a partition. Keying bag.scan by bag tag puts every scan of one bag in one partition, so Flink sees each bag's journey in sequence. Order across bags does not matter. Bag tags spread evenly, so no partition runs hot.</p>
+<p>Sources indicate that the IoT rule sets that key. Two details matter. First, the Kafka rule action does not support MSK Serverless, which needs IAM authentication, so the cluster is provisioned. Second, the rule authenticates with SASL/SCRAM. MSK requires the SCRAM secret's name to start with AmazonMSK_ and to be encrypted with a customer-managed KMS key, not the default one.</p>
+<p>Sources indicate that the cluster turns on IAM access control as well. Flink, Lambda, MSK Connect and MSK Replicator all authenticate with IAM roles; only the IoT rule uses SCRAM.</p>
+<p>One fact check I had to correct while building this: the Greengrass stream manager exports to Kinesis, S3 and IoT SiteWise, not to MSK. Edge buffering for this path is the disk spooler, and the hop into Kafka is the IoT rule.</p>
+<p>I simulated 200 hub days: 45,000 to 75,000 bags a day, five scans per bag, 40 gateways. Each day draws its own disruption burst (2 to 4 times normal load for 1 to 3 hours), its own gateway outages, at-least-once resends, and in half the days a regional failover. Both designs get the same processing capacity: three times the average load.</p>
+<p>Industry observers note that figure 6. Left: share of scans lost per day. Right: the worst burst, where the synchronous design drops scans and the stream builds lag, then drains it.</p>
+<p>The synchronous design lost a median 2.6% of scans per day, and 6.0% on bad days. The stream lost none. About 2.4% of scans waited out an outage on a gateway's disk, for a median of 6 minutes, and then arrived.</p>
+<p id="sec-mid-277688">Industry observers note that but the burst did not disappear. On 77 of 200 days, consumers fell behind: a median peak of 4.5 minutes, and 19 minutes in the worst case. Kafka turns drops into lag, and lag is the number to watch.</p>
+<p>Streaming creates two problems the old design did not have, because events now arrive late and sometimes twice.</p>
+<p>Industry observers note that kafka transactions give exactly-once processing inside Kafka, but a write to DynamoDB needs its own guard. The answer is at-least-once delivery plus two conditions in one DynamoDB transaction: skip an event ID already seen, and accept a scan only if it is newer than the one stored.</p>
+<p>In a recent development, give processed_events a TTL a little longer than the Kafka retention window, so it stays small. In production you would still record an older scan in the bag's journey history; the simulation only checks current state. With both conditions, the same event streams produced no duplicates and no stale state.</p>
+<p>According to recent reports, unattended bags trigger a security response. A detector that flags every bag still for three minutes fires constantly, because travelers sit with their bags.</p>
+<p>Sources indicate that I rejected face recognition for linking bags to owners. It is biometric identification, with strict legal duties, and the EU AI Act prohibits real-time remote biometric identification in public spaces for law enforcement except in narrow cases. Instead, the Greengrass vision component publishes anonymous tracks to vision.events, where a Flink job applies one of three rules:.</p>
+<p>Figure 7. False unattended-bag alarms per camera-hour for three rules, 200 simulated camera-days. All three caught all 1,444 real cases.</p>
+<p>Rule A raised a median 39.7 false alarms per camera-hour. Rule B cut that to 10.6, but trackers lose and reassign IDs in crowds, and every lost owner track looked like an owner who had left. Rule C cut false alarms to 1.3 and still caught every real case, about three minutes after the owner walked away. A rule C alert goes to SNS, which pages the security team.</p>
+<p>The lesson surprised me: tracker errors, not detector errors, drive the false alarms. A rule that tolerates identity switches mattered more than a better model.</p>
+<p>According to recent reports, A hot-bag team can hand-carry only so many tight transfers an hour. The usual rule flags bags under minimum connection time (45 minutes, 60 with a terminal change) and works them soonest first.</p>
+<p>It has been revealed that the stream knows more. Flink computes features as events arrive: when the first transfer scan arrived, whether the bag changes terminals, how loaded the sorters are, and whether a belt on its route has reported a fault. A gradient-boosted classifier on a SageMaker real-time endpoint scores each bag, and the result goes to bag.risk. The key design choice: rank by risk times savability, not risk alone. A bag with five minutes left is high risk and lost anyway; the runner's time is better spent on one with 25.</p>
+<p>Recent findings suggest that figure 8. Misconnects per 1,000 transfer bags: no action, connection-time rule, and model ranking (left); rule against model per simulated day (right).</p>
+<p>With a team of 6 to 15 bags an hour, misconnects fell from 16.6 per 1,000 transfer bags with no action, to 10.8 with the rule, to 8.0 with the model. Both rankers separate risky from safe bags about equally well (AUC 0.97 against 0.95). The gain comes from spending scarce runner time on bags that are both at risk and still savable.</p>
+<p>Every misconnect, missing scan or unattended bag starts paperwork: a rush tag, a mishandled-bag report, a message to the passenger. An assistant on Amazon Bedrock reads ops.alerts and the bag's journey from DynamoDB and drafts each one, with Bedrock Guardrails on input and output.</p>
+<p>Recent findings suggest that it only drafts. The draft starts a Step Functions execution that pauses on a task token. The agent sees the draft on the live board, served through API Gateway and signed in with Cognito. Only when the agent approves does the board return the token, and only then does the workflow call the airline's departure control and baggage reconciliation systems. Approval is enforced by the workflow, not by the prompt. Scan payloads and free-text notes are parsed into fixed fields and never treated as instructions. AI ranks and drafts; people act.</p>
+<p>In a recent development, I have not measured this component. It is the part that most needs a pilot with real baggage agents.</p>
+<p>MSK publishes consumer-lag metrics to CloudWatch, including EstimatedMaxTimeLag, the estimated seconds to drain the lag. I alarm on it per consumer group: warn at 2 minutes and page at 5 for the risk pipeline, because minutes are what a runner loses. Time lag is derived from offset lag, so a consumer that stops completely can look fine; pair it with an alarm on MaxOffsetLag growing while nothing is consumed. Add the Greengrass spooler's backlog age per station, Flink checkpoint duration, and SageMaker endpoint latency.</p>
+<p>A big hub's scan volume is small for Kafka: 75,000 bags times five scans is under 400,000 events a day, a few events a second on average and a few dozen at the peak. Throughput does not set the partition count. Consumer parallelism does: a consumer group can use at most one consumer per partition, and partitions are hard to add later without moving keys. I would start bag.scan with enough partitions for the largest consumer fleet you expect in a disruption, on a small three-broker cluster.</p>
+<p>Industry observers note that figure 9. Failure modes, guards and tests.</p>
+<p>It has been revealed that figure 10. Validation summary across randomized simulations.</p>
+<p>In a recent development, every experiment uses fixed random seeds, randomizes its parameters across 200 worlds, and compares each AI component with the rule it would replace, not with doing nothing. The code reproduces every chart in a few minutes on a laptop.</p>
+<p>The limits are real. All data is synthetic. The latency model ignores broker and network delay. The vision experiment simulates detector and tracker outputs rather than running a model on video. The misconnect model trains and tests on data from the same generator, which flatters it. The runner times and capacities are assumptions. Each piece needs validation on an airline's own scan history and footage, under its privacy review.</p>
+<p>If you are explaining this design to a team, or in an interview, these are the points I would draw:.</p>
+<p>It has been revealed that real-time baggage tracking is an IoT problem first: events from thousands of devices on shaky networks must arrive, in order, effectively once. On AWS that means Greengrass at the edge, IoT Core and a keyed Kafka log on MSK in the middle, and idempotent, versioned writes at the end, with lag, ordering and duplicates designed for from day one. Once every event is on the stream, AI earns its place in three spots: anonymous edge vision that quiets false alarms, risk ranking that puts runners on bags they can save, and an assistant that drafts the paperwork for a person to approve.</p>
+<p>In a recent development, if you work on IoT, streaming or airline operations, I would like to hear what you are building. Leave a comment or connect with me on LinkedIn.</p>
+<p>Industry observers note that vijay Gokarn is a Senior AWS Solutions Architect at IBM Consulting, based in the Dallas area. He designs event-streaming, data and generative-AI platforms on AWS for airline, automotive and financial-services operations, and has worked at IBM since 2012 as a developer, BPM specialist, JavaScript lead and cloud architect. He holds an M.S. in computer science from Portland State University and an AWS certification, and writes about real-world AWS architecture at vijay-gokarn.com.</p>
+<p id="sec-end-277688">Cobalt Air, its hub and all data in this article are fictional. The views are my own and not those of any employer or client.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/vijay_gokarn_4bedefa60dad/streaming-every-bag-the-full-aws-architecture-for-real-time-airline-baggage-tracking-with-kafka-5b7o" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="hugging-face-and-cloudflare-partner-to-make-real-time-speech-and--278507.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278507. Hugging Face and Cloudflare Partner to Make Real-Time Speech and Video Seamless with FastRTC
+        </a>
+        
+        <a href="real-time-ai-sound-generation-on-arm-a-personal-tool-for-creative-278474.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278474. Real-Time AI Sound Generation on Arm: A Personal Tool for Creative Freedom
+        </a>
+        
+        <a href="introducing-waypoint-1-real-time-interactive-video-diffusion-from-278346.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278346. Introducing Waypoint-1: Real-time interactive video diffusion from Overworld
+        </a>
+        
+        <a href="tech-report-hugging-face-and-cerebras-bring-gemma-4-to-real-time--278201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278201. Tech Report: Hugging Face and Cerebras bring Gemma 4 to real-time voice AI
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

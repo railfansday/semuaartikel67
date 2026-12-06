@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Event Loop Is Spinning: Practical epoll Semantics on Linux</title>
+    <meta name="description" content="A service I look after sat at 100% CPU with almost no traffic. top blamed the process. strace -c blamed nobody: the top two syscalls were epoll_wait and re">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/your-event-loop-is-spinning-practical-epoll-semantics-on-linux-277699.html">
+    <meta property="og:title" content="Your Event Loop Is Spinning: Practical epoll Semantics on Linux">
+    <meta property="og:description" content="A service I look after sat at 100% CPU with almost no traffic. top blamed the process. strace -c blamed nobody: the top two syscalls were epoll_wait and re">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1544197150-b99a580bb7a8%3Fw%3D1000%26q%3D80">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/your-event-loop-is-spinning-practical-epoll-semantics-on-linux-277699.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Your Event Loop Is Spinning: Practical epoll Semantics on Linux", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1544197150-b99a580bb7a8%3Fw%3D1000%26q%3D80"], "datePublished": "2026-12-06T05:02:29", "dateModified": "2026-12-06T05:09:28.104392", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/your-event-loop-is-spinning-practical-epoll-semantics-on-linux-277699.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Your Event Loop Is Spinning: Practical epoll Semantics on Linux</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 9 min read (1809 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A service I look after sat at 100% CPU with almost no traffic.</li><li style='margin-bottom:6px;'>A client had disconnected, the handler read zero bytes, treated that as "nothing yet," returned to the loop, and epoll reported the same descriptor as readable again.</li><li style='margin-bottom:6px;'>It is epoll doing exactly what level-triggered readiness means: this descriptor is readable right now.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-277699"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-277699"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-277699"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Your Event Loop Is Spinning: Practical epoll Semantics on Linux" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimages.unsplash.com%2Fphoto-1544197150-b99a580bb7a8%3Fw%3D1000%26q%3D80" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-277699">A service I look after sat at 100% CPU with almost no traffic. top blamed the process. strace -c blamed nobody: the top two syscalls were epoll_wait and read, each called hundreds of thousands of times per second, and every read returned 0.</p>
+<p>The socket was not busy. It was closed. A client had disconnected, the handler read zero bytes, treated that as "nothing yet," returned to the loop, and epoll reported the same descriptor as readable again. Immediately. Forever.</p>
+<p>That is not a bug in epoll. It is epoll doing exactly what level-triggered readiness means: this descriptor is readable right now. A socket at end-of-file is readable right now, and it will stay readable until you remove it. read() returning 0 is not "wait", it is "done" — the peer will send nothing further.</p>
+<p>The epoll API is three calls and a struct. The difficulty is never the API. It is the small set of rules about when a descriptor is reported, what identifies a registration, and what happens when you stop halfway. Those rules are worth knowing precisely, because both failure modes — the busy loop above, and the silent stall in the other direction — look like application bugs and are almost always loop bugs.</p>
+<p>An epoll instance is a kernel object holding two lists:.</p>
+<p>Recent findings suggest that epoll_wait() pops from the ready list. That is why it scales: the work per call is proportional to what is ready, not to how many descriptors you watch. poll() and select() hand you an array and you scan it; epoll hands you only the entries that fired.</p>
+<p>The price is memory accounting. Every registration is a kernel object, and there is a per-user cap:.</p>
+<p>The limit is per real user ID, across all epoll instances on the system, and each registered descriptor costs roughly 160 bytes on a 64-bit kernel. The default is 1/25 of available low memory divided by that cost, which on this host works out to about 1.8 million registrations. Hitting it makes epoll_ctl(EPOLL_CTL_ADD) fail with ENOSPC — which is what you will see if a process with a million sockets is quietly running as root.</p>
+<p>In a recent development, the key is not the file descriptor number. It is the pair (fd number, open file description).</p>
+<p>That distinction explains three behaviors that otherwise look arbitrary:.</p>
+<p>Adding the same fd twice fails. EPOLL_CTL_ADD on an fd already in that instance returns EEXIST. But a dup() of it is a different fd number referring to the same open file description, so it can be added as a separate entry — useful when you want two different event masks on the same socket.</p>
+<p>Industry observers note that closing one fd does not unregister it. The registration disappears only when all descriptors referring to the underlying open file description are closed. If a library dup()ed your socket, or a child inherited it across fork(), close() on your copy leaves the registration alive. The kernel keeps reporting events, your handler reads from a stale number, gets EBADF, and — if it treats errors as "try again" — spins.</p>
+<p>Sources indicate that events already queued are still delivered. If a batch of 64 events contains the fd at index 13 and a handler for index 47 closes it, the queued event for 13 is still in your array. A handler that assumes "the fd in this event is valid" will dereference a freed structure. The man page calls this the event-cache pitfall; the fix is to delete from the epoll set and mark the connection dead before closing, then tolerate no-op events for dead entries.</p>
+<p>The defensive habit: store a stable connection ID plus a generation counter in data.u64, not a bare fd. A stale event then maps to a dead ID and gets dropped instead of touching a recycled descriptor.</p>
+<p>According to recent reports, level-triggered is the default and the simpler contract: if the condition holds, epoll reports it. Every time you ask. If you read 1 byte from a pipe that still has 2047 bytes, the next epoll_wait() reports it again. That is convenient — you cannot lose a wakeup — and it is exactly why a handler that fails to change the condition becomes a spin.</p>
+<p>Two conditions in particular never clear on their own:.</p>
+<p>So the level-triggered discipline is short: every branch that receives an event must either consume the readiness or deregister the fd. There is no third option.</p>
+<p>It has been revealed that the compensating advantage is real. In level-triggered mode you may read one buffer per event and still make progress, because the kernel will tell you again. You do not have to drain. You just have to not lie to yourself about being done.</p>
+<p>Industry observers note that EPOLLET flips the contract: you are notified when the state changes, not while it holds. The man page's example is the one to memorize. Register the read end of a pipe, write 2 kB, get an event, read 1 kB. The next epoll_wait() blocks — even though 1 kB is sitting in the buffer — because no latest data arrived, so no new edge was generated. The process sleeps while the peer waits for a reply to data it already sent.</p>
+<p>Edge-triggered mode only works with two rules:.</p>
+<p id="sec-mid-277699">For stream sockets you can sometimes use a short read as a hint that the buffer is empty, but not always — and never for datagram sockets or terminals, where a short read means one packet, not an empty queue. Draining to EAGAIN is the portable rule.</p>
+<p>The same logic applies to accept(), and this is where edge-triggered servers most often break. Accept in a loop until accept4() returns EAGAIN. Accepting one connection per event leaves the rest in the queue with no pending edge; those clients complete the TCP handshake and then wait forever for a service that will never look at them. ss -tn highlights established sockets, the backlog is non-empty, and the application looks idle. That is the silent stall that mirrors the busy loop.</p>
+<p>Two more details worth knowing:.</p>
+<p>EPOLLRDHUP is the flag that tells you the peer shut down its write side before a full close, so you can close without waiting for a read() that returns 0. It is a plain bit in glibc's  on current releases; accept4(), which the example below uses, is the call that still needs _GNU_SOURCE.</p>
+<p>Level-triggered readiness plus several threads blocked in epoll_wait() on the same instance means all of them wake for one connection — the thundering herd, and a waste of every core you own.</p>
+<p>Sources indicate that EPOLLEXCLUSIVE (Linux 4.5+) fixes it: when several epoll instances watch the same fd, one or more of the exclusive ones is woken instead of all of them. It comes with sharp edges that are documented but easy to miss:.</p>
+<p>If you need to change the mask of an exclusively-registered fd, you must delete and re-add it.</p>
+<p>Industry observers note that EPOLLONESHOT solves the other threading problem: after one delivery, the fd is disabled in the interest list and no further events are reported until you re-arm it with EPOLL_CTL_MOD. That gives you a safe handoff — worker A takes the connection, and worker B cannot receive the same readiness while A is mid-parse. The cost is discipline: every path that finishes with the connection must re-arm it, and every path that closes it must skip the re-arm, because EPOLL_CTL_MOD on a closed fd returns EBADF or ENOENT.</p>
+<p>According to recent reports, not every file descriptor is pollable in the epoll sense. On current kernels, epoll_ctl(EPOLL_CTL_ADD) on a regular file or a directory fails with EPERM. I checked on Debian 13, kernel 6.12.118:.</p>
+<p>According to recent reports, that is the kernel refusing a descriptor whose readiness is meaningless: a regular file is always ready, so "wait for it" has no answer. Watching files for changes is inotify or fanotify work, not epoll work. This also kills the tempting trick of epolling /proc files to wait for a value to change — it either fails or returns immediately, depending on the file and kernel.</p>
+<p>Other errors worth knowing by name:.</p>
+<p>And the timeouts: epoll_wait() takes milliseconds, -1 means block indefinitely, 0 means poll and return. The value is rounded up to the system clock granularity, so a 1 ms timeout is a hint, not a promise. If you need nanosecond resolution, epoll_pwait2() (Linux 5.11+) takes a timespec. And epoll_wait() can fail with EINTR; either retry on EINTR or block signals and read them through a signalfd in the same loop.</p>
+<p>Timeouts are the other half of an event loop, and the usual implementation — pass a computed millisecond value to epoll_wait(), then recompute it after every event — is where drift and off-by-one bugs live. A timerfd is cleaner: it is a file descriptor that becomes readable when a timer expires, so the timer is just another event.</p>
+<p>It has been revealed that reading it returns an 8-byte uint64_t with the number of expirations since the last read — so if the process was descheduled for five seconds, one read tells you five ticks passed instead of five separate wakeups. Use TFD_TIMER_ABSTIME if you want the timer pinned to a clock value rather than drifting by however long your handler took.</p>
+<p>In a recent development, here is a complete single-file program that applies every rule above: level-triggered, non-blocking sockets, accept4() in a loop, a read loop that treats 0 as EOF, EPOLLERR/EPOLLHUP checked before the readable path, and a timerfd for reporting. It counts bytes and exits after five ticks, so it is safe to run anywhere.</p>
+<p>The interesting line is conns=0 on the first tick, not the byte count. The client sent 11 bytes and closed; the server counted them, hit read() == 0, deregistered the fd, and closed it. If drain_conn() had returned 1 on EOF instead of 0, conns would stay at 1, epoll_wait() would return immediately on every iteration, and the process would look exactly like the one at the top of this post.</p>
+<p>When a loop misbehaves, the syscall counts point at the cause faster than any profiler:.</p>
+<p>In a recent development, equal, enormous counts of epoll_wait and read, with read returning 0, is the EOF spin. Equal counts of epoll_wait and accept4 returning EAGAIN is a listener you keep re-registering or an event mask that keeps firing without progress.</p>
+<p>Sources indicate that the events field is hexadecimal — 19 is EPOLLIN|EPOLLERR|EPOLLHUP — and the data field is whatever you stored, including your connection ID if you used data.u64. A descriptor you believed closed but which still has a tfd: line is the dup()/fork() leak from earlier, and it explains both the stale events and the growing registration count.</p>
+<p id="sec-end-277699">Measured on Debian 13, kernel 6.12.118+deb13-amd64, gcc 14.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/lyraalishaikh/your-event-loop-is-spinning-practical-epoll-semantics-on-linux-1bbj" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="unlocking-agentic-rl-training-for-gpt-oss-a-practical-retrospecti-278341.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278341. Unlocking Agentic RL Training for GPT-OSS: A Practical Retrospective
+        </a>
+        
+        <a href="5-ai-tools-for-creating-audio-led-music-videos-a-practical-workfl-278270.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278270. 5 AI Tools for Creating Audio-Led Music Videos: A Practical Workflow
+        </a>
+        
+        <a href="shipping-huggingfacehub-every-week-with-ai-open-tools-and-a-human-278224.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278224. Shipping huggingface_hub every week with AI, open tools, and a human in the loop
+        </a>
+        
+        <a href="a-practical-guide-to-browser-developer-tools-for-debugging-and-im-278213.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #278213. A Practical Guide to Browser Developer Tools for Debugging and Improving Websites
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
