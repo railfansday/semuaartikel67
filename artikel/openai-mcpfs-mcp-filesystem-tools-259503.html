@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenAI mcpfs: MCP Filesystem Tools</title>
+    <meta name="description" content="It has been revealed that expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhos">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/openai-mcpfs-mcp-filesystem-tools-259503.html">
+    <meta property="og:title" content="OpenAI mcpfs: MCP Filesystem Tools">
+    <meta property="og:description" content="It has been revealed that expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhos">
+    <meta property="og:image" content="https://opengraph.githubassets.com/df489aa4fcd36193c7c5de0609b64ea9fb929118041f1d12e0541fce6f207627/openai/mcpfs">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/openai-mcpfs-mcp-filesystem-tools-259503.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenAI mcpfs: MCP Filesystem Tools", "image": ["https://opengraph.githubassets.com/df489aa4fcd36193c7c5de0609b64ea9fb929118041f1d12e0541fce6f207627/openai/mcpfs"], "datePublished": "2026-12-05T13:06:08", "dateModified": "2026-12-05T23:47:10.701235", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/openai-mcpfs-mcp-filesystem-tools-259503.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>OpenAI mcpfs: MCP Filesystem Tools</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 9 min read (1755 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that expose one or more MCP servers as a read-only filesystem.</li><li style='margin-bottom:6px;'>According to recent reports, mcpfs is a developer demo and is not production ready.</li><li style='margin-bottom:6px;'>From the repository root on Linux, build all three binaries with Rust and Cargo.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-259503"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-259503"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-259503"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="OpenAI mcpfs: MCP Filesystem Tools" loading="lazy" src="https://opengraph.githubassets.com/df489aa4fcd36193c7c5de0609b64ea9fb929118041f1d12e0541fce6f207627/openai/mcpfs" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-259503">It has been revealed that expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input.</p>
+<p>According to recent reports, mcpfs is a developer demo and is not production ready. Only use it with MCP servers you trust. Mounting a server processes its catalog immediately, before you open a file or run a tool. A slow or faulty server can delay startup for every server on the same mount.</p>
+<p>From the repository root on Linux, build all three binaries with Rust and Cargo. The TLS backend needs a C compiler, pkg-config, and OpenSSL development headers.</p>
+<p>The binaries are target/release/mcpfs-fusefs (local mounts), target/release/mcpfs-virtiofs (VM backend), and target/release/mcpfs (guest helper).</p>
+<p>Recent findings suggest that to try mcpfs on a FUSE-capable host, run the single-server demo. It mounts the bundled Python fixture, reads a resource and a skill, invokes a tool, and unmounts on exit.</p>
+<p>Run these commands from the repository root on Linux. For an unprivileged mount, the user needs access to /dev/fuse and the FUSE 3 fusermount3 helper. The mounted tool scripts use Bash.</p>
+<p>The mount runs in the foreground. In another terminal, read the tool's manual, run a search, and unmount it.</p>
+<p>According to recent reports, this example uses the public documentation server. OpenAI Docs MCP.</p>
+<p>In a recent development, for the single-server syntax above, set MCPFS_BEARER_TOKEN in the mounting process's environment for an HTTP bearer token. Have the server's auth client acquire or refresh the token and remount after replacing it. Stdio releases the supplied argv directly.</p>
+<p>It has been revealed that use an https:// endpoint whenever you supply a bearer token, whether through MCPFS_BEARER_TOKEN or a named server's --bearer-token-env option. With http://, mcpfs sends the token in the clear.</p>
+<p>Repeat --server NAME URI to add a server. Put its --resource URI and --bearer-token-env VAR options before --command. For stdio, --command takes the program and its arguments up to the next --server. In a named mount, HTTP bearer tokens come from each server's explicit --bearer-token-env option.</p>
+<p>The example exposes docs/tools/ and the namespaces provided by local/. The mount also provides merged tools/, resources/, and skills/ directories wherever there are entries. Unique names keep their paths. If two servers both have a tool named search, the merged directory exposes tools/docs:search and tools/local:search. Resources collide at the same relative path. Skill directory collisions receive the prefix on the directory, so each skill keeps its own SKILL.md and supporting files. A server named search, tools, resources, or skills gets a ~server- prefix on its top-level directory.</p>
+<p>Install the mcpfs binary and Bash inside the Linux guest for executable tool and search scripts. On the host, run the virtio-fs backend with that guest binary's path and a socket in a private runtime directory.</p>
+<p>Recent findings suggest that pass the socket to a VMM's vhost-user virtio-fs device. For QEMU, these options add the device with the tag mcpfs to a VM configured with 2 GiB of RAM. Adjust the guest UID, GID, and memory size to fit your VM.</p>
+<p>In a recent development, inside the guest, run mount -t virtiofs -o ro mcpfs /mnt/mcp. The backend uses the same single-server and named-server arguments as the FUSE CLI, with a socket path in place of the mountpoint. The guest UID and GID default to the daemon's effective IDs. A process that can execute the mounted tools can act with the backend's MCP credentials. QEMU vhost-user backends.</p>
+<p>Each daemon serves one VMM connection with a high-priority queue and a single request queue. Start a upcoming daemon for a new connection. The guest validation used QEMU with shared memory and an externally managed socket.</p>
+<p>For a resource whose size is learned on open, guest programs that use sendfile can see the initial zero size until the kernel refreshes its attributes. A direct read, such as dd if=/mnt/mcp/resources/example, fetches the bytes immediately.</p>
+<p>For a server advertising foo://a/b/c, a demo skill, and a do_stuff tool:.</p>
+<p>Discovery reserves space for up to 262,144 projected nodes across all servers in the mount. Each path reserves space for its parent directories and any merged view, so shared prefixes can make the estimate larger than the final inode count. If the catalog exceeds the limit, the mount fails during discovery.</p>
+<p id="sec-mid-259503">All servers in a mount share a 64 MiB catalog budget. Discovery estimates the size of decoded entries and pagination cursors, and counts filesystem entries, generated tool scripts, and the search index against the same budget. If the catalog exceeds the budget, the mount fails to start. Total process memory can be higher while responses are in flight or temporary data is being built.</p>
+<p>Sources indicate that search matches a case-insensitive literal substring against names and advertised descriptions. It prints one path relative to the mount root per match. Scope flags can be combined, and the default searches all three namespaces. On a multi-server mount it prints paths from the merged views. Skills resolve to their SKILL.md files. Search reads the catalog snapshot locally, so it can run without making an MCP request. An empty result succeeds with no output.</p>
+<p>Each tool's embedded help is limited to 64 KiB. If detailed help exceeds the limit, --help highlights a short usage message. Named options have a separate limit. If their table is too large, pass a JSON object as an argument or on stdin.</p>
+<p>These three commands send the same input to the search tool.</p>
+<p>Both --name VALUE and --name=VALUE work. String fields preserve their text, including leading zeroes. Pass numbers, booleans, nulls, arrays, and objects as JSON values. For example, --items '[1,2]' passes an array. Use --name=--literal for a value beginning with two dashes. For a field with no declared type, valid JSON becomes a JSON value and other text becomes a string.</p>
+<p>For fields whose types depend on a schema pattern, reference, or conditional branch, pass a JSON object if help gives no named option.</p>
+<p>With no arguments, a tool reads a JSON object from stdin. On a terminal it prompts you to enter JSON and press Ctrl-D. For a plain object schema with no declared parameters, such as list_api_endpoints, running the tool on a terminal or with empty stdin sends {}. Piped JSON still passes through. An explicit - always requires JSON on stdin.</p>
+<p>In a recent development, A successful call prints structuredContent when present, including an explicit null. Otherwise it prints the content array. When that array contains only one unannotated text block, the script prints the text body verbatim. Tool and RPC errors print their JSON diagnostics.</p>
+<p>It has been revealed that JSON output defaults to one compact line. Add --pretty to indent it, or --pretty=false to select compact output. Both JSON modes preserve newlines inside strings as JSON escapes and end the document with a newline. Plain text keeps its original line endings.</p>
+<p>Recent findings suggest that use -- before a tool field named help or pretty. For example, --pretty -- --pretty=false indents output while sending {"pretty":false}, and -- --help=topic sends {"help":"topic"}.</p>
+<p>Each server keeps up to 256 entries and 16 MiB of resource and skill contents and MIME metadata in memory. Entries live for up to 30 seconds. A resource's shorter ttlMs takes precedence, including zero. Discovery builds each distinct skill file once per server. Its paths under resources/ and skills/ are hard links to the same inode. Repeated manifest declarations must agree on the file's digest and size. Each open file keeps its own snapshot across expiry and invalidation.</p>
+<p>The driver updates a resource's modification time when an open observes different bytes. Reads of identical bytes preserve that timestamp. Attribute lookups use the last observed metadata without fetching the resource.</p>
+<p>Industry observers note that every tool invocation sends a separate MCP request. A tool call clears its server's cached resource and skill contents when it finishes. When a server supports resource subscriptions, the mount watches up to eight recently read, cacheable URIs per server. A resource patch evicts that URI, and a resource list change clears the server's cache. The TTL governs freshness when a resource has no active watch. Remount to refresh names and tool schemas.</p>
+<p>According to recent reports, getfattr -d -m '^user\.mcp\.' PATH lists metadata. Linux limits individual xattrs to 64 KiB.</p>
+<p>Help is embedded in each script as literal data. Bash builtins handle help and split command-line options. The same local mcpfs binary encodes the values as one JSON object and opens the mounted script read-only. The daemon selects the tool by inode. Keep the binary at its original path while mounted.</p>
+<p>The kernel copies fixed-size frames between the helper and daemon. Arguments are limited to 8 MiB. Results span as many frames as needed. Independent opens have independent state. Reading or inspecting a script never invokes its tool. mcpfs starts cancelling an MCP resource read or tool call after five seconds without a response. A timed-out tool may already have changed remote state. Streamable HTTP limits each JSON response body and SSE event to 16 MiB.</p>
+<p>Sources indicate that tool invocations and resource fetches run independently of the FUSE request dispatcher. Directory listings, metadata, and reads from open files can proceed while an MCP request is pending. The server determines how it handles concurrent requests.</p>
+<p>Industry observers note that each virtio-fs connection admits up to eight deferred opens and eight tool calls at once. It supports up to 1,024 open files, 64 MiB of open resource snapshots, and a separate 64 MiB for buffered tool input and output. A resource snapshot counts against the limit for each open handle, even when it shares cached bytes. The guest receives EAGAIN when deferred work slots are full, EMFILE when the open-file limit is reached, and ENOSPC when a byte budget is exhausted. Closing a file releases its snapshot and any unread tool output. Draining tool output also frees its buffer. RUN can return ENOSPC after the remote tool has executed if there is insufficient room to buffer its result.</p>
+<p>It has been revealed that the test suite starts its own MCP servers with Python 3. Run the workspace tests and Rust checks from the repository root.</p>
+<p id="sec-end-259503">Sources indicate that the virtio-fs integration test sends filesystem operations and a tool invocation through shared guest memory and real vhost-user queues. It runs without a VM. Run the live FUSE test separately on a host with /dev/fuse and fusermount3.</p>
+<p style="margin-top: 25px;">
+<a href="https://github.com/openai/mcpfs" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="mcp-for-research-how-to-connect-ai-to-research-tools-255274.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #255274. MCP for Research: How to Connect AI to Research Tools
+        </a>
+        
+        <a href="adding-mcp-tools-to-reachy-mini-255076.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #255076. Adding MCP Tools to Reachy Mini
+        </a>
+        
+        <a href="fetch-consolidates-ai-tools-and-saves-30-development-time-with-hu-266830.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #266830. Fetch Consolidates AI Tools and Saves 30% Development Time with Hugging Face on AWS
+        </a>
+        
+        <a href="power-bi-mcp-server-how-to-brief-an-ai-agent-to-build-accurate-me-266772.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #266772. Power BI MCP server: how to brief an AI agent to build accurate measures
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

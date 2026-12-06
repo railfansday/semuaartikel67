@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Is My BMI Calculator Showing the Wrong BMI? A JavaScript Debugging Checklist (and a Bug Fingerprint Table)</title>
+    <meta name="description" content="&quot;Why is my BMI calculator showing the wrong BMI?&quot;. Sources indicate that that's the title of a Stack Overflow question from April 2020. The asker wrote: &quot;I">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/why-is-my-bmi-calculator-showing-the-wrong-bmi-a-javascript-debug-266118.html">
+    <meta property="og:title" content="Why Is My BMI Calculator Showing the Wrong BMI? A JavaScript Debugging Checklist (and a Bug Fingerprint Table)">
+    <meta property="og:description" content="&quot;Why is my BMI calculator showing the wrong BMI?&quot;. Sources indicate that that's the title of a Stack Overflow question from April 2020. The asker wrote: &quot;I">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyqk8ow2d53qjb0vlnohz.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/why-is-my-bmi-calculator-showing-the-wrong-bmi-a-javascript-debug-266118.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why Is My BMI Calculator Showing the Wrong BMI? A JavaScript Debugging Checklist (and a Bug Fingerprint Table)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyqk8ow2d53qjb0vlnohz.png"], "datePublished": "2026-12-05T23:42:49", "dateModified": "2026-12-05T23:52:40.896153", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/why-is-my-bmi-calculator-showing-the-wrong-bmi-a-javascript-debug-266118.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why Is My BMI Calculator Showing the Wrong BMI? A JavaScript Debugging Checklist (and a Bug Fingerprint Table)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 11 min read (2130 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that that's the title of a Stack Overflow question from April 2020.</li><li style='margin-bottom:6px;'>On X, between September and December 2026, I counted more than a dozen posts from people learning JavaScript or Python who had just built a BMI calculator, many of them as part of #100DaysOfCode.</li><li style='margin-bottom:6px;'>CDC gives it as weight (kg) / [height (m)]^2, or weight (lb) / [height (in)]^2 x 703 in U.S.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-266118"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-266118"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-266118"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Why Is My BMI Calculator Showing the Wrong BMI? A JavaScript Debugging Checklist (and a Bug Fingerprint Table)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fyqk8ow2d53qjb0vlnohz.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-266118">"Why is my BMI calculator showing the wrong BMI?".</p>
+<p>Sources indicate that that's the title of a Stack Overflow question from April 2020. The asker wrote: "It was working fine until yesterday, but then it stopped showing the correct BMI. I am pretty sure all of my document.getElementById's are correct." Two years later, on r/learnjavascript, a student with a course assignment posted "Beginner JS user doesn't understand why his code isn't working". The code calculated NaN while the page was loading, before anyone had clicked anything, and it had a typo in the constant as well. Later that year another Stack Overflow asker wrote that hitting Calculate on an empty form "renders the NAN as a 'result'. And if I just input the weight, it returns an Infinity response.".</p>
+<p>The project hasn't gone anywhere. On X, between September and December 2026, I counted more than a dozen posts from people learning JavaScript or Python who had just built a BMI calculator, many of them as part of #100DaysOfCode. One wrote, "The tricky part? Switching between Metric and Imperial units using CSS." Another, on 2 December, was on "Day 9/53" and had just learned to read input with .value.</p>
+<p>The formula really is one line. CDC gives it as weight (kg) / [height (m)]^2, or weight (lb) / [height (in)]^2 x 703 in U.S. units. The bugs are in the other forty lines: reading the inputs, converting units, the timing of the event handler, and the if chain that picks a category. Each bug leaves its own fingerprint, a characteristic wrong number. So this post takes a different route from the usual "here's my working calculator": it reproduces the common bugs in a small JavaScript module, demonstrates what each one prints for the same person, and gives you a diagnose() function that goes from the number on your screen back to the likely cause. Everything is pinned down with 17 node --test tests.</p>
+<p>Sources indicate that scope note: BMI is an adult screening number, and this is arithmetic, not medical advice. The category labels below are CDC's adult categories. Children and teens use BMI-for-age percentiles, which this code doesn't do.</p>
+<p>Sources indicate that you can't debug "wrong" without a "right". Before touching the code, collect a few golden values from someone else's arithmetic:.</p>
+<p>According to recent reports, golden values matter because a lot of BMI bugs produce numbers that look fine. I'll use one person throughout: 5 ft 9 in, 160 lb. The correct BMI is 703 x 160 / 69^2 = 23.6.</p>
+<p>Industry observers note that here's what fourteen implementations print for that same person. Thirteen of them are bugs, either taken from real questions or reproduced from common mistakes.</p>
+<p>Industry observers note that why is my BMI calculator showing the wrong BMI? Each bug prints a characteristic number. The amber ones are the dangerous ones: wrong, but believable.</p>
+<p>It has been revealed that the rose bars are easy. Nobody ships a calculator that says 0.00236 without noticing. The amber bars are the problem: 24.53, 30.56, 31.24 and 22.44 are all BMIs a real adult could have, so they get through a quick manual check. For 30.56 and 31.24 the category label changes as well.</p>
+<p>Because each bug produces a different number, you can run the table backwards:.</p>
+<p>Sources indicate that diagnose() runs every reproduced bug on the same inputs and returns the ones whose output matches what you printed. It matches at the precision you printed, so "23.6" covers 23.55 to 23.65. It isn't magic. Two bugs could collide for some unlucky input, and a bug that isn't in the table returns nothing. But for the classic project, typing your inputs and your wrong answer usually narrows it to one line of code. Now let's go through the bugs.</p>
+<p>In a recent development, this is the bug from the 2020 question that gave this post its title. Simplified, the code was:.</p>
+<p>According to recent reports, height squared is (60 + 9)^2 = 4,761. This code computes 60^2 + 9^2 = 3,681. The square of a sum isn't the sum of the squares, because it's missing the 2ab term. At 5 ft 9 in the denominator shrinks by about 23%, so the BMI comes out about 29% too high (more at 5 ft 11 in, less at 5 ft 1 in). At 160 lb that's 30.56 instead of 23.63, and the label jumps from "Normal weight" to "Obesity class 1".</p>
+<p>In a recent development, it also explains "it was working fine until yesterday". For anyone whose height is a whole number of feet, the inches term is zero and the bug disappears: at 6 ft 0 in the code is exactly right. It starts lying once you test a different height.</p>
+<p>According to recent reports, the only answer on that question that wasn't voted below zero blamed the &amp;&amp; syntax in the category checks. That was a red herring: b &gt; 18.51 &amp;&amp; b &lt; 24.99 parses fine in JavaScript, because comparison binds tighter than &amp;&amp;. It's a good reminder that when a number is wrong, you should check the number before the branching.</p>
+<p>Fix: add first, convert once, square last.</p>
+<p>Sources indicate that num() throws if it gets anything but a finite number. That matters for the next bug.</p>
+<p>It has been revealed that input.value is always a string. JavaScript's *, / and ** quietly convert strings to numbers, which is why a lot of beginner code works by accident. + doesn't. If either side is a string, it concatenates:.</p>
+<p>It has been revealed that so a height that should be 69 inches becomes 609 inches, and the BMI comes out around 0.3. It's obviously wrong, but confusing if you've only ever seen * "just work".</p>
+<p>In a recent development, the usual fix is parseFloat, but it's more forgiving than you want. parseFloat("70kg") is 70, and parseFloat("5'11") is 5, so someone who types their height the way they'd say it gets the height of a five-foot person with no error. The module uses a strict parser instead:.</p>
+<p>It returns a reason instead of a number, so the UI can say "that isn't a number" rather than printing one.</p>
+<p id="sec-mid-266118">According to recent reports, doesn't make this go away. The 2022 question used type="number" with the placeholder "Ex: 1,70", which is a comma decimal, natural for its Portuguese-speaking audience. Whether a browser accepts a comma in a number field depends on the browser and locale. When it can't parse what was typed, the HTML spec's value sanitization sets .value to the empty string. That means "" can mean "the user typed nothing" or "the user typed something the browser rejected", and your code can't tell which. validity.badInput can:.</p>
+<p>One more type="number" detail: the default step is 1, so if you use a real  submit, a height of 1.70 m fails constraint validation until you add step="any" (or step="0.01").</p>
+<p>The 2022 r/learnjavascript code ended with this line:.</p>
+<p>The parentheses call doCalcBMI right away, while the page is loading and both fields are empty, and then pass its return value (undefined) to addEventListener. The page demonstrates NaN on load, and the button does nothing afterwards. The top reply gave both fixes: convert with Number(), and pass doCalcBMI without the parentheses. A 2018 Stack Overflow question had the same bug in a different form: the values were read into variables at the top of the script, outside the click handler, so they were empty forever.</p>
+<p>The test reproduces it with a fake button, with no DOM library needed:.</p>
+<p>According to recent reports, empty fields have fingerprints of their own. "" / ("" * "") is 0 / 0, which is NaN. A weight with no height is 70 / 0, which is Infinity, the exact symptom in the 2022 question. A height with no weight is 0, and since 0 is less than 18.5, a naive chain happily labels it "Underweight". So a "0.0 Underweight" on screen usually means an empty field, not a calculation. An r/learnprogramming question from 2023 indicated one more variation: bmiCalculator() was called with no arguments, so both parameters were undefined and the result was NaN.</p>
+<p>According to recent reports, fix: read inside the handler, parse strictly, and don't compute until both fields are valid. "Show nothing yet" is a valid state, and it's better than NaN.</p>
+<p>According to recent reports, unit switching was "the tricky part" for that X poster, and this is where the amber bars come from. Each of these gives a plausible number:.</p>
+<p>The cure is a single canonical unit plus validation that knows what the common mistakes look like. computeBmi() converts everything to kilograms and metres, refuses anything outside an adult range, and tries to say why:.</p>
+<p>Separate feet and inches fields stop the decimal-feet bug before it starts. If you'd rather have one field, do what Body Visualizer's reverse BMI calculator does and label it as total inches ("5 ft 10 in = 70 in"). That page also states it accepts decimals "with a point or comma", which is the allowComma behaviour above.</p>
+<p>In a recent development, sometimes the BMI is correct and the label is wrong, or there's no label at all. Both Stack Overflow questions copied their category logic from a table that reads "18.5-24.9, 25-29.9, ..." and turned each row into a pair of strict comparisons:.</p>
+<p>It has been revealed that every value between 24.9 and 25, and every value equal to a boundary, makes all the branches false. In the first version the output box keeps whatever it highlighted last. In the second, a person with a perfectly valid BMI of 24.95 is asked to fill in the form.</p>
+<p>Why is my BMI calculator showing the wrong BMI? Sometimes it's the right number with no category. Rose demonstrates where every branch of a copied if-chain is false.</p>
+<p>I walked 5 ft 9 in from 80 to 320 lb in 0.1 lb steps, 2,401 weights. The first chain leaves 6 of them unlabelled and the second leaves 27. That's rare enough to survive casual testing and common enough that some real user will hit it.</p>
+<p>CDC's own wording avoids the problem: "18.5 to less than 25", "25 to less than 30". Those are half-open intervals. Write them as one ordered list, check &lt; in order, and there can't be a gap:.</p>
+<p>Industry observers note that the category is chosen from the rounded value you display, so the screen never shows "25.0, Healthy Weight". That's also the only way CDC's 5 ft 9 in table comes out right at 125, 169 and 203 lb. I went through that rounding trap (and why (24.95).toFixed(1) gives "24.9") in an earlier post on BMI, WHtR and WHR in JavaScript, so I won't repeat it here. One related detail: toFixed() returns a string. Comparing that string with a number works, because JavaScript converts it, but bmi + 1 won't do what you expect. Keep the number as a number and format it only at the end.</p>
+<p>With parsing, units and categories in a module, the DOM code is short and has almost nothing left to get wrong:.</p>
+<p>render is passed, not called. Values are read inside the handler. Empty or rejected fields produce a message, not a number. Everything else lives in plain functions you can test without a browser.</p>
+<p>The suite has 17 tests and runs with node --test in under 100 ms. They fall into four groups:.</p>
+<p>Sources indicate that when you add your own boundary tests, a reverse BMI tool is a convenient oracle. Weight = BMI x height^2, so you can generate the weight that sits exactly on 25.0 for any height and check that your forward function agrees. That's also how you catch an inverted unit conversion, because the round trip won't close.</p>
+<p>Run through these in order. Each step rules out one row of the fingerprint table.</p>
+<p>Rarely because of the formula itself. In the questions I looked at, kg / m^2 was only wrong once, through a mistyped constant. What broke was everything around it: a height squared in two pieces, a string where a number should be, a handler that ran before anyone typed, a unit nobody converted, or an if-chain with holes in it. Each of these prints its own characteristic number, so the fastest way to debug is to work out the right answer for one person, see what you printed instead, and look it up in the table.</p>
+<p id="sec-end-266118">In a recent development, the module is about 230 lines with no dependencies, and the tests run in well under a second. If you're building this as a learning project, I'd suggest writing the golden-value tests before the DOM code. Then the console tells you the answer is wrong before a user does.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/charlotte_nelson_9aadde70/why-is-my-bmi-calculator-showing-the-wrong-bmi-a-javascript-debugging-checklist-and-a-bug-3659" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-efficient-table-pre-training-without-real-data-an-int-266930.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #266930. Tech Report: Efficient Table Pre-training without Real Data: An Introduction to TAPEX
+        </a>
+        
+        <a href="introducing-agentsjs-give-tools-to-your-llms-using-javascript-266752.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #266752. Introducing Agents.js: Give tools to your LLMs using JavaScript
+        </a>
+        
+        <a href="5-things-most-developers-get-wrong-when-turning-images-into-html-266734.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #266734. 5 Things Most Developers Get Wrong When Turning Images into HTML
+        </a>
+        
+        <a href="why-the-agent-isnt-the-hard-part-where-developers-go-wrong-with-a-266667.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #266667. Why the Agent Isn’t the Hard Part: Where Developers Go Wrong With Agentic Workflows
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
