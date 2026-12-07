@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: One Failed Message Shouldn't Break Your Entire Queue: Handling AWS SQS and Lambda Properly</title>
+    <meta name="description" content="Imagine your application receives 10 background jobs. Nine finish successfully. One fails because an external API is temporarily unavailable. You'd expect ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/breaking-one-failed-message-shouldnt-break-your-entire-queue-hand-300614.html">
+    <meta property="og:title" content="Breaking: One Failed Message Shouldn't Break Your Entire Queue: Handling AWS SQS and Lambda Properly">
+    <meta property="og:description" content="Imagine your application receives 10 background jobs. Nine finish successfully. One fails because an external API is temporarily unavailable. You'd expect ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8n2n7duru14axb362qde.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/breaking-one-failed-message-shouldnt-break-your-entire-queue-hand-300614.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: One Failed Message Shouldn't Break Your Entire Queue: Handling AWS SQS and Lambda Properly", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8n2n7duru14axb362qde.jpg"], "datePublished": "2026-12-06T23:49:19", "dateModified": "2026-12-06T23:59:33.899836", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/breaking-one-failed-message-shouldnt-break-your-entire-queue-hand-300614.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: One Failed Message Shouldn't Break Your Entire Queue: Handling AWS SQS and Lambda Properly</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 6 min read (1219 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Imagine your application receives 10 background jobs.</li><li style='margin-bottom:6px;'>One fails because an external API is temporarily unavailable.</li><li style='margin-bottom:6px;'>You'd expect the system to retry that one failed job.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-300614"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-300614"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-300614"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Breaking: One Failed Message Shouldn't Break Your Entire Queue: Handling AWS SQS and Lambda Properly" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8n2n7duru14axb362qde.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-300614">Imagine your application receives 10 background jobs.</p>
+<p>Nine finish successfully. One fails because an external API is temporarily unavailable.</p>
+<p>You'd expect the system to retry that one failed job.</p>
+<p>But depending on how you've configured AWS Lambda and Amazon SQS, all 10 messages might be processed again.</p>
+<p>That means nine successful operations could run twice, wasting compute resources and potentially creating duplicate side effects.</p>
+<p>This is one of those backend problems that doesn't always show up during development. Everything works when messages are processed successfully. The concerns appear when something fails halfway through a batch.</p>
+<p>Recent findings suggest that I've worked on AWS Lambda migrations and backend systems where reliability and infrastructure costs matter. One lesson worth sharing is that moving work into a queue doesn't automatically make the system reliable.</p>
+<p>You still need to decide what happens when individual messages fail.</p>
+<p>Let's look at how SQS and Lambda handle failures, how partial batch responses work, and what I'd consider before putting this architecture into production.</p>
+<p>Suppose you're building a SaaS application that processes uploaded documents.</p>
+<p>When a customer uploads a document, the application needs to extract text, process the content, save the results, and notify the user.</p>
+<p>Doing everything inside the HTTP request creates a problem.</p>
+<p>If document processing takes 20 seconds, the customer waits 20 seconds for the API response.</p>
+<p>A queue lets us separate the initial request from background processing.</p>
+<p>The API can acknowledge that the document was accepted while a worker processes it asynchronously.</p>
+<p>This can improve response times and make traffic spikes easier to manage.</p>
+<p>But asynchronous processing introduces a different challenge: messages can fail, be delayed, or be delivered more than once.</p>
+<p>The queue handles delivery. Our application still needs to handle correctness.</p>
+<p>AWS Lambda can receive multiple SQS messages in a single invocation.</p>
+<p>By default, if the Lambda function raises an exception while processing a batch, the entire batch is treated as failed.</p>
+<p>After the visibility timeout expires, the messages become available for processing again.</p>
+<p>That includes messages A, B, C, and E, even though they were processed successfully.</p>
+<p>This behavior follows SQS's at-least-once delivery model.</p>
+<p>It also means your application must expect duplicate processing.</p>
+<p>AWS documents this behavior in its SQS and Lambda integration guide.</p>
+<p>The problem isn't that AWS is doing something wrong.</p>
+<p>It's that our application needs to communicate which messages actually failed.</p>
+<p>AWS Lambda supports partial batch responses for SQS event source mappings.</p>
+<p>Instead of failing the entire batch, your function can return the identifiers of individual messages that failed.</p>
+<p>For a standard SQS queue, the response looks like this:.</p>
+<p>With partial batch responses enabled, Lambda can delete successfully processed messages while leaving the failed ones available for retry.</p>
+<p>Here's a simplified Python example:.</p>
+<p>This code demonstrates the response contract; process_document must be implemented with the real business logic.</p>
+<p>One notable detail: returning batchItemFailures isn't enough by itself.</p>
+<p>You must enable ReportBatchItemFailures in the Lambda event source mapping.</p>
+<p>Otherwise, the integration won't interpret the response using partial batch failure semantics.</p>
+<p>You can configure it using the AWS CLI:.</p>
+<p>Reference: AWS Lambda SQS Error Handling.</p>
+<p>In a recent development, this example assumes a standard SQS queue. FIFO queues require additional care: after a failed record, you should stop processing subsequent records in the affected ordered batch and return the failed and unprocessed message identifiers to preserve ordering.</p>
+<p>This is an important distinction.</p>
+<p>Partial batch responses reduce unnecessary retries, but they don't guarantee exactly-once processing.</p>
+<p>Imagine the worker successfully saves the document result.</p>
+<p>Before Lambda completes, the execution environment fails.</p>
+<p>SQS may deliver the message again because successful completion wasn't recorded.</p>
+<p id="sec-mid-300614">If the application blindly inserts another result, the customer may see duplicate records.</p>
+<p>That's why message processing needs to be idempotent.</p>
+<p>A practical approach is to give each business operation a stable identifier.</p>
+<p>When processing finishes, the application can insert the result:.</p>
+<p>This prevents duplicate rows for the same document.</p>
+<p>However, it only protects the database insertion.</p>
+<p>If the worker also sends an email or calls another external API, those side effects need their own idempotency strategy.</p>
+<p>Also, don't interpret a conflicting row as proof of success without checking whether it represents the intended completed operation.</p>
+<p>For more complicated workflows, I'd use an explicit processing state and carefully designed transactional boundaries.</p>
+<p>When Lambda receives SQS messages, those messages become temporarily invisible to other consumers.</p>
+<p>This period is controlled by the queue's visibility timeout.</p>
+<p>If the messages aren't successfully completed and deleted, they can become available again after that timeout.</p>
+<p>Suppose a worker needs 45 seconds to process a document, but the visibility timeout is only 30 seconds.</p>
+<p>The message may become visible again before the first worker finishes.</p>
+<p>Another worker could receive it, creating overlapping processing.</p>
+<p>AWS recommends setting the SQS visibility timeout to at least six times the Lambda function timeout for SQS event source mappings, with additional allowance where batching windows are configured.</p>
+<p>Reference: AWS Lambda SQS Configuration.</p>
+<p>That guidance doesn't eliminate duplicate delivery, but it helps provide enough time for normal processing and retry behavior.</p>
+<p>I'd choose timeout values based on the expected workload, processing duration, and operational requirements rather than copying an arbitrary value.</p>
+<p>Some messages won't succeed after another attempt.</p>
+<p>If these failures are permanent, repeated retries accomplish nothing.</p>
+<p>A dead-letter queue (DLQ) gives repeatedly unsuccessful messages somewhere to go for investigation.</p>
+<p>SQS supports a redrive policy with maxReceiveCount, which controls when a repeatedly received message is moved to the DLQ.</p>
+<p>In a recent development, for example, you might configure five receives before moving the message. That's an illustrative policy, not a universal recommendation.</p>
+<p>Otherwise, failed business operations can accumulate silently.</p>
+<p>I'd also avoid automatically replaying every DLQ message without understanding the failure. A message that consistently fails because of invalid data won't become valid simply because it's retried again.</p>
+<p>Reference: AWS SQS Dead-Letter Queues.</p>
+<p>Once a queue-based workflow is running, I wouldn't rely only on Lambda error rates.</p>
+<p>A Lambda function can appear healthy while the queue accumulates messages faster than workers can process them.</p>
+<p>For customer-facing workflows, I'd also track the time between accepting a job and completing it.</p>
+<p>That is often more meaningful to people than individual Lambda execution time.</p>
+<p>The business doesn't care whether the queue is technically healthy if customer documents are taking too long to process.</p>
+<p>SQS and Lambda are a good combination for independent background jobs, including document processing, image transformations, notification pipelines, and asynchronous integrations.</p>
+<p>But they're not always the simplest option.</p>
+<p>If a job needs strict global ordering, very long processing times, or complex coordination between multiple steps, you may need additional workflow tooling or a different execution model.</p>
+<p>Partial batch processing also adds implementation and testing responsibilities.</p>
+<p>I'd use it when batch failures can otherwise cause meaningful repeated work, particularly when messages are expensive to process.</p>
+<p>Before production, I'd test duplicate delivery, permanent failures, Lambda crashes, partial batches, and recovery from DLQ messages.</p>
+<p>The goal isn't to eliminate every failure.</p>
+<p>It's to make sure one failure doesn't unnecessarily repeat or disrupt everything else.</p>
+<p>Queues are useful because they separate workloads and help applications handle traffic more predictably.</p>
+<p>But a queue doesn't guarantee that each job executes exactly once.</p>
+<p>The most reliable background-processing systems aren't the ones where messages never fail.</p>
+<p id="sec-end-300614">They're the ones where failures are isolated, understood, and recoverable.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/weichen31490/one-failed-message-shouldnt-break-your-entire-queue-handling-aws-sqs-and-lambda-properly-46fc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="announcing-aws-lambda-web-functions-300933.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #300933. Announcing AWS Lambda Web Functions
+        </a>
+        
+        <a href="aws-weekly-roundup-aws-lambda-web-functions-amazon-s3-on-the-verc-300922.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #300922. AWS Weekly Roundup: AWS Lambda Web Functions, Amazon S3 on the Vercel Marketplace, and more (October 19, 2026)
+        </a>
+        
+        <a href="aws-lambda-now-supports-gpu-instances-for-event-functions-on-lamb-300890.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #300890. AWS Lambda now supports GPU instances for Event Functions on Lambda Managed Instances
+        </a>
+        
+        <a href="aws-weekly-roundup-local-zone-in-bogot-30-minute-lambda-timeout-a-300888.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #300888. AWS Weekly Roundup: Local Zone in Bogotá, 30-minute Lambda timeout, and more (November 24, 2026)
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

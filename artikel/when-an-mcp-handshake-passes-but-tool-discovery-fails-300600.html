@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>When an MCP handshake passes but tool discovery fails</title>
+    <meta name="description" content="Industry observers note that A server can initialize a session successfully and still return a tool catalogue that a client rejects. We hit that boundary w">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/when-an-mcp-handshake-passes-but-tool-discovery-fails-300600.html">
+    <meta property="og:title" content="When an MCP handshake passes but tool discovery fails">
+    <meta property="og:description" content="Industry observers note that A server can initialize a session successfully and still return a tool catalogue that a client rejects. We hit that boundary w">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F91e7cfjnntop9psm6aol.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/when-an-mcp-handshake-passes-but-tool-discovery-fails-300600.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "When an MCP handshake passes but tool discovery fails", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F91e7cfjnntop9psm6aol.png"], "datePublished": "2026-12-06T23:53:37", "dateModified": "2026-12-06T23:59:33.062653", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/when-an-mcp-handshake-passes-but-tool-discovery-fails-300600.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>When an MCP handshake passes but tool discovery fails</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 3 min read (665 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that A server can initialize a session successfully and still return a tool catalogue
+that a client rejects.</li><li style='margin-bottom:6px;'>This describes a compatibility
+concern we fixed on our hosted service.</li><li style='margin-bottom:6px;'>According to recent reports, the useful observation was the failing method.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-300600"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-300600"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-300600"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="When an MCP handshake passes but tool discovery fails" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F91e7cfjnntop9psm6aol.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-300600">Industry observers note that A server can initialize a session successfully and still return a tool catalogue
+that a client rejects. We hit that boundary while preparing a Gemini CLI integration:
+the client connected, but discovery failed before it could call our public status tool.</p>
+<p>Disclosure: I represent IP-API.io. This describes a compatibility
+concern we fixed on our hosted service. AI assisted with the writing. The JSON examples
+below use synthetic labels and contain no customer data or credentials.</p>
+<p>According to recent reports, the useful observation was the failing method. Our server advertised 27 tools. Two collection tools, usage_recent and usage_stats, had array output schemas. The official @modelcontextprotocol/client version 2.4.0 rejected the tools/list
+result at those schemas: it expected outputSchema.type to be object.</p>
+<p>Recent findings suggest that that was a discovery failure. Retrying an individual lookup or changing its API key
+would not repair the catalogue that the client needed first.</p>
+<p>The protocol version matters here. Our initialization response reports this field:.</p>
+<p>Sources indicate that I checked that response again while writing this, including when the client requested
+2026-07-28. The server returned 2025-06-18. Record the returned version alongside
+the client package version when investigating a compatibility issue.</p>
+<p>According to recent reports, the 2025-06-18 tools specification
+describes object-valued structured results. The
+2026-07-28 contract
+permits other JSON values, including arrays. An array result can therefore be valid
+under the newer contract. The object envelope below fits the older contract our
+server negotiates and works with the client combination we tested.</p>
+<p>It has been revealed that consider a fictional tool that returns string labels. Its collection schema is:.</p>
+<p>Keep that collection definition, and put it under a named property in the advertised
+output schema:.</p>
+<p id="sec-mid-300600">The returned structured value must follow the same envelope. Changing only the
+advertisement moves the failure from discovery to result validation.</p>
+<p>Here is an illustrative result with two labels. The text block deliberately keeps
+an older array representation, matching the compatibility choice we made for our
+existing text consumers:.</p>
+<p>An empty successful collection has the same structure:.</p>
+<p>The empty array is useful evidence: the call completed and found no rows. Preserve
+that meaning. A null value or a missing items property would violate this particular
+schema. A failed operation needs its documented error path; substituting an empty
+successful collection would hide the failure.</p>
+<p>The two text and structured representations above are a deliberate migration choice. Our existing text payloads stayed as arrays; structured consumers now receive the
+object envelope. A client reading structuredContent must understand that shape. For a new tool, using the same serialized object in both representations can simplify
+the consumer contract. Document and test the representation you actually publish.</p>
+<p>Recent findings suggest that we changed the advertised schemas and the successful structured results together. REST usage responses, tool inputs, key checks and metering stayed the same. Regression
+checks covered empty and populated results through the actual tool-call handler,
+backed by a disposable database. A second check covered the entire advertised
+catalogue, because one rejected definition can prevent discovery of unrelated tools.</p>
+<p>For a smoke test, I now check three boundaries in order:.</p>
+<p>Our published connectivity check
+does the latter two operations with the official client, then closes the connection. It found all 27 tools and called api_status successfully after the fix. That verifies
+public discovery and status access. Authenticated lookups and their account allowance
+remain separate checks.</p>
+<p>For this endpoint, the MCP setup guide documents per-tool
+api_key arguments. The public status tool needs no key. Lookup tools require an
+account and key; the Free allowance is 1,000 IP requests and 100 email validations
+per billing month at EUR 0/month. The hosted service is proprietary; the small
+Gemini CLI integration is MIT licensed.</p>
+<p id="sec-end-300600">According to recent reports, the practical debugging record is the combination of endpoint, returned protocol
+version, client version, failing method and failing schema path. Keeping those five
+facts made this failure reproducible and kept the repair focused on the contract
+the client was actually consuming.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/ipapiio/when-an-mcp-handshake-passes-but-tool-discovery-fails-2pc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tiny-agents-an-mcp-powered-agent-in-50-lines-of-code-301427.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301427. Tiny Agents: an MCP-powered agent in 50 lines of code
+        </a>
+        
+        <a href="how-to-build-an-mcp-server-with-gradio-301421.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301421. How to Build an MCP Server with Gradio
+        </a>
+        
+        <a href="tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-of-code-301408.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301408. Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
+        </a>
+        
+        <a href="real-time-ai-sound-generation-on-arm-a-personal-tool-for-creative-301400.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301400. Real-Time AI Sound Generation on Arm: A Personal Tool for Creative Freedom
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

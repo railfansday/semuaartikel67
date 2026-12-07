@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migrating Arabic online stores to WooCommerce: broken encodings, variations and 301s</title>
+    <meta name="description" content="Recent findings suggest that in Saudi Arabia most small online stores start on Salla or Zid. In Egypt, a lot of cash-on-delivery sellers start on EasyOrder">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/migrating-arabic-online-stores-to-woocommerce-broken-encodings-va-300626.html">
+    <meta property="og:title" content="Migrating Arabic online stores to WooCommerce: broken encodings, variations and 301s">
+    <meta property="og:description" content="Recent findings suggest that in Saudi Arabia most small online stores start on Salla or Zid. In Egypt, a lot of cash-on-delivery sellers start on EasyOrder">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fekzk0w6wxntvchhm2lqb.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/migrating-arabic-online-stores-to-woocommerce-broken-encodings-va-300626.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Migrating Arabic online stores to WooCommerce: broken encodings, variations and 301s", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fekzk0w6wxntvchhm2lqb.png"], "datePublished": "2026-12-06T23:47:30", "dateModified": "2026-12-06T23:59:34.363721", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/migrating-arabic-online-stores-to-woocommerce-broken-encodings-va-300626.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Migrating Arabic online stores to WooCommerce: broken encodings, variations and 301s</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 6 min read (1100 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that in Saudi Arabia most small online stores start on Salla or Zid.</li><li style='margin-bottom:6px;'>Recent findings suggest that the migration is where things go wrong.</li><li style='margin-bottom:6px;'>Industry observers note that this post covers the problems that made a "simple CSV import" not simple, and how each one is handled.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-300626"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-300626"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-300626"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Migrating Arabic online stores to WooCommerce: broken encodings, variations and 301s" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fekzk0w6wxntvchhm2lqb.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-300626">Recent findings suggest that in Saudi Arabia most small online stores start on Salla or Zid. In Egypt, a lot of cash-on-delivery sellers start on EasyOrders. These hosted builders are a good way to launch. But a growing store eventually wants things they don't give it: full control over SEO, custom checkout logic, its own data. The usual next step is WooCommerce.</p>
+<p>Recent findings suggest that the migration is where things go wrong. Over the past months I built two free plugins for this, now on WordPress.org:.</p>
+<p>Industry observers note that this post covers the problems that made a "simple CSV import" not simple, and how each one is handled. Most of it applies to any migration that involves Arabic data.</p>
+<p>The first thing a merchant does with an export is open it in Excel to "check it". That one step causes most failed imports. By the time the file reaches you, the Arabic can be in any of these states:.</p>
+<p>WooCommerce's built-in importer assumes clean UTF-8, so the repair has to happen before anything is parsed. The order of the checks matters: BOMs are unambiguous, so test them first, and fall back to Windows-1256 only when the bytes are not valid UTF-8:.</p>
+<p>.xlsx files are a separate path. An .xlsx is a zip of XML, so the plugin reads it with ZipArchive and SimpleXML (xl/sharedStrings.xml plus the sheet) instead of pulling in a spreadsheet library. That keeps the plugin free of Composer dependencies, which matters on the shared hosting many of these merchants use.</p>
+<p>Industry observers note that the advice in the plugin's UI is blunt: upload the file exactly as the platform exported it. Repairing a file that someone "fixed" in Excel is always harder than reading the original.</p>
+<p>Even with the text fixed, numbers can still be wrong. A price cell might contain ١٢٥٫٥٠ ر.س: Arabic-Indic digits, the Arabic decimal separator ٫, a thousands separator ٬, and a currency suffix. floatval() returns 0 for that.</p>
+<p>The same normalisation runs on stock and sale prices. A product that silently imports at price 0 is worse than one that fails loudly.</p>
+<p>Clothing is a major category in these markets, so almost every catalogue has sizes and colours. Salla and Zid export them very differently:.</p>
+<p>In a recent development, salla puts the options in one cell of the product row, e.g. المقاس: S, M | اللون: أسود, كحلي ("Size: S, M | Colour: black, navy"). Groups are separated by |, ; or a newline. Values are separated by an ASCII comma or an Arabic comma ،, which is easy to miss. Some exports contain JSON in that cell instead, so the parser tries json_decode first. Once the attributes are parsed, the variations are the cartesian product of the values.</p>
+<p>According to recent reports, zid uses one parent row plus one child row per variation, linked by parent_sku, with option1_name/value and option2_name/value columns. Here the variations are explicit, and each child row carries its own price and stock.</p>
+<p>Both formats end up as the same WC_Product_Variable with proper attributes. Each variation gets its own price, stock and SKU. The plugin detects the platform from the header row (Zid signals include parent_sku, has_variants and option1_name), then maps columns from a dictionary of Arabic and English header names. That way it doesn't depend on exact column positions, which the platforms change.</p>
+<p id="sec-mid-300626">In a recent development, export files link to images on the platform's CDN. Import those URLs as they are, and the product photos vanish when the merchant cancels the old subscription, usually a few weeks after launch, when nobody is checking.</p>
+<p>Recent findings suggest that so every image is sideloaded into the WordPress media library, and converted to WebP when the server's image editor supports it (imagewebp or Imagick with WebP). This is slower than hotlinking, which is why the work runs in small batches with a progress bar instead of one long request that times out on shared hosting.</p>
+<p>Industry observers note that real migrations are never one pass. The merchant keeps selling during the move, so you import, fix a mapping, and import again. A first test often highlights a category mapped wrong.</p>
+<p>In a recent development, because every created object is tied to a batch, rollback is just "delete everything this batch created". The UI also offers a dry run on the first 10 products, so the merchant can check names, prices, variations and images before importing the full catalogue.</p>
+<p>A store that has been running for a while has its product URLs in Google, in old ads, in Instagram bios and in WhatsApp chats. After the domain moves to WooCommerce, every one of them would return 404.</p>
+<p>During migration the plugin records each product's old path, like /p123456 on Salla or /products/ on Zid, next to its upcoming WooCommerce ID. A template_redirect hook at priority 1 looks up the request path in that table and sends a 301. For paths the export didn't include, the merchant can point the plugin at the old sitemap.xml, and it matches the leftovers to the migrated products. The redirect list can also be exported as CSV for Rank Math, for anyone who prefers to manage redirects there.</p>
+<p>None of this works unless the domain itself points to the latest site, so the plugin's checklist puts the DNS switch last.</p>
+<p>In a recent development, easyOrders works differently. It has an official REST API for external apps, so the second plugin skips files entirely. The merchant pastes an API key, tests the connection, and the plugin pages through categories, products and orders in chunks. A 401/403 is reported as a bad key, and a 429 tells the merchant to lower the batch size.</p>
+<p>Industry observers note that the interesting part is that many EasyOrders merchants don't want to leave completely. Their ads point to EasyOrders landing pages that are built for cash on delivery and convert well. What they want is a real store next to those pages. So the plugin can keep the two in sync:.</p>
+<p>Since that endpoint creates orders, it's disabled until the merchant turns it on, and every request must carry a shared secret, compared in constant time:.</p>
+<p>Large catalogues are easier from the terminal, and agencies often migrate several client stores. Both plugins register WP-CLI commands:.</p>
+<p>Both plugins are free and GPL-licensed, and everything runs on the merchant's own server. No data is sent to a third party.</p>
+<p id="sec-end-300626">If you build WooCommerce stores for clients in the Middle East, or you've fought Arabic encodings in another stack, I'd like to hear what broke for you.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/ahmed-abdelhamed/migrating-arabic-online-stores-to-woocommerce-broken-encodings-variations-and-301s-2ll8" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="arabic-leaderboards-introducing-arabic-instruction-following-upda-301438.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301438. Arabic Leaderboards: Introducing Arabic Instruction Following, Updating AraGen, and More
+        </a>
+        
+        <a href="falcon-arabic-a-breakthrough-in-arabic-language-models-301410.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301410. Falcon-Arabic: A Breakthrough in Arabic Language Models
+        </a>
+        
+        <a href="breaking-migrating-the-hub-from-git-lfs-to-xet-301369.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301369. Breaking: Migrating the Hub from Git LFS to Xet
+        </a>
+        
+        <a href="3lm-a-benchmark-for-arabic-llms-in-stem-and-code-301352.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #301352. 📚 3LM: A Benchmark for Arabic LLMs in STEM and Code
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

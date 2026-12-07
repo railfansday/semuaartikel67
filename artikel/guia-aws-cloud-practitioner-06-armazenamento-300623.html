@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[GUIA AWS CLOUD PRACTITIONER] #06 - ARMAZENAMENTO</title>
+    <meta name="description" content="A AWS oferece diferentes soluções de armazenamento para atender às necessidades de aplicações, bancos de dados, sistemas corporativos e ambientes híbridos.">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/guia-aws-cloud-practitioner-06-armazenamento-300623.html">
+    <meta property="og:title" content="[GUIA AWS CLOUD PRACTITIONER] #06 - ARMAZENAMENTO">
+    <meta property="og:description" content="A AWS oferece diferentes soluções de armazenamento para atender às necessidades de aplicações, bancos de dados, sistemas corporativos e ambientes híbridos.">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpq3xi8egrmtv3029pbpr.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/guia-aws-cloud-practitioner-06-armazenamento-300623.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "[GUIA AWS CLOUD PRACTITIONER] #06 - ARMAZENAMENTO", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpq3xi8egrmtv3029pbpr.png"], "datePublished": "2026-12-06T23:48:39", "dateModified": "2026-12-06T23:59:34.250724", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/guia-aws-cloud-practitioner-06-armazenamento-300623.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>[GUIA AWS CLOUD PRACTITIONER] #06 - ARMAZENAMENTO</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 4 min read (807 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A AWS oferece diferentes soluções de armazenamento para atender às necessidades de aplicações, bancos de dados, sistemas corporativos e ambientes híbridos.</li><li style='margin-bottom:6px;'>Essas soluções são organizadas em três arquiteturas fundamentais:.</li><li style='margin-bottom:6px;'>Além dessas categorias, a AWS oferece serviços para integração com ambientes locais, automação de backups e recuperação de desastres.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-300623"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-300623"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-300623"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="[GUIA AWS CLOUD PRACTITIONER] #06 - ARMAZENAMENTO" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpq3xi8egrmtv3029pbpr.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-300623">A AWS oferece diferentes soluções de armazenamento para atender às necessidades de aplicações, bancos de dados, sistemas corporativos e ambientes híbridos.</p>
+<p>Essas soluções são organizadas em três arquiteturas fundamentais:.</p>
+<p>Além dessas categorias, a AWS oferece serviços para integração com ambientes locais, automação de backups e recuperação de desastres.</p>
+<p>Divide os dados em blocos de tamanho fixo, cada um com seu próprio endereço.</p>
+<p>Funciona de maneira semelhante a discos rígidos ou SSDs conectados diretamente a um servidor.</p>
+<p>Armazena dados como objetos individuais em um espaço de endereçamento plano (flat namespace).</p>
+<p>O acesso normalmente ocorre por HTTP e APIs, permitindo alta escalabilidade.</p>
+<p>Organiza os dados em uma estrutura hierárquica de diretórios e pastas.</p>
+<p>Os arquivos podem ser compartilhados entre múltiplos usuários, servidores e instâncias por meio de protocolos como NFS e SMB.</p>
+<p>O EC2 Instance Store é um armazenamento em bloco fisicamente conectado ao computador host que executa uma instância EC2.</p>
+<p>Não é um serviço autônomo de armazenamento.</p>
+<p>Característica crítica: dados efêmeros.</p>
+<p>Se a instância EC2 for interrompida (stop) ou encerrada (terminate), os dados armazenados no Instance Store serão excluídos permanentemente.</p>
+<p>O Amazon EBS é um serviço gerenciado que fornece volumes de armazenamento em bloco persistentes para instâncias EC2.</p>
+<p>Funciona como um disco rígido virtual conectado à instância.</p>
+<p>Característica crítica: persistência dos dados.</p>
+<p>Diferentemente do Instance Store, os dados armazenados em um volume EBS permanecem preservados quando a instância EC2 é interrompida ou encerrada, desde que o volume não seja excluído.</p>
+<p>O EBS é indicado para sistemas operacionais, bancos de dados e aplicações que precisam de armazenamento persistente associado a instâncias EC2.</p>
+<p>Os snapshots são backups pontuais (point-in-time) dos volumes EBS, armazenados de forma redundante pelo serviço Amazon EBS utilizando o Amazon S3 como infraestrutura subjacente.</p>
+<p>Como funciona o mecanismo incremental:.</p>
+<p>Esse mecanismo reduz o volume de dados armazenados e os custos associados aos backups.</p>
+<p>Apesar de serem incrementais, cada snapshot funciona logicamente como um backup completo.</p>
+<p>Quando um snapshot é excluído, a AWS preserva os dados necessários para manter a integridade dos demais snapshots.</p>
+<p>O Amazon Data Lifecycle Manager (DLM) automatiza a criação, retenção e exclusão de snapshots do EBS e de AMIs.</p>
+<p>Seu objetivo é reduzir tarefas manuais e facilitar o gerenciamento de backups em ambientes de grande escala.</p>
+<p>O Amazon Simple Storage Service (S3) é um serviço de armazenamento de objetos totalmente gerenciado, altamente disponível e escalável.</p>
+<p>Sua durabilidade projetada é de 99,999999999%, conhecida como 11 noves.</p>
+<p>Os buckets são contêineres lógicos utilizados para armazenar objetos.</p>
+<p id="sec-mid-300623">Os objetos são as unidades fundamentais de armazenamento do S3.</p>
+<p>O tamanho de um objeto pode variar de alguns bytes até 5 TB.</p>
+<p>Recent findings suggest that por padrão, buckets e objetos recém-criados são privados. O acesso público ou de terceiros exige uma configuração explícita.</p>
+<p>Mecanismos de controle de acesso:.</p>
+<p>O S3 oferece diferentes classes de armazenamento para atender a necessidades distintas de frequência de acesso, velocidade de recuperação e custo.</p>
+<p>Pontos importantes para a certificação:.</p>
+<p>O Amazon EFS é um sistema de arquivos compartilhado e totalmente gerenciado, baseado no protocolo NFS.</p>
+<p>É utilizado principalmente com sistemas Linux e também pode ser acessado por ambientes on-premises.</p>
+<p>O EFS permite movimentar arquivos automaticamente entre classes de armazenamento conforme o tempo sem acesso.</p>
+<p>O Amazon FSx é um serviço totalmente gerenciado para executar sistemas de arquivos especializados e compatíveis com diferentes tecnologias e protocolos.</p>
+<p>A AWS oferece diferentes opções:.</p>
+<p>Industry observers note that 1. Amazon FSx para Windows File Server.</p>
+<p>2. Amazon FSx para NetApp ONTAP.</p>
+<p>O AWS Storage Gateway é um serviço de armazenamento em nuvem híbrida que conecta ambientes on-premises aos serviços de armazenamento da AWS.</p>
+<p>Ele mantém um cache local para permitir acesso de baixa latência aos dados utilizados com frequência.</p>
+<p>O serviço possui diferentes modalidades:.</p>
+<p>Disponibiliza volumes de bloco virtuais por meio do protocolo iSCSI.</p>
+<p>O AWS Elastic Disaster Recovery (DRS) é um serviço gerenciado de recuperação de desastres.</p>
+<p>Ele replica continuamente dados em nível de bloco de servidores físicos, virtuais ou hospedados em nuvem para a AWS.</p>
+<p>A AWS e o cliente dividem as responsabilidades de segurança e administração dos serviços de armazenamento.</p>
+<p>O nível de responsabilidade do cliente varia conforme o grau de gerenciamento oferecido pelo serviço.</p>
+<p>Responsabilidade do cliente: máxima.</p>
+<p>Responsabilidade do cliente: média.</p>
+<p>Responsabilidade do cliente: mínima em relação à infraestrutura.</p>
+<p>O cliente continua responsável por:.</p>
+<p>Os principais conceitos deste módulo são:.</p>
+<p>A AWS oferece soluções de armazenamento para diferentes necessidades, desde discos de alto desempenho para instâncias EC2 até sistemas de arquivos compartilhados e armazenamento de objetos em escala global.</p>
+<p>A escolha do serviço adequado depende de fatores como persistência, desempenho, frequência de acesso, compartilhamento, custo e necessidade de integração com ambientes locais.</p>
+<p id="sec-end-300623">Para a certificação AWS Cloud Practitioner, é especialmente importante compreender as diferenças entre Instance Store, EBS, S3, EFS e FSx, além de conhecer os principais casos de uso dos serviços híbridos e de recuperação de desastres.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/lima1301lucas/guia-aws-cloud-practitioner-06-armazenamento-1epc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="aws-european-sovereign-cloud-architecture-assurance-and-complianc-300891.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #300891. AWS European Sovereign Cloud: architecture, assurance, and compliance
+        </a>
+        
+        <a href="latest-update-why-a-10x-surge-in-ai-agents-is-reshaping-custom-si-296594.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #296594. Latest Update: Why a 10x surge in AI agents is reshaping custom silicon for AWS and the cloud
+        </a>
+        
+        <a href="aws-reinvents-the-cloud-for-its-newest-customers-ai-agents-296294.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #296294. AWS reinvents the cloud for its newest customers: AI agents
+        </a>
+        
+        <a href="aws-brings-claude-on-premises-racing-microsoft-and-google-for-cus-296107.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #296107. AWS brings Claude on-premises, racing Microsoft and Google for customers that can’t use the cloud
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
