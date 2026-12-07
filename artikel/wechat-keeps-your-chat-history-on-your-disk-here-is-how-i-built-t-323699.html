@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeChat keeps your chat history on your disk. Here is how I built the tool that reads it.</title>
+    <meta name="description" content="WeChat for desktop stores everything on your computer: every message, every image, every document, encrypted and scattered across a directory your tools ca">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/wechat-keeps-your-chat-history-on-your-disk-here-is-how-i-built-t-323699.html">
+    <meta property="og:title" content="WeChat keeps your chat history on your disk. Here is how I built the tool that reads it.">
+    <meta property="og:description" content="WeChat for desktop stores everything on your computer: every message, every image, every document, encrypted and scattered across a directory your tools ca">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqzyguzr2mmr1n5ss445u.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/wechat-keeps-your-chat-history-on-your-disk-here-is-how-i-built-t-323699.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "WeChat keeps your chat history on your disk. Here is how I built the tool that reads it.", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqzyguzr2mmr1n5ss445u.png"], "datePublished": "2026-12-07T18:07:25", "dateModified": "2026-12-07T18:10:43.566089", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/wechat-keeps-your-chat-history-on-your-disk-here-is-how-i-built-t-323699.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>WeChat keeps your chat history on your disk. Here is how I built the tool that reads it.</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 7 min read (1465 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>WeChat for desktop stores everything on your computer: every message, every
+image, every document, encrypted and scattered across a directory your tools
+cannot read.</li><li style='margin-bottom:6px;'>Find a message from last March, across every conversation, without
+opening WeChat.</li><li style='margin-bottom:6px;'>Learn which conversation ate the disk space, before deleting anything.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-323699"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-323699"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-323699"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="WeChat keeps your chat history on your disk. Here is how I built the tool that reads it." loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqzyguzr2mmr1n5ss445u.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-323699">WeChat for desktop stores everything on your computer: every message, every
+image, every document, encrypted and scattered across a directory your tools
+cannot read. Three things should follow from that, and none of them existed:.</p>
+<p>Find a message from last March, across every conversation, without
+opening WeChat.</p>
+<p>Learn which conversation ate the disk space, before deleting anything.</p>
+<p>Delete the safe parts without a tool that might corrupt the rest.</p>
+<p>A spreadsheet of features does not define a product. A user sentence does:
+my chat history is already on this disk, encrypted but mine, and I should
+be able to read it and clean around it.</p>
+<p>Constraints first, because they explain every decision below.</p>
+<p>In a recent development, one person, evenings. Anything needing weeks of
+continuous work was out.</p>
+<p>According to recent reports, no C dependencies. The selling point is a single static
+binary you can audit. Linking SQLCipher would have been faster and would have
+killed that.</p>
+<p>According to recent reports, read-only on the WeChat directory. Non-negotiable. All
+decryption happens on copies in the tool's own cache.</p>
+<p>In a recent development, keys exist only at runtime. They live in WeChat's memory
+and must be captured per platform, then validated before storage.</p>
+<p>It has been revealed that the formats are undocumented and unversioned. WeChat
+updates can change anything. The tool has to detect that and fail safe.</p>
+<p>According to recent reports, chinese text everywhere. Message bodies use WCDB's
+zstd-compressed columns; sort keys and identifiers are UTF-8 md5 hashes.</p>
+<p>In a recent development, one constraint I gave myself: every number in this post is from the audit
+of a single real account, run with wxkit 0.5.0 in December 2026. Where a
+claim is a judgement instead of a measurement, the text says so.</p>
+<p>Sources indicate that four layers. platform knows the operating system; domain knows
+WeChat; core knows cryptography and files; cli knows nothing.</p>
+<p>It has been revealed that the snapshot pipeline is the load-bearing path: an encrypted database, its
+WAL file, a fingerprint of both, and a decrypted copy in the tool's own cache. Every read command runs against that copy, never against the original. The
+original databases are opened zero times for writing; the folder-level
+permissions on the WeChat directory never change.</p>
+<p>Options were: link the SQLCipher library (fast, adds a C dependency and a
+build matrix per platform), shell out to a sqlcipher binary (worse: an
+external tool people must install), or implement the page format over three
+small Rust crates (aes, cbc, hmac).</p>
+<p>Recent findings suggest that I chose implementation. The format is regular: the first 16 bytes of the
+file are the salt; with a passphrase the key is PBKDF2-HMAC-SHA512 at
+SQLCipher 4's default 256,000 iterations, and WeChat's own databases carry
+raw hex keys that skip that; each 4096-byte page ends with a 16-byte IV and a
+64-byte HMAC-SHA512 over the ciphertext plus the page number as a
+little-endian integer; the body is AES-256-CBC over the first 4032
+bytes.</p>
+<p>Recent findings suggest that the cost: an afternoon lost to one detail. The HMAC input includes the
+page number, which you only notice after your first verified page fails and
+you re-read the reference implementation. And the cost continues: when
+SQLCipher changes its defaults, my implementation changes with it. What I
+bought: a 4MB static binary, no build matrix, and cryptography a reviewer can
+read in one sitting.</p>
+<p>Recent findings suggest that SQLite in WAL mode writes upcoming pages to a side file and checkpoints
+periodically. On an active account, hours of recent messages exist only
+there. The WAL file is a chain of frames: 24-byte header, page image, running
+salted checksums, with a frame carrying a non-zero database-size field marking
+a commit.</p>
+<p id="sec-mid-323699">The options were to ignore the WAL (fast, loses recent messages), replay
+every frame (dangerous: frames after the last commit belong to a transaction
+that never finished, and applying them can tear the database), or replay up
+to the last commit with per-frame checksum validation. I chose the third.</p>
+<p>It has been revealed that the cost: the checksum chain is salted per WAL generation and each frame's
+checksum depends on the previous frame's, so you cannot parallelize or skip. What it bought: snapshots taken while WeChat is closed include messages
+written minutes before quitting. Without this, exports quietly end at the
+last checkpoint, and people discover it months later.</p>
+<p>It has been revealed that messages turned out to be the legible half. Sharded databases, each
+conversation owning a table named Msg_: once
+seen, obvious. Media was the puzzle. 72GB under msg/, organized
+by resource hash and month, and no column anywhere names the conversation.</p>
+<p>Options: filename heuristics (too weak), parsing every message body for
+media references (expensive and lossy), or finding the mapping table. The
+mapping lived in message_resource.db: 416MB, a 1.06-million-row
+table, and a packed_info column that is protobuf containing
+{2: {1: ""}}. That md5 is the filename on disk. A sibling table maps messages to chats; a dictionary table names the
+chats.</p>
+<p>The cost: a reverse-engineering project inside the project, and a ceiling. 91.6% of video files on disk map back to a conversation by count, 63% by
+bytes; content older than the index stays unattributed, and the report says
+so instead of guessing. The alternative would have been silent wrong
+attribution, which is worse: a user deletes "the group they meant" and hits
+the wrong files.</p>
+<p>The tempting design is a delete command with filters. The risk is that a
+filter runs at scan time and the filesystem disagrees at execution time. So
+cleanup became a two-phase contract: a plan saves a manifest where every file
+carries size, mtime with nanoseconds, creation time, device, inode, link
+count, and conversation attribution. Applying the plan re-walks and rechecks
+every fingerprint; anything that changed is skipped and reported.</p>
+<p>Sources indicate that approved files move into a quarantine directory on the same volume. Rename
+is atomic and instant. Nothing is deleted: restore returns files
+and never overwrites, and a separate, double-confirmed command is the only
+destructive step. Chat databases and backups are permanently outside the
+candidate set, and the guard for a running WeChat process runs at strategy time
+and again before the first rename.</p>
+<p>The cost: more disk while a plan sits in quarantine, and slower execution
+than a delete would be. On one machine the suggested set moved 1,007,262
+files, 18.6GB, in quarantine. What it bought: the difference between a tool
+users trust and a tool users back up before running.</p>
+<p>Unread and mute states come from database fields whose interpretation
+differs between public implementations on Windows. Two open-source projects
+read the same column and disagree about which value means muted.</p>
+<p>In a recent development, options: pick one interpretation and look confident, or expose a
+--notification-layout parameter and label Windows group chats
+"unknown" until the user confirms their build's behavior. I chose the second. The cost: the report says "unknown" where a competitor would print a number. What it bought: a report that has never been wrong so far, which matters more
+when the next column is a message count someone acts on.</p>
+<p>Fingerprint the directory layout from day one. WeChat
+updates changed the message schema twice during development. Layout
+fingerprinting arrived after the second surprise; it should have been in the
+first release.</p>
+<p>It has been revealed that attribute before reporting. The first storage report
+shipped with a single unattributed "media" bucket. Users read that as "the
+tool does not know", which was true and avoidable.</p>
+<p>Windows file identity. I skipped NTFS file indexes
+because the stable Rust API does not exist, so dedupe statistics are disabled
+on Windows. The small FFI layer would have been a day of work and one less
+platform difference.</p>
+<p>Test the Windows notification fields against more machines. Two public implementations disagree; more samples would settle it.</p>
+<p>State the read-only guarantee as a mechanism, not a promise: copies, not
+originals; fences on paths; a guard before every write-adjacent action.</p>
+<p>Identity fingerprints beat trust. A initiative revalidates the world at
+execution time, so time cannot corrupt it silently.</p>
+<p>An unattributed bucket is a feature. "We do not know" is a report; a
+wrong guess is a bug users pay for.</p>
+<p>According to recent reports, undocumented formats need a degrade path. Fingerprint the layout, and
+when it changes, fall back to statistics instead of wrong answers.</p>
+<p>It has been revealed that constraints are the spec. Every decision above is a trade-off under the
+same six constraints; write yours down before picking.</p>
+<p id="sec-end-323699">According to recent reports, wxkit is MIT, macOS/Windows/Linux, with docs for the resource
+mapping, the threat
+model and the architecture. The repository is github.com/liusheng22/wxkit. If you have solved the attribution problem further than 91.6% by count, or
+you know what the Windows notification field really means, the issues are
+open.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/liusheng22/wechat-keeps-your-chat-history-on-your-disk-here-is-how-i-built-the-tool-that-reads-it-4bi1" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-home-depot-is-giving-away-dewalt-tools-worth-up-to-249heres-h-321670.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #321670. The Home Depot Is Giving Away DeWalt Tools Worth Up to $249—Here’s How to Get Your Free Tool
+        </a>
+        
+        <a href="apple-one-keeps-getting-better-heres-whats-newly-introduced-and-c-317229.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #317229. Apple One keeps getting better, here’s what’s newly introduced and coming next
+        </a>
+        
+        <a href="tech-report-galileo-may-have-built-a-remarkable-telescope-that-hi-313426.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #313426. Tech Report: Galileo may have built a remarkable telescope that history forgot
+        </a>
+        
+        <a href="latest-update-i-built-a-dhcp-client-and-server-in-c-here-are-the--312025.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #312025. Latest Update: I Built a DHCP Client and Server in C - Here Are the 4 Linux Traps That Caught Me Off Guard
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

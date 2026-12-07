@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimizing beyond the compiler with kernel‑checked equivalence proofs</title>
+    <meta name="description" content="Recent findings suggest that for decades, compiler optimization has been an endeavor guided by heuristics: rules of thumb for when to inline, how far to un">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/optimizing-beyond-the-compiler-with-kernelchecked-equivalence-pro-317013.html">
+    <meta property="og:title" content="Optimizing beyond the compiler with kernel‑checked equivalence proofs">
+    <meta property="og:description" content="Recent findings suggest that for decades, compiler optimization has been an endeavor guided by heuristics: rules of thumb for when to inline, how far to un">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/optimizing-beyond-the-compiler-with-kernelchecked-equivalence-pro-317013.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Optimizing beyond the compiler with kernel‑checked equivalence proofs", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-04T20:13:25", "dateModified": "2026-12-07T18:04:45.829742", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/optimizing-beyond-the-compiler-with-kernelchecked-equivalence-pro-317013.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Optimizing beyond the compiler with kernel‑checked equivalence proofs</h1>
+        <div class="meta-line">🌐 Source: <strong>Tacitresearch</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 9 min read (1851 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that for decades, compiler optimization has been an endeavor guided by heuristics: rules of thumb for when to inline, how far to unroll a loop, or which instructions to pick.</li><li style='margin-bottom:6px;'>It has been revealed that an agent doesn’t share that limit.</li><li style='margin-bottom:6px;'>We close that gap with Lean: the agent proves that the assembled binary of its rewrite is equivalent to the original.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-317013"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-317013"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-317013"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Optimizing beyond the compiler with kernel‑checked equivalence proofs" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-317013">Recent findings suggest that for decades, compiler optimization has been an endeavor guided by heuristics: rules of thumb for when to inline, how far to unroll a loop, or which instructions to pick. Each optimization is tuned to work well across all programs while staying semantically faithful to the source code. A heuristic is built to be safe for all code it might see, so it can’t take advantage of the particular features of a given program.1.</p>
+<p>It has been revealed that an agent doesn’t share that limit. It can read one function and write code for that function and the processor it runs on. Recent work indicates this produces faster code.2 The catch is trust. A compiler applies a set of reviewable rules trusted for every program; an agent’s one-off optimizations follow no predictable rules. Every rewrite needs its own review, and even then we can’t be certain the rewrite preserved semantic meaning.</p>
+<p>We close that gap with Lean: the agent proves that the assembled binary of its rewrite is equivalent to the original. The proof is stated over a Lean model of what each Arm64 instruction does, which we extended from the one in Google DeepMind’s recent paper on verifying the Signal protocol. Not only do we prove functional equivalence at the level of inputs and outputs, but we also check that the rewrite keeps the program’s security protections.3 For cryptographic code such as libsignal, we also prove that the rewrite runs in constant time, so its timing doesn’t depend on secrets.4.</p>
+<p>Sources indicate that on unzip, the Unicode library ICU, and libsignal, the agent’s rewrites make the whole program 1.33× as fast on average. It also speeds up several hand-written cryptographic routines from AWS’s s2n-bignum.</p>
+<p>It has been revealed that we profile a compiled program to find the few functions that account for most of its running time. For each one, the agent is given the function’s machine code, the source, and a library of Lean lemmas for reasoning about Arm64 programs. The agent may change the function however it likes, as long as it can prove that the result behaves the same as the original.</p>
+<p>According to recent reports, the statement the agent proves is fixed before it starts, and it is the same for every function. Roughly: on any call the original function handles, the rewrite returns the same results, leaves memory in the same state and makes the same system calls. Calls to other code are treated as arbitrary black boxes that follow the calling convention, so the rewrite must make the same calls, with the same arguments, in the same order.</p>
+<p>When the agent is done, an automated acceptance step takes over:.</p>
+<p>Sources indicate that if all of them pass, a small loader patches the program when it starts, after confirming that it is the exact build the proof is about.5 The source code is left untouched. We overall aim to minimize the surface area of trust when patching a binary. 6.</p>
+<p>ICU is the most widely used library for handling Unicode text. When it converts text to UTF-16, about two thirds of the run goes into one function, the encoder _UTF16LEFromUnicodeWithOffsets, which writes each character to the output a byte at a time.</p>
+<p>The pointer to the output is kept on the stack rather than in a register. After writing the first byte of a character, the compiled code reloads that pointer before writing the second. As far as the compiler can tell, the write might have overwritten the pointer itself. In a real run it never does, but the reload puts a round trip through memory between each character and the next.</p>
+<p>The agent’s version keeps the pointer in a register and writes through it. It still checks that the copy on the stack hasn’t changed, but that check runs alongside the writes instead of holding them up. If it ever did change, the rewrite would fall back: it would jump into the original code at the reload, and the original would carry on exactly as before. With the rewrite in place, ICU’s conversion runs 1.28× as fast end to end.</p>
+<p>The pointer goes to memory and comes back before each character's second byte.</p>
+<p>The pointer stays in x8. The reload is only compared, off to the side.</p>
+<p>It has been revealed that in theory, a compiler could have made this change. In practice, none did, even at the highest optimization level.</p>
+<p>More precisely, writing OO for the original, RR for the rewrite, and s⇓Ots \Downarrow_O t for “started in state ss, OO returns in state tt”, the agent must prove the statement.</p>
+<p>In a recent development, here ss ranges over every machine state, which includes every program the function could sit in and every behavior of the code it calls. The relation ≈\approx compares what a caller can see,7 so scratch registers and the like may differ.</p>
+<p>Industry observers note that the statement is about equivalence, not correctness. It never says what the function is supposed to compute, only that the rewrite does what the original did, so no one has to write or check a specification. It also covers every call on which the original returns, and says nothing about calls on which it doesn’t.8.</p>
+<p>It has been revealed that proving the statement directly would mean reasoning about every program and every input at once. Instead, we proved once, in Lean, that the statement follows from a simpler property: a step-by-step correspondence between the two programs’ runs, called a simulation. The agent uses this for functions that call other code, like ICU’s encoder. It picks matching points in the two runs and states what must hold between the two machine states at each one. It then proves that if the states are related at one matching point, they are related again at the next. Each step from one matching point to the next is proved a few instructions at a time.</p>
+<p>In a recent development, the matching points are the entry, each call, the return, and the head of each loop. A loop can run any number of times, but its head is reached on every pass. The relation at a loop head is a loop invariant: proving that one pass preserves it covers the whole loop.</p>
+<p>Sources indicate that in ICU’s encoder, the agent changed only the loop. The rewrite turns one of the original’s instructions into a jump to the newly introduced loop. Everywhere else it runs the original’s own instructions, and a fallback jumps back into them when the check fails. Where both sides run the same instructions, library lemmas show automatically that the two states stay equal. Only the loop needs real reasoning, and its key fact is that the pointer the rewrite keeps in a register is the one the original would reload from the stack.</p>
+<p id="sec-mid-317013">According to recent reports, functions that make no calls, such as the cryptographic routines below, are proved differently. The agent describes what the function computes in terms of preconditions and postconditions, and proves that both versions satisfy that description. No one has to check it: the description is a step in the proof, not part of the statement being proved, so a wrong one can’t produce a false result. It can only leave the proof unfinished.</p>
+<p>We ran the agent on unzip (C), ICU (C++) and libsignal (Rust), and on ten hand-written assembly routines for field arithmetic from AWS’s s2n-bignum. We timed each program doing its whole job, against the best of several builds we made with different compilers and flags. We timed each s2n-bignum routine on its own, against AWS’s reference version. Everything ran on AWS Graviton4, on inputs that differ from the ones the agent saw.9.</p>
+<p>For each of the three programs, we gave the agent the two functions it spends the most time in. It produced accepted rewrites for all six, and four gave a speedup.</p>
+<p>The rewrites use a handful of ideas, each fitted to the code and the processor:.</p>
+<p>AWS also ships hand-optimized _alt versions of these routines,11 which beat the agent’s rewrites on eight of the ten. Starting from the _alt versions, the agent sped up five of them by a further 1.05× to 1.06×, all proved constant-time.12.</p>
+<p>Some of these limitations reflect the scope of the Arm64 model we build on, which covers a single thread in user mode. We extended it with pointer authentication, whose behavior we checked against Graviton4. Signals and exception handling fall outside it, so we handle them with checks.</p>
+<p>Sources indicate that the largest restriction is that the agent works on one function at a time. Next, we want statements that let a rewrite span several functions, inlining or merging calls, so the agent can optimize a whole hot path. We also want to admit loops that read ahead of the original, which vectorized code relies on.</p>
+<p>Industry observers note that we eventually want this to run as a step in CI, to extend the Arm64 model so that more of what we now check can be proved, and to bring the method to x86. Compiler optimizations need to be correct for every program; agents only need to be correct for yours.</p>
+<p>Contact [email protected] with questions.</p>
+<p>Recent findings suggest that profile-guided and chip-specific builds tune these optimizations further, but each heuristic must still be safe for arbitrary code. ↩︎.</p>
+<p>Industry observers note that alphaEvolve sped up a FlashAttention kernel 32% by editing compiler output. SuperCoder beats gcc -O3 on assembly by 1.46×. ↩︎.</p>
+<p>Recent findings suggest that return-address signing, branch landing pads and stack-overflow protection. ↩︎.</p>
+<p>In a recent development, the proof covers branches, memory addresses (and so cache behavior) and the inputs to slow instructions such as division. ↩︎.</p>
+<p>With access to the build, the rewrite could instead be substituted into the program’s assembly before linking. ↩︎.</p>
+<p>Sources indicate that we trust Lean’s kernel, the Arm64 model, the fixed statement, the checks on the rewrite’s bytes, the loader and the processor. ↩︎.</p>
+<p>It has been revealed that the result registers, the registers a function must preserve, the stack pointer, memory outside the function’s scratch space, and the record of system calls. ↩︎.</p>
+<p>We also proved once that these statements compose: a program with several rewritten functions behaves like the original, if the rest of it follows the calling convention. ↩︎.</p>
+<p>Each version runs 11 times, alternating with a control that times the original against itself. A result counts only if its gain beats the control’s by twice the run-to-run spread. ↩︎.</p>
+<p>Karatsuba saves multiplications at the cost of extra additions, subtractions and sign fixes. On Graviton4 that extra work costs more than the multiplications it saves, so plain schoolbook multiplication is faster. ↩︎.</p>
+<p>Industry observers note that AWS’s default optimized versions, scheduled for an earlier processor, run 0.87× to 1.00× as fast as the reference on Graviton4, and all ten of ours beat them. ↩︎.</p>
+<p id="sec-end-317013">Recent findings suggest that the agent’s other four _alt rewrites are within noise of the function before rewriting. On the tenth, it couldn’t prove equivalence. ↩︎.</p>
+<p style="margin-top: 25px;">
+<a href="https://tacitresearch.com/blog/proved-faster-machine-code/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-efficient-request-queueing-optimizing-llm-performan-324548.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #324548. Latest Update: Efficient Request Queueing – Optimizing LLM Performance
+        </a>
+        
+        <a href="breaking-prefill-and-decode-for-concurrent-requests-optimizing-ll-324535.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #324535. Breaking: Prefill and Decode for Concurrent Requests - Optimizing LLM Performance
+        </a>
+        
+        <a href="industry-news-learn-the-hugging-face-kernel-hub-in-5-minutes-324500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #324500. Industry News: Learn the Hugging Face Kernel Hub in 5 Minutes
+        </a>
+        
+        <a href="latest-update-how-long-prompts-block-other-requests-optimizing-ll-324499.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #324499. Latest Update: How Long Prompts Block Other Requests - Optimizing LLM Performance
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
