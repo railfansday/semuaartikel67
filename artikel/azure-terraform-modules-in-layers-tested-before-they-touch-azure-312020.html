@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azure Terraform modules in layers, tested before they touch Azure</title>
+    <meta name="description" content="It has been revealed that we open-sourced a Terraform library for Azure integration platforms and took it from mocked tests to a live deploy and a 10,000-m">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/azure-terraform-modules-in-layers-tested-before-they-touch-azure-312020.html">
+    <meta property="og:title" content="Azure Terraform modules in layers, tested before they touch Azure">
+    <meta property="og:description" content="It has been revealed that we open-sourced a Terraform library for Azure integration platforms and took it from mocked tests to a live deploy and a 10,000-m">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj3nlv1u5p9n9q4m5n4pg.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/azure-terraform-modules-in-layers-tested-before-they-touch-azure-312020.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Azure Terraform modules in layers, tested before they touch Azure", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj3nlv1u5p9n9q4m5n4pg.png"], "datePublished": "2026-12-07T05:20:23", "dateModified": "2026-12-07T05:32:07.739198", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/azure-terraform-modules-in-layers-tested-before-they-touch-azure-312020.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Azure Terraform modules in layers, tested before they touch Azure</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 3 min read (573 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that we open-sourced a Terraform library for Azure integration platforms and took it from mocked tests to a live deploy and a 10,000-message Service Bus load test in one day.</li><li style='margin-bottom:6px;'>The code is MIT-licensed at github.com/rozekszymon/azure-integration-platform.</li><li style='margin-bottom:6px;'>According to recent reports, every module is either basic or composite.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-312020"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-312020"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-312020"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Azure Terraform modules in layers, tested before they touch Azure" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fj3nlv1u5p9n9q4m5n4pg.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-312020">It has been revealed that we open-sourced a Terraform library for Azure integration platforms and took it from mocked tests to a live deploy and a 10,000-message Service Bus load test in one day. This five-part series covers all of it, including the things that broke on the way.</p>
+<p>The code is MIT-licensed at github.com/rozekszymon/azure-integration-platform. It targets Terraform 1.9 or later (tested with 1.17) and azurerm 5.x.</p>
+<p>According to recent reports, every module is either basic or composite. A basic module wraps one Azure resource, plus its diagnostics, locks and tightly bound children, and never calls another module. A composite module wires basic modules into a whole stack and owns the role assignments between them.</p>
+<p>The composites follow the layering most Azure integration teams already use, often in Bicep. Each layer owns different things and changes at a different pace.</p>
+<p>According to recent reports, the split decides who may change what. The shared layer owns the topics; each application owns only its own subscriptions and gets Data Sender on a topic or Data Receiver on its subscription, never on the whole namespace. No connection strings exist anywhere: every app talks to Service Bus, Storage and Key Vault with its managed identity.</p>
+<p>In a recent development, most bugs in layered Terraform show up the first time layers are applied together: Invalid count argument or Invalid for_each argument. The cause is a count or for_each that depends on an ID created in the same apply. Every module follows a short list of rules to avoid it.</p>
+<p>It has been revealed that the smaller conventions keep 31 modules readable side by side. Every variable has a type and a description, every module has a README with a usage example and generated inputs and outputs (terraform-docs), and names come from one naming module. Secure defaults are on everywhere: TLS 1.2, HTTPS only, no public blobs, RBAC Key Vault, diagnostics to Log Analytics.</p>
+<p id="sec-mid-312020">Industry observers note that these rules are written down as a Claude Code skill in the repo (.claude/skills/azure-terraform-module). Every newly introduced module, human- or AI-written, starts from the same checklist.</p>
+<p>Sources indicate that the example has a terraform test file that runs a full blueprint of all three layers against a mocked azurerm provider. It needs no login and no subscription, and it runs in CI on every pull request.</p>
+<p>It catches three classes of bugs before anything touches Azure.</p>
+<p>In a recent development, the first live load test (part 3) failed with HTTP 500 from the publisher, although CI was green. The function_app_stack module scoped the Azure Service Bus Data Sender role to the topic name instead of its resource ID. A mocked provider accepts any string as a scope, so the strategy passed, but in Azure the role was never assigned.</p>
+<p>The fix added an output with the sender role assignments, and the test now asserts it:.</p>
+<p>According to recent reports, that assertion fails on the old code and passes on the fix. The lesson: mocked intends prove that the layers wire together; only a live smoke test proves that permissions and apps work. You need both.</p>
+<p>One workflow (terraform.yml) runs on every pull request, and none of its jobs has access to Azure.</p>
+<p id="sec-end-312020">Industry observers note that next, part 2: a secretless deployment from GitHub Actions and Azure DevOps with OIDC. It took five runs to get green, and the errors are worth knowing before you hit them.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/szymon_roek_04933f670404/azure-terraform-modules-in-layers-tested-before-they-touch-azure-31gi" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="why-students-disengage-before-they-fall-behind-309722.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #309722. Why students disengage before they fall behind
+        </a>
+        
+        <a href="schools-are-building-ai-rules-before-they-know-the-destination-309504.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #309504. Schools are building AI rules before they know the destination
+        </a>
+        
+        <a href="16-neighbors-bought-their-trailer-park-before-investors-could-swo-307772.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #307772. 16 Neighbors Bought Their Trailer Park Before Investors Could Swoop In—Now They Control Their Own Future
+        </a>
+        
+        <a href="industry-news-warhammer-40000-dawn-of-war-4-gets-a-model-painter--306342.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #306342. Industry News: Warhammer 40,000: Dawn of War 4 gets a model painter demo, so you can make a mess of your Orks, Necrons, Space Marines and AdMech before they even hit the battlefield
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
