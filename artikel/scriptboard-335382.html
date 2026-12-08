@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScriptBoard: один скрипт — карточка, меню-бар и плавающая панель сразу</title>
+    <meta name="description" content="In a recent development, делая настольные утилиты, я годами упирался в один и тот же вопрос: куда девать кусок данных. На главный экран — красиво, но нужно">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/scriptboard-335382.html">
+    <meta property="og:title" content="ScriptBoard: один скрипт — карточка, меню-бар и плавающая панель сразу">
+    <meta property="og:description" content="In a recent development, делая настольные утилиты, я годами упирался в один и тот же вопрос: куда девать кусок данных. На главный экран — красиво, но нужно">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fli0tw7xjhcpz37ohnhxq.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/scriptboard-335382.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "ScriptBoard: один скрипт — карточка, меню-бар и плавающая панель сразу", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fli0tw7xjhcpz37ohnhxq.png"], "datePublished": "2026-12-08T05:57:55", "dateModified": "2026-12-08T06:09:01.324319", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/scriptboard-335382.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>ScriptBoard: один скрипт — карточка, меню-бар и плавающая панель сразу</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 6 min read (1141 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, делая настольные утилиты, я годами упирался в один и тот же вопрос: куда девать кусок данных.</li><li style='margin-bottom:6px;'>ScriptBoard (по-китайски 盯盯板, «обзорная доска») закрывает это раз и навсегда.</li><li style='margin-bottom:6px;'>Вот этот экран — типичный «всё сразу»: запись веса (можно вводить руками), китайский календарь, часы в нескольких поясах, обратный отсчёт до 2027 года, курс доллара, погода на неделю, индекс AQI, цена золота, криптовалюты — всё это отрисовано одними и теми же скриптами.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-335382"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-335382"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-335382"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="ScriptBoard: один скрипт — карточка, меню-бар и плавающая панель сразу" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fli0tw7xjhcpz37ohnhxq.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-335382">In a recent development, делая настольные утилиты, я годами упирался в один и тот же вопрос: куда девать кусок данных. На главный экран — красиво, но нужно возвращаться в окно, чтобы увидеть. В меню-бар — под рукой, но туда влезает одно число. А захочешь ещё и плавающую панель поверх рабочего стола — и пишешь ту же логику третий раз.</p>
+<p>ScriptBoard (по-китайски 盯盯板, «обзорная доска») закрывает это раз и навсегда. Суть в одной фразе: вы пишете ES-модуль или декларативный .bar XML-компонент — и он одновременно является карточкой на главном экране, пунктом меню-бара с всплывающей панелью/выпадающим меню и плавающей полосой поверх рабочего стола. Один раз написали — работает во всех трёх видах. Внутри — Go + MyGo (нативный интерфейс) и собственный лёгкий скриптовый рантайм moejs. Один небольшой бинарник, без «веса» Electron.</p>
+<p>Вот этот экран — типичный «всё сразу»: запись веса (можно вводить руками), китайский календарь, часы в нескольких поясах, обратный отсчёт до 2027 года, курс доллара, погода на неделю, индекс AQI, цена золота, криптовалюты — всё это отрисовано одними и теми же скриптами. Тёмная тема — тот же визуальный язык, а не отдельный интерфейс:.</p>
+<p>Это самое важное — и именно этим ScriptBoard отличается от кучи «мониторов в меню-баре».</p>
+<p>Обычный JS-скрипт экспортирует две функции: meta() объявляет метаданные, render(ctx) возвращает то, что нужно показать. Достаточно написать в meta() одну строку menubar: true, а в возвращаемом значении render добавить menubar: {title, tooltip, mono, click} и menu: [...] — и этот скрипт сразу же становится и карточкой на главном экране, и пунктом меню-бара. Ничего переписывать не надо.</p>
+<p>Recent findings suggest that на скриншоте ниже слева — визуальные настройки скрипта «курс валют в реальном времени». Это карточка; стоит включить внизу переключатель «меню-бар» — и справа тут же появляется превью меню-бара (капсула USD 7.0824 сверху), пункты выпадающего меню (скопировать курс / обновить), и живой предпросмотр четырёх форм: «средняя карточка / большая карточка / панель меню / двойной вид»:.</p>
+<p>It has been revealed that переключаемся в режим «исходник» — и видим сам ES-модуль: meta(), render(ctx), menubar, menu, chart, layout. Предпросмотр справа обновляется на лету:.</p>
+<p>Sources indicate that поведение клика по меню-бару бывает трёх видов: плавающая панель (panel), нативное выпадающее меню (menu) и открыть подробности (open). Флаг mono: true включает моноширинные цифры, чтобы иконка в меню-баре не дёргалась влево-вправо при смене числа.</p>
+<p>То, что вы назвали «превращением MetrixBar-компонентов в скриптовые» — здесь работает в обе стороны и без потерь:.</p>
+<p>Industry observers note that В визуальном редакторе есть 10 готовых шаблонов + шаблон «Bento»-доски. Любой существующий компонент можно заменить на месте без потерь — сохранив его данные и настройки, поменяв только «скин»:.</p>
+<p>Industry observers note that графики и компоненты — витрина этого приложения. Из 18+ видов только у прогресс-бара пять стилей: сплошной, градиентный, неоновый светящийся (neon), светодиодная матрица (matrix) и сегментированный.</p>
+<p>Неоновые прогресс-бары удобны, чтобы складывать много метрик (OKR / фокус / чтение) и видеть пропорции с одного взгляда:.</p>
+<p>It has been revealed that MATRIX-точки ещё эффектнее — несколько значений сливаются в одну LED-матрицу, сегменты объединяются, по ним бежит «дыхание». Идеально для распределения токенов, остатков лимитов и прочих «долевых» данных:.</p>
+<p>При просмотре карточки на весь экран — три вида (визуализация / таблица данных / сырые данные) и живое взаимодействие с графиком: наводишь мышь — большое число становится значением точки под перекрестием, у свечи показываются open/high/low/close, у линий — значения каждой:.</p>
+<p>Само число тоже «прыгает» — при изменении за 0.35 с плавно доезжает до нового значения, сохраняя единицы и число знаков, а не резко перерисовывается.</p>
+<p id="sec-mid-335382">Industry observers note that для данных есть отдельный слой. В «Настройки → Источники данных» добавляешь источник — приложение опрашивает его раз в 1/5/60 минут, сохраняет числа из ответа и строит кривую по часам или по дням.</p>
+<p>Но реально успокаивает «часть про отказоустойчивость», ведь источник всегда на чужом сервере:.</p>
+<p>Вот как выглядит эта диагностика: сверху «Live gold» — норма, данные от резерва №1; снизу «Dead API» — 3 неудачи подряд, на паузе, показано время следующей попытки:.</p>
+<p>Recent findings suggest that по умолчанию (Paper &amp; Ink) — сдержанный «бумага и тушь» дизайн: тёплая бумага / угольная тьма, аккуратный прусско-синий акцент, моноширинные табличные цифры. Но в «Настройки → Внешний вид» спрятана целая тема Mac OS 9: классические Platinum-контролы, полосатая шапка окна, однострочная объединённая панель инструментов, квадратные чекбоксы, точечный рабочий стол и пиксельный шрифт 12px. Переключаешься — и весь экран мгновенно преображается:.</p>
+<p>В стилях графиков есть ещё три ретро-варианта (полосатые столбцы, пиксельные точки, сетчатая линия) — доступны в любой теме.</p>
+<p>Это, пожалуй, самое сильное отличие: внутри приложения есть MCP-сервер («Настройки → MCP-сервер», по умолчанию выключен, при включении генерирует ключ). После включения Claude Code, Cursor, Claude Desktop и другие клиенты могут подключиться и напрямую разрабатывать, проверять и предпросматривать плагины и .bar-компоненты.</p>
+<p>Инструментов много: plugin_guide / bar_guide отдают спецификацию, script_check / bar_check только проверяют без сохранения, bar_preview выдаёт превью в светлой/тёмной теме для визуальной самопроверки, а plugin_save / bar_save пишут только после успешной валидации. Хотите проще — запуск через --mcp-stdio: без окна, без ключа, прямой доступ к каталогу данных. В режиме «только чтение» все записи запрещены, а чтение работает как обычно.</p>
+<p>Industry observers note that компоненты не обязательно писать самому. Маркетплейс построен на открытом GitHub-репозитории (mcxen/ScriptBoard-Market) — манифест, исходники и каталог каждого компонента лежат прозрачно, без базы данных и регистрации. В приложении — просмотр, поиск, фильтр по .js-карточкам / .bar-статусбарам, предпросмотр исходника и прав, установка в один клик; свой компонент можно опубликовать кнопкой «Опубликовать» — атомарный коммит и сразу в каталог.</p>
+<p>Шлюз работает на Cloudflare Pages Functions, встроен переключатель PUBLISH_MODE=direct|pr: если понадобится модерация — в любой момент переключается на авто-PR.</p>
+<p>Все скрипты, таблицы данных и .bar-компоненты в «Управлении компонентами» (/edit) разложены по разделам (финансы / погода и быт / сеть и мониторинг / таблицы), с поиском, фильтрами и быстрыми действиями по правому клику. На каждой карточке помечено, где она сейчас — «главный экран» или «меню-бар», а по клику открывается страница подробностей:.</p>
+<p>It has been revealed that сверху главного экрана — настраиваемое переключение видов. Например, вид «Диагностика сети»: карточка Ping Monitor .bar + Bento-доска с IPv4 / связностью / выходом по маршрутам на одной странице — тут же пингуешь вручную и видишь задержку шести каналов одним взглядом:.</p>
+<p>It has been revealed that один и тот же код собирается под macOS (Apple silicon + Intel), Windows (amd64 / arm64), Linux (deb / tar.gz) и Android (APK). На мобильных скрипты, зависящие от files / exec, автоматически скрываются с пояснением причины — остаются только рабочие.</p>
+<p>Если GitHub качается медленно, в конце заметок к каждому релизу есть ссылки-зеркала tvv.tw.</p>
+<p>В основе — Go + MyGo (нативный интерфейс) и собственный рантайм moejs; компоненты интерфейса, дизайн-токены, графики и иконки — свои. Последняя версия перевела все экраны (десктоп / мобильный / меню-бар / сообщество / настройки) на retained reactive примитивы MyGo 1.0 — накладные расходы на стабильный кадр упали до микросекунд. Без веса Electron, но с выразительностью веб-технологий — наверное, это и есть условие, при котором «один скрипт кормит три места» вообще возможно.</p>
+<p id="sec-end-335382">Если вы тоже устали каждый раз заново изобретать «куда девать кусок данных» — стоит попробовать.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/mcxen/scriptboard-odin-skript-kartochka-mieniu-bar-i-plavaiushchaia-paniel-srazu-1o0g" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="designing-azure-silicon-on-azure-silicon-eda-workloads-on-cobalt--336295.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #336295. Designing Azure silicon on Azure silicon: EDA workloads on Cobalt 200
+        </a>
+        
+        <a href="breaking-how-to-train-a-newly-introduced-language-model-from-scra-336294.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #336294. Breaking: How to train a newly introduced language model from scratch using Transformers and Tokenizers
+        </a>
+        
+        <a href="how-to-generate-text-using-different-decoding-methods-for-languag-336293.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #336293. How to generate text: using different decoding methods for language generation with Transformers
+        </a>
+        
+        <a href="latest-update-the-reformer-pushing-the-limits-of-language-modelin-336292.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #336292. Latest Update: The Reformer - Pushing the limits of language modeling
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

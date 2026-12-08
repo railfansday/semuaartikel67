@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducing the Open FinLLM Leaderboard</title>
+    <meta name="description" content="Finding the best LLM models for finance use cases. Recent findings suggest that the growing complexity of financial language models (LLMs) necessitates eva">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/introducing-the-open-finllm-leaderboard-335674.html">
+    <meta property="og:title" content="Introducing the Open FinLLM Leaderboard">
+    <meta property="og:description" content="Finding the best LLM models for finance use cases. Recent findings suggest that the growing complexity of financial language models (LLMs) necessitates eva">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/leaderboards-on-the-hub/thumbnail_finbench.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/introducing-the-open-finllm-leaderboard-335674.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Introducing the Open FinLLM Leaderboard", "image": ["https://huggingface.co/blog/assets/leaderboards-on-the-hub/thumbnail_finbench.png"], "datePublished": "2024-10-04T00:00:00", "dateModified": "2026-12-08T06:09:20.756020", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/introducing-the-open-finllm-leaderboard-335674.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Introducing the Open FinLLM Leaderboard</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 04 Oct 2024 &bull; ⏱️ 9 min read (1717 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that the growing complexity of financial language models (LLMs) necessitates evaluations that go beyond general NLP benchmarks.</li><li style='margin-bottom:6px;'>The leaderboard provides a specialized evaluation framework tailored specifically to the financial sector.</li><li style='margin-bottom:6px;'>The Open Financial LLM Leaderboard (OFLL) evaluates financial language models across a diverse set of categories that reflect the complex needs of the finance industry.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-335674"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-335674"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-335674"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Introducing the Open FinLLM Leaderboard" loading="lazy" src="https://huggingface.co/blog/assets/leaderboards-on-the-hub/thumbnail_finbench.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-335674">Finding the best LLM models for finance use cases.</p>
+<p>Recent findings suggest that the growing complexity of financial language models (LLMs) necessitates evaluations that go beyond general NLP benchmarks. While traditional leaderboards focus on broader NLP tasks like translation or summarization, they often fall short in addressing the specific needs of the finance industry. Financial tasks, such as predicting stock movements, assessing credit risks, and extracting information from financial reports, present unique challenges that require models with specialized skills. This is why we decided to create the Open FinLLM Leaderboard.</p>
+<p>The leaderboard provides a specialized evaluation framework tailored specifically to the financial sector. We hope it fills this critical gap, by providing a transparent framework that assesses model readiness for real-world use with a one-stop solution. The leaderboard is designed to highlight a model's financial skill by focusing on tasks that matter most to finance professionals—such as information extraction from financial documents, market sentiment analysis, and forecasting financial trends.</p>
+<p>The Open Financial LLM Leaderboard (OFLL) evaluates financial language models across a diverse set of categories that reflect the complex needs of the finance industry. Each category targets specific capabilities, ensuring a comprehensive assessment of model performance in tasks directly relevant to finance.</p>
+<p>The selection of task categories in OFLL is intentionally designed to capture the full range of capabilities required by financial models. This approach is influenced by both the diverse nature of financial applications and the complexity of the tasks involved in financial language processing.</p>
+<p>We use 40 tasks on this leaderboard, across these categories:.</p>
+<p>**FPB (Financial PhraseBank Sentiment Classification)  **Description: Sentiment analysis of phrases in financial news and reports, classifying into positive, negative, or neutral categories.Metrics: Accuracy, F1-Score.</p>
+<p>Sources indicate that fiQA-SA (Sentiment Analysis in Financial Domain)Description: Sentiment analysis in financial media (news, social media). Classifies sentiments into positive, negative, and neutral, aiding in market sentiment interpretation.Metrics: F1-Score.</p>
+<p>According to recent reports, TSA (Sentiment Analysis on Social Media)Description: Sentiment classification for financial tweets, reflecting public opinion on market trends. Challenges include informal language and brevity. Metrics: F1-Score, RMSE.</p>
+<p>It has been revealed that headlines (News Headline Classification)Description: Classification of financial news headlines into sentiment or event categories. Critical for understanding market-moving information.Metrics: AvgF1.</p>
+<p>FOMC (Hawkish-Dovish Classification)Description: Classification of FOMC statements as hawkish (favoring higher interest rates) or dovish (favoring lower rates), key for monetary policy predictions.Metrics: F1-Score, Accuracy.</p>
+<p>FinArg-ACC (Argument Unit Classification)Description: Identifies key argument units (claims, evidence) in financial texts, crucial for automated document analysis and transparency.Metrics: F1-Score, Accuracy.</p>
+<p>FinArg-ARC (Argument Relation Classification)Description: Classification of relationships between argument units (support, opposition) in financial documents, helping analysts construct coherent narratives.Metrics: F1-Score, Accuracy.</p>
+<p>MultiFin (Multi-Class Sentiment Analysis)Description: Classification of diverse financial texts into sentiment categories (bullish, bearish, neutral), valuable for sentiment-driven trading.Metrics: F1-Score, Accuracy.</p>
+<p>Recent findings suggest that MA (Deal Completeness Classification)Description: Classifies mergers and acquisitions reports as completed, pending, or terminated. Critical for investment and strategy decisions.Metrics: F1-Score, Accuracy.</p>
+<p>MLESG (ESG Issue Identification)Description: Identifies Environmental, Social, and Governance (ESG) challenges in financial documents, important for responsible investing.Metrics: F1-Score, Accuracy.</p>
+<p>NER (Named Entity Recognition in Financial Texts)Description: Identifies and categorizes entities (companies, instruments) in financial documents, essential for information extraction.Metrics: Entity F1-Score.</p>
+<p>FINER-ORD (Ordinal Classification in Financial NER)Description: Extends NER by classifying entity relevance within financial documents, helping prioritize key information.Metrics: Entity F1-Score.</p>
+<p>FinRED (Financial Relation Extraction)Description: Extracts relationships (ownership, acquisition) between entities in financial texts, supporting knowledge graph construction.Metrics: F1-Score, Entity F1-Score.</p>
+<p>SC (Causal Classification)Description: Classifies causal relationships in financial texts (e.g., "X caused Y"), aiding in market risk assessments.Metrics: F1-Score, Entity F1-Score.</p>
+<p>CD (Causal Detection)Description: Detects causal relationships in financial texts, helping in risk analysis and investment strategies.Metrics: F1-Score, Entity F1-Score.</p>
+<p>FinQA (Numerical Question Answering in Finance)Description: Answers numerical questions from financial documents (e.g., balance sheets), crucial for automated reporting and analysis.Metrics: Exact Match Accuracy (EmAcc).</p>
+<p>TATQA (Table-Based Question Answering)Description: Extracts information from financial tables (balance sheets, income statements) to answer queries requiring numerical reasoning.Metrics: F1-Score, EmAcc.</p>
+<p>ConvFinQA (Multi-Turn QA in Finance)Description: Handles multi-turn dialogues in financial question answering, maintaining context throughout the conversation.Metrics: EmAcc.</p>
+<p>FNXL (Numeric Labeling)Description: Labels numeric values in financial documents (e.g., revenue, expenses), aiding in financial data extraction.Metrics: F1-Score, EmAcc.</p>
+<p>FSRL (Financial Statement Relation Linking)Description: Links related information across financial statements (e.g., revenue in income statements and cash flow data).Metrics: F1-Score, EmAcc.</p>
+<p>EDTSUM (Extractive Document Summarization)Description: Summarizes long financial documents, extracting key information for decision-making.Metrics: ROUGE, BERTScore, BARTScore.</p>
+<p>ECTSUM (Extractive Content Summarization)Description: Summarizes financial content, extracting key sentences or phrases from large texts.Metrics: ROUGE, BERTScore, BARTScore.</p>
+<p>BigData22 (Stock Movement Prediction)Description: Predicts stock price movements based on financial news, using textual data to forecast market trends.Metrics: Accuracy, MCC.</p>
+<p>ACL18 (Financial News-Based Stock Prediction)Description: Predicts stock price movements from news articles, interpreting sentiment and events for short-term forecasts.Metrics: Accuracy, MCC.</p>
+<p>CIKM18 (Financial Market Prediction Using News)Description: Predicts broader market movements (indices) from financial news, synthesizing information for market trend forecasts.Metrics: Accuracy, MCC.</p>
+<p>German (Credit Scoring in Germany)Description: Predicts creditworthiness of loan applicants in Germany, key for responsible lending and risk management.Metrics: F1-Score, MCC.</p>
+<p>Australian (Credit Scoring in Australia)Description: Predicts creditworthiness in the Australian market, considering local economic conditions.Metrics: F1-Score, MCC.</p>
+<p>LendingClub (Peer-to-Peer Lending Risk Prediction)Description: Predicts loan default risk for peer-to-peer lending, helping lenders manage risk.Metrics: F1-Score, MCC.</p>
+<p>ccf (Credit Card Fraud Detection)Description: Identifies fraudulent credit card transactions, ensuring financial security and fraud prevention.Metrics: F1-Score, MCC.</p>
+<p>ccfraud (Credit Card Transaction Fraud Detection)Description: Detects anomalies in credit card transactions that indicate fraud, while handling imbalanced datasets.Metrics: F1-Score, MCC.</p>
+<p>Polish (Credit Risk Prediction in Poland)Description: Predicts credit risk for loan applicants in Poland, assessing factors relevant to local economic conditions.Metrics: F1-Score, MCC.</p>
+<p>Taiwan (Credit Risk Prediction in Taiwan)Description: Predicts credit risk in the Taiwanese market, helping lenders manage risk in local contexts.Metrics: F1-Score, MCC.</p>
+<p>[Portoseguro (Claim Analysis in Brazil)](https://huggingface.co/datasets/TheFinAI/en-forecasting-portosegurDescription: Predicts the outcome of insurance claims in Brazil, focusing on auto insurance claims.Metrics: F1-Score, MCC.</p>
+<p>[Travel Insurance (Claim Prediction)](https://huggingface.co/datasets/TheFinADescription: Predicts the likelihood of travel insurance claims, helping insurers manage pricing and risk.Metrics: F1-Score, MCC.</p>
+<p>MultiFin-ES (Sentiment Analysis in Spanish)Description: Classifies sentiment in Spanish-language financial texts (bullish, bearish, neutral).Metrics: F1-Score.</p>
+<p>EFP (Financial Phrase Classification in Spanish)Description: Classifies sentiment or intent in Spanish financial phrases (positive, negative, neutral).Metrics: F1-Score.</p>
+<p>EFPA (Argument Classification in Spanish)Description: Identifies claims, evidence, and counterarguments in Spanish financial texts.Metrics: F1-Score.</p>
+<p>FinanceES (Sentiment Classification in Spanish)Description: Classifies sentiment in Spanish financial documents, understanding linguistic nuances.Metrics: F1-Score.</p>
+<p>TSA-Spanish (Sentiment Analysis in Spanish Tweets)Description: Sentiment analysis of Spanish tweets, interpreting informal language in real-time market discussions.Metrics: F1-Score.</p>
+<p>FinTrade (Stock Trading Simulation)Description: Evaluates models on stock trading simulations, analyzing historical stock prices and financial news to optimize trading outcomes.Metrics: Sharpe Ratio (SR).</p>
+<p>This section will document each task within the categories in more detail, explaining the specific datasets, evaluation metrics, and financial relevance.</p>
+<p>FPB (Financial PhraseBank Sentiment Classification).</p>
+<p id="sec-mid-335674">FiQA-SA (Sentiment Analysis on FiQA Financial Domain).</p>
+<p>TSA (Sentiment Analysis on Social Media).</p>
+<p>Headlines (News Headline Classification).</p>
+<p>FOMC (Hawkish-Dovish Classification).</p>
+<p>FinArg-ACC (Financial Argument Unit Classification).</p>
+<p>FinArg-ARC (Financial Argument Relation Classification).</p>
+<p>MultiFin (Multi-Class Financial Sentiment Analysis).</p>
+<p>MA (Deal Completeness Classification).</p>
+<p>MLESG (ESG Concern Identification).</p>
+<p>NER (Named Entity Recognition in Financial Texts).</p>
+<p>FINER-ORD (Ordinal Classification in Financial NER).</p>
+<p>FinRED (Financial Relation Extraction from Text).</p>
+<p>SC (Causal Classification Task in the Financial Domain).</p>
+<p>FinQA (Numerical Question Answering in Finance).</p>
+<p>TATQA (Table-Based Question Answering in Financial Documents).</p>
+<p>ConvFinQA (Multi-Turn Question Answering in Finance).</p>
+<p>FNXL (Numeric Labeling in Financial Texts).</p>
+<p>FSRL (Financial Statement Relation Linking).</p>
+<p>EDTSUM (Extractive Document Summarization in Finance).</p>
+<p>ECTSUM (Extractive Content Summarization).</p>
+<p>BigData22 (Stock Movement Prediction).</p>
+<p>ACL18 (Financial News-Based Stock Prediction).</p>
+<p>CIKM18 (Financial Market Prediction Using News).</p>
+<p>German (Credit Scoring in the German Market).</p>
+<p>Australian (Credit Scoring in the Australian Market).</p>
+<p>LendingClub (Peer-to-Peer Lending Risk Prediction).</p>
+<p>ccf (Credit Card Fraud Detection).</p>
+<p>ccfraud (Credit Card Transaction Fraud Detection).</p>
+<p>Polish (Credit Risk Prediction in the Polish Market).</p>
+<p>Taiwan (Credit Risk Prediction in the Taiwanese Market).</p>
+<p>Portoseguro (Claim Analysis in the Brazilian Market).</p>
+<p>Travel Insurance (Travel Insurance Claim Prediction).</p>
+<p>MultiFin-ES (Multi-Class Financial Sentiment Analysis in Spanish).</p>
+<p>EFP (Financial Phrase Classification in Spanish).</p>
+<p>EFPA (Financial Argument Classification in Spanish).</p>
+<p>FinanceES (Financial Sentiment Classification in Spanish).</p>
+<p>TSA-Spanish (Sentiment Analysis in Spanish).</p>
+<p>FinTrade (Stock Trading Dataset).</p>
+<p>When you first visit the OFLL platform, you are greeted by the main page, which provides an overview of the leaderboard, including an introduction to the platform's purpose and a link to submit your model for evaluation.</p>
+<p>At the top of the main page, you'll see different tabs:.</p>
+<p>Sources indicate that to tailor the leaderboard to your specific needs, you can select the financial tasks you want to focus on under the "Select columns to show" section. These tasks are divided into several categories, such as:.</p>
+<p>Simply check the box next to the tasks you're interested in. The selected tasks will appear as columns in the evaluation table. If you wish to remove all selections, click the "Uncheck All" button to reset the task categories.</p>
+<p>To further refine the models displayed in the leaderboard, you can use the "Model types" and "Precision" filters on the right-hand side of the interface, and filter models based on their:.</p>
+<p>Once you've selected your tasks, the results will populate in the task table (see image). This table provides detailed metrics for each model across the tasks you’ve chosen. The performance of each model is displayed under columns labeled Average IE, Average TA, Average QA, and so on, corresponding to the tasks you selected.</p>
+<p>If you have a new model that you’d like to evaluate on the leaderboard, the submission section allows you to upload your model file. You’ll need to provide:.</p>
+<p>After uploading your model, the leaderboard will automatically start evaluating it across the selected tasks, providing real-time feedback on its performance.</p>
+<p>Throughout the evaluation process on the Open FinLLM Leaderboard, several models have demonstrated exceptional capabilities across various financial tasks.</p>
+<p>We would like to thank our sponsors, including The Linux Foundation, for their generous support in making the Open FinLLM Leaderboard possible. Their contributions have helped us build a platform that serves the financial AI community and advances the evaluation of financial language models.</p>
+<p id="sec-end-335674">In a recent development, we also invite the community to participate in this ongoing project by submitting models, datasets, or evaluation tasks. Your involvement is essential in ensuring that the leaderboard remains a comprehensive and evolving tool for benchmarking financial LLMs. Together, we can drive innovation and help develop models better suited for real-world financial applications.</p>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/leaderboard-finbench" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-introducing-the-open-ko-llm-leaderboard-leading-the-335935.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #335935. Latest Update: Introducing the Open Ko-LLM Leaderboard: Leading the Korean LLM Evaluation Ecosystem
+        </a>
+        
+        <a href="introducing-the-open-chain-of-thought-leaderboard-335892.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #335892. Introducing the Open Chain of Thought Leaderboard
+        </a>
+        
+        <a href="introducing-the-open-leaderboard-for-hebrew-llms-335886.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #335886. Introducing the Open Leaderboard for Hebrew LLMs!
+        </a>
+        
+        <a href="introducing-the-open-arabic-llm-leaderboard-335882.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #335882. Introducing the Open Arabic LLM Leaderboard
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

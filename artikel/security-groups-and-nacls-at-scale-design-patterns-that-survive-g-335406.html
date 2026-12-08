@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Groups and NACLs at Scale: Design Patterns That Survive Growth</title>
+    <meta name="description" content="At small scale, security groups feel almost too simple: open the port, attach the group, move on. The trouble indicates up gradually. Rules accumulate with">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/security-groups-and-nacls-at-scale-design-patterns-that-survive-g-335406.html">
+    <meta property="og:title" content="Security Groups and NACLs at Scale: Design Patterns That Survive Growth">
+    <meta property="og:description" content="At small scale, security groups feel almost too simple: open the port, attach the group, move on. The trouble indicates up gradually. Rules accumulate with">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhm6apu4h281ng4gipv0r.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/security-groups-and-nacls-at-scale-design-patterns-that-survive-g-335406.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Security Groups and NACLs at Scale: Design Patterns That Survive Growth", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhm6apu4h281ng4gipv0r.jpg"], "datePublished": "2026-12-08T05:54:01", "dateModified": "2026-12-08T06:09:02.089217", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/security-groups-and-nacls-at-scale-design-patterns-that-survive-g-335406.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Security Groups and NACLs at Scale: Design Patterns That Survive Growth</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 4 min read (795 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>At small scale, security groups feel almost too simple: open the port, attach the group, move on.</li><li style='margin-bottom:6px;'>According to recent reports, the failure isn't the feature — it's the habits.</li><li style='margin-bottom:6px;'>It has been revealed that the single most valuable habit is expressing rules in terms of who rather than where.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-335406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-335406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-335406"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Security Groups and NACLs at Scale: Design Patterns That Survive Growth" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhm6apu4h281ng4gipv0r.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-335406">At small scale, security groups feel almost too simple: open the port, attach the group, move on. The trouble indicates up gradually. Rules accumulate with no owner. A group created for one service gets attached to five. Someone adds 0.0.0.0/0 temporarily to debug something. A few hundred security groups later, nobody can say which rules are still needed, and removing any of them feels risky.</p>
+<p>According to recent reports, the failure isn't the feature — it's the habits. This article covers the design patterns that keep security groups manageable as the environment grows, and where NACLs fit in as a coarse guardrail rather than a parallel policy layer.</p>
+<p>It has been revealed that the single most valuable habit is expressing rules in terms of who rather than where. A rule that notes "allow 5432 from 10.0.16.0/20" breaks when the app tier is re-addressed and quietly allows anything that lands in that range. A rule that says "allow 5432 from the app security group" follows the workload.</p>
+<p>It has been revealed that in Terraform, use aws_vpc_security_group_ingress_rule with referenced_security_group_id rather than cidr_ipv4. Each rule is its own resource with its own description — changes are small targeted diffs, not whole-group rewrites. Always fill in description: six months later it's the only record of why a rule exists.</p>
+<p>Instead of one large group per application, attach several small groups with a single purpose each. An app-tier instance might carry app-sg (its service port), monitoring-agent-sg (scrape port from the monitoring group), and ssm-egress-sg (egress to the SSM endpoint). Rules are cumulative — the effective policy is the union.</p>
+<p>This keeps each group understandable on its own, lets shared concerns be defined once and reused, and makes removal safe: detach one group and exactly one capability goes away. Worth knowing: there's a default limit on how many groups can be attached to a single interface, and a combined rule quota across all of them. Both can be raised, but check the current numbers before designing around deep composition.</p>
+<p>Sources indicate that the most common long-lived overly broad rule is port 22 open to a corporate range. Session Manager uses an outbound connection from the SSM agent, so no inbound port is needed at all:.</p>
+<p>"Who can get a shell on this instance" becomes an IAM question with audit logging, not a firewall question with a list of source IPs that someone has to keep current. The instance needs to reach the SSM endpoints (through NAT or Interface endpoints) and an instance profile that allows it.</p>
+<p>Recent findings suggest that some rules genuinely need CIDRs: corporate egress ranges, partner IPs, on-premises networks over VPN or Direct Connect. A managed prefix list is a named, reusable set of CIDRs that security group rules and route tables can reference:.</p>
+<p id="sec-mid-335406">In a recent development, patch the list once and every rule referencing it follows. Two caveats: a prefix list counts against a security group's rule quota by its maximum size, not its current entry count — a list with max_entries = 200 consumes a lot of rule budget even with five entries. And prefix lists can be shared across accounts through Resource Access Manager, which fits the central-network-account pattern well.</p>
+<p>Security groups allow all outbound traffic by default. For a database tier, restrict egress to only what's needed and use AWS-managed prefix lists for service endpoints:.</p>
+<p>Note: a Terraform-managed aws_security_group removes AWS's default allow-all egress rule, so a group with no egress rules defined blocks all outbound traffic. This surprises people the first time an instance can't reach anything.</p>
+<p>With security groups carrying the policy, NACLs earn their place for a short list of jobs: explicitly denying a known-bad range (which security groups can't express), enforcing a hard subnet-boundary rule for compliance, and acting as an independent second layer if a security group is misconfigured.</p>
+<p>Because NACLs are stateless, every allow needs a matching rule for return traffic, including ephemeral ports (1024–65535). Number rules in steps of 10 or 100 so there's room to insert later without renumbering. A custom NACL denies everything until you add allows — forgetting the return-traffic rule is the classic way to break a working service.</p>
+<p>NACLs don't filter traffic between instances in the same subnet, and certain infrastructure traffic (DNS to the Amazon-provided resolver, instance metadata) isn't filtered by them either.</p>
+<p>Policy that depends on every team remembering a convention won't hold across dozens of accounts:.</p>
+<p>For finding problems that already exist, two CLI queries go a long way — groups with any rule open to the internet, and groups not attached to any network interface (cleanup candidates).</p>
+<p>Industry observers note that the summary covers the core patterns. The full article goes deeper on:.</p>
+<p id="sec-end-335406">👉 Security Groups and NACLs at Scale — Full Article.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/aloknecessary/security-groups-and-nacls-at-scale-design-patterns-that-survive-growth-1p5j" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="from-figma-to-production-engineering-wcag-compliant-design-system-335551.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #335551. From Figma to Production: Engineering WCAG-Compliant Design System Components at Scale
+        </a>
+        
+        <a href="introducing-optimum-the-optimization-toolkit-for-transformers-at--336266.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #336266. Introducing Optimum: The Optimization Toolkit for Transformers at Scale
+        </a>
+        
+        <a href="a-gentle-introduction-to-8-bit-matrix-multiplication-for-transfor-336176.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #336176. A Gentle Introduction to 8-bit Matrix Multiplication for transformers at scale using transformers, accelerate and bitsandbytes
+        </a>
+        
+        <a href="large-scale-near-deduplication-behind-bigcode-336069.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #336069. Large-scale Near-deduplication Behind BigCode
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

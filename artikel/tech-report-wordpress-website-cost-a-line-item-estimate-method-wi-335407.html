@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: WordPress Website Cost: A Line-Item Estimate Method (with a Tiny Node Estimator)</title>
+    <meta name="description" content="&quot;How much will this WordPress site cost?&quot; is the first question every client asks, and &quot;it depends&quot; is the least useful answer you can give. A better answe">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-wordpress-website-cost-a-line-item-estimate-method-wi-335407.html">
+    <meta property="og:title" content="Tech Report: WordPress Website Cost: A Line-Item Estimate Method (with a Tiny Node Estimator)">
+    <meta property="og:description" content="&quot;How much will this WordPress site cost?&quot; is the first question every client asks, and &quot;it depends&quot; is the least useful answer you can give. A better answe">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fiykwx1n1t7ixeliy95og.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-wordpress-website-cost-a-line-item-estimate-method-wi-335407.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: WordPress Website Cost: A Line-Item Estimate Method (with a Tiny Node Estimator)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fiykwx1n1t7ixeliy95og.png"], "datePublished": "2026-12-08T05:52:54", "dateModified": "2026-12-08T06:09:02.164187", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-wordpress-website-cost-a-line-item-estimate-method-wi-335407.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: WordPress Website Cost: A Line-Item Estimate Method (with a Tiny Node Estimator)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 4 min read (701 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>"How much will this WordPress site cost?" is the first question every client asks, and "it depends" is the least useful answer you can give.</li><li style='margin-bottom:6px;'>This post walks through the method I use for WordPress website cost estimates and ends with a small JavaScript estimator you can adapt.</li><li style='margin-bottom:6px;'>Almost all of a WordPress build is people's time, so the core formula is boring on purpose:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-335407"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-335407"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-335407"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: WordPress Website Cost: A Line-Item Estimate Method (with a Tiny Node Estimator)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fiykwx1n1t7ixeliy95og.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-335407">"How much will this WordPress site cost?" is the first question every client asks, and "it depends" is the least useful answer you can give. A better answer is a line-item estimate: the work broken into tasks, hours against each task, and the yearly running costs listed separately. It takes ten minutes, it makes quotes comparable, and it stops the build budget and the running costs from blurring into one number.</p>
+<p>This post walks through the method I use for WordPress website cost estimates and ends with a small JavaScript estimator you can adapt.</p>
+<p>Almost all of a WordPress build is people's time, so the core formula is boring on purpose:.</p>
+<p>Sources indicate that the interesting part is getting the hours right. WordPress core is free (GPLv2 or later), so the software itself never appears in the estimate. What does appear is everything around it.</p>
+<p>According to recent reports, the single biggest driver of build hours is the number of unique page templates, not the number of pages. Ten service pages that share one layout are mostly content entry. Ten pages that each look different are ten design-and-build jobs.</p>
+<p>So before estimating, list the templates:.</p>
+<p>An eight-page small business site often comes down to four templates. That's the number to estimate against.</p>
+<p>Industry observers note that for a small business site built on a premium theme customised to the brand, this is a realistic task list. The hours are an illustration of the method, not a benchmark:.</p>
+<p>According to recent reports, at $50, $100 and $150 an hour, the same 96 hours come to $4,800, $9,600 and $14,400. That spread is the honest answer to "how much does a WordPress website cost": it depends mostly on whose hours they are.</p>
+<p>When the brief changes, these are the lines that grow, roughly in order of impact:.</p>
+<p id="sec-mid-335407">Running costs belong in their own section of the estimate, priced at renewal rates, not introductory ones. List prices I checked for a single site (30 November 2026, USD, before tax):.</p>
+<p>It has been revealed that two traps worth flagging to the client. Shared hosting intro prices renew much higher (SiteGround StartUp was $3.99 a month for the first prepaid year, renewing at $17.99). And plugin licences renew at their own prices: Gravity Forms Elite was $149 for the first year, renewing at $259. UK, Canadian and Australian clients will usually see VAT, GST or HST on top.</p>
+<p>Here's a dependency-free Node script that turns a JSON brief into a build estimate and a yearly running cost. It's deliberately simple: the point is that every number in the output can be traced back to a line in the input.</p>
+<p>And a brief for the example above:.</p>
+<p>The two-hours-a-month care figure is an assumption for a small brochure site; a store with many plugins needs more. Swap in your own task list, rates and licences. When the client changes the brief ("can we add a store?"), you add lines instead of re-guessing a total, and the conversation stays about scope rather than price.</p>
+<p>Sources indicate that whatever the numbers, a WordPress estimate should name: the number of templates and revision rounds; custom design or customised theme; every paid plugin with its renewal price and whose name the licence is in; who owns the domain and hosting account; who writes and enters content; how redirects are handled; and what happens after launch. Those lines prevent most of the disputes I've seen on WordPress projects.</p>
+<p>In a recent development, is WordPress free? The software is free under the GPL. Hosting, a domain, premium plugins and the build time are what cost money.</p>
+<p>Why do two WordPress quotes differ so much? Usually because they assume a different number of templates, custom design versus a theme, and different hourly rates. Ask both for a task list with hours.</p>
+<p>It has been revealed that should running costs be in the build quote? List them separately, at renewal prices, so the client sees the yearly cost of owning the site.</p>
+<p id="sec-end-335407">The full guide, with hosting blueprint comparisons, the tax notes for the UK, Canada and Australia and the questions to ask before hiring, is on the Dzimark site: https://dzimark.com/guides/wordpress-website-cost/.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/dzimark/wordpress-website-cost-a-line-item-estimate-method-with-a-tiny-node-estimator-19bn" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-the-true-cost-of-optimal-health-334621.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #334621. Tech Report: The True Cost of “Optimal” Health
+        </a>
+        
+        <a href="tech-report-infographic-the-cost-of-health-optimization-334617.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #334617. Tech Report: Infographic | The Cost of Health “Optimization”
+        </a>
+        
+        <a href="tech-report-kitchen-of-the-week-a-tiny-reclaimed-kitchen-designed-333630.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333630. Tech Report: Kitchen of the Week: A Tiny Reclaimed Kitchen, Designed in a Wink
+        </a>
+        
+        <a href="tech-report-i-accidentally-cut-into-my-houses-main-water-line-and-333420.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #333420. Tech Report: I Accidentally Cut Into My House’s Main Water Line and It Was a Disaster!
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
