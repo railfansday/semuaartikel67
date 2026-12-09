@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How CertiK Verifies a TPS Claim and What It Cannot Tell You</title>
+    <meta name="description" content="AI-assisted summary, reviewed by NullTX editors. When a blockchain protocol claims it can process 40 million transactions per second, verifying the underly">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/how-certik-verifies-a-tps-claim-and-what-it-cannot-tell-you-354250.html">
+    <meta property="og:title" content="How CertiK Verifies a TPS Claim and What It Cannot Tell You">
+    <meta property="og:description" content="AI-assisted summary, reviewed by NullTX editors. When a blockchain protocol claims it can process 40 million transactions per second, verifying the underly">
+    <meta property="og:image" content="https://cdn.nulltx.com/uploads/1792002663705-9yixktsom9j.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/how-certik-verifies-a-tps-claim-and-what-it-cannot-tell-you-354250.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How CertiK Verifies a TPS Claim and What It Cannot Tell You", "image": ["https://cdn.nulltx.com/uploads/1792002663705-9yixktsom9j.jpg"], "datePublished": "2026-10-14T18:35:59.322Z", "dateModified": "2026-12-09T19:54:15.779264", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/how-certik-verifies-a-tps-claim-and-what-it-cannot-tell-you-354250.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How CertiK Verifies a TPS Claim and What It Cannot Tell You</h1>
+        <div class="meta-line">🌐 Source: <strong>Nulltx</strong> &bull; 📅 14 Oct 2026 &bull; ⏱️ 5 min read (997 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When a blockchain protocol claims it can process 40 million transactions per second, verifying the underlying arithmetic becomes essential.</li><li style='margin-bottom:6px;'>Sui's October 7 announcement presented that figure on a Basecamp stage in Singapore, and CertiK's subsequent audit report placed a precise, verified figure alongside it.</li><li style='margin-bottom:6px;'>This guide outlines how a security verifier like CertiK evaluates throughput results, using its TON benchmark audit as a foundational template and Sui's tunnel performance test as a real-world implementation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-354250"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-354250"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-354250"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="How CertiK Verifies a TPS Claim and What It Cannot Tell You" loading="lazy" src="https://cdn.nulltx.com/uploads/1792002663705-9yixktsom9j.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-354250">AI-assisted summary, reviewed by NullTX editors.</p>
+<p>When a blockchain protocol claims it can process 40 million transactions per second, verifying the underlying arithmetic becomes essential.</p>
+<p>Sui's October 7 announcement presented that figure on a Basecamp stage in Singapore, and CertiK's subsequent audit report placed a precise, verified figure alongside it. Comparing the initial marketing announcement with the final verification report reveals how independent auditors evaluate extreme throughput benchmarks.</p>
+<p>This guide outlines how a security verifier like CertiK evaluates throughput results, using its TON benchmark audit as a foundational template and Sui's tunnel performance test as a real-world implementation.</p>
+<p>Throughput figures can easily be inflated under controlled conditions. A development team might select a simplified workload, calculate transactions using generous parameters, or present a single peak burst as standard network behavior. While these practices are common in marketing, unverified TPS figures remain speculative until an independent party recomputes the raw ledger metrics.</p>
+<p>Sui's initial announcement reported 40,614,180 TPS using its off-chain tunnel architecture at Sui Basecamp. The team also noted that CertiK would audit execution journals and publish formal findings. With CertiK's verification report now public, we can examine how third-party technical verification works in practice.</p>
+<p>Verification begins by defining what constitutes a single transaction, as this definition determines the final throughput total. In the Sui evaluation, CertiK counted a transaction only if it proved valid under protocol rules, contained every required authorization proof, and appeared exactly once within the canonical execution journal.</p>
+<p>In a recent development, furthermore, the audit restricted valid counts strictly to transactions committed inside the active test window. This approach filters out duplicate entries, unassigned user actions, and pre-test setup data. Consequently, if a throughput claim fails to define its underlying transaction unit, the figure carries little practical value.</p>
+<p>Sources indicate that certiK's TON write-up begins by documenting environmental parameters. The auditors verified the testnet infrastructure, which comprised 256 active nodes, specific software versions, and defined validator sets. Because performance on a test network does not guarantee identical results on mainnet, auditors must specify exact deployment parameters.</p>
+<p>In a recent development, similarly, the Sui evaluation documented its operational setup. The benchmark ran on mainnet on October 7 across 10 distinct test runs covering five workload types consisting of simple payments, flash loans, blackjack, tic-tac-toe, and battleship games. The report also noted that workloads launched at staggered intervals, with all 7,680 tunnels operating concurrently for a duration of 148.545 seconds.</p>
+<p>In a recent development, matching deployed execution code to public repositories provides critical assurance during performance testing. In the TON audit, CertiK confirmed that stress-test smart contracts deployed on-chain matched the source code published by the foundation. The testing also utilized contracts with complex execution logic rather than basic balance transfers.</p>
+<p>It has been revealed that without this step, a project could benchmark stripped-down programs and present them as full-featured application performance. Verifying deployed bytecode against open-source repositories prevents this discrepancy. In Sui's benchmark, application complexity remained central, with simple payments accounting for approximately 78.98% of total recorded transactions.</p>
+<p>Industry observers note that during the TON evaluation, CertiK collected transaction counts across one-minute intervals over a 25-minute period to derive overall TPS metrics. The peak minute recorded 6,806,474 total transactions, which translated to an audited rate of 104,715 TPS.</p>
+<p id="sec-mid-354250">Industry observers note that that result proved lower than dividing the total count by 60 seconds. The variance occurred because the network counter updated in five-second increments, prompting CertiK to measure the window as 65 seconds. Accounting for exact interval bounds produced a conservative, defensible figure.</p>
+<p>For Sui, auditors utilized finer measurement increments. CertiK evaluated full UTC-aligned one-second intervals while discarding incomplete edge seconds. The peak throughput reached 40,682,328 transactions during the second starting at 08:46:17 UTC. Meanwhile, the sustained throughput reached a 60-second rolling average of 40,339,143.65 TPS, representing 2,420,348,619 total transactions. To measure concurrent tunnels, CertiK aggregated qualifying counts and divided by the shared duration rather than summing individual tunnel rates.</p>
+<p>Sources indicate that A thorough audit verifies that independent execution logs reconcile completely. CertiK confirmed that all 7,680 tunnel instances achieved VERIFIED status, with 15,241,348,297 in-window off-chain transactions matching full-history admission records exactly. Each tunnel's logged count aligned with its on-chain declaration, and opening checkpoints matched closing parameters.</p>
+<p>The underlying settlement architecture remains visible through these records. The benchmark tunnels opened and closed using 960 shared opening transactions and 960 shared closing transactions. As a result, 1,920 on-chain base layer transactions anchored more than 15.2 billion off-chain executions.</p>
+<p>Sui's initial announcement reported 40,614,180 TPS, whereas CertiK's audited peak reached 40,682,328 TPS. This 68,000 transaction difference represents a minor 0.17% variance. Such a margin reflects the difference between real-time telemetry estimates and strict post-hoc recomputation.</p>
+<p>Industry observers note that in addition, the initial announcement stated that formal verification was ongoing. CertiK's final report subsequently provided the missing audit metrics, establishing verified peak rates, sustained averages, total transaction volumes, and explicit calculation methodologies.</p>
+<p>Sources indicate that despite these figures, understanding the boundaries of the audit methodology remains crucial. CertiK explicitly noted that tunnel TPS measures off-chain state transitions rather than Sui's base-layer on-chain execution capacity. Consequently, dividing off-chain counts by base-layer settlement times does not represent native on-chain throughput.</p>
+<p>Furthermore, several technical scope limitations apply:.</p>
+<p>In a recent development, similar scope boundaries applied to TON's prior audit, which was evaluated on testnet infrastructure using a single-minute peak window. Independent throughput audits confirm performance within defined test parameters rather than guaranteeing general network capacity.</p>
+<p>Recent findings suggest that evaluating independent audit reports requires examining both verified metrics and stated scope boundaries. Sui's tunnel benchmark demonstrates significant off-chain execution capacity under controlled test conditions, provided the results are interpreted within their proper architectural context.</p>
+<p>Sources indicate that disclosure: This is not trading or investment advice. Always do your research before buying any cryptocurrency or investing in any services. Follow us on X @nulltxnews.</p>
+<p>One email a week unpacking one crypto or AI mechanism with the math shown.</p>
+<p id="sec-end-354250">More explainers and analysis from NullTX.</p>
+<p style="margin-top: 25px;">
+<a href="https://nulltx.com/how-certik-verifies-a-tps-claim-and-what-it-cannot-tell-you" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="10-signs-you-might-not-really-be-in-love-how-to-tell-the-differen-358159.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #358159. 10 Signs You Might Not Really Be in Love: How to Tell the Difference
+        </a>
+        
+        <a href="free-spacex-shares-go-to-active-trump-accounts-claim-your-childs--357582.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #357582. Free SpaceX Shares Go to Active Trump Accounts – Claim Your Child’s in the App
+        </a>
+        
+        <a href="what-they-dont-tell-you-about-paternity-leave-357243.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #357243. What They Don’t Tell You About Paternity Leave
+        </a>
+        
+        <a href="what-28-years-later-can-tell-us-about-men-today-357188.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #357188. What 28 Years Later Can Tell Us About Men Today
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

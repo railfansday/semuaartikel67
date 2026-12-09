@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Let a classifier pick your LLM: model routing with Microsoft Decision-1</title>
+    <meta name="description" content="Be honest: how often do you switch models in a chat UI? Most people don't. They pick a default once and stick with it for everything. That default is wrong">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/let-a-classifier-pick-your-llm-model-routing-with-microsoft-decis-358791.html">
+    <meta property="og:title" content="Let a classifier pick your LLM: model routing with Microsoft Decision-1">
+    <meta property="og:description" content="Be honest: how often do you switch models in a chat UI? Most people don't. They pick a default once and stick with it for everything. That default is wrong">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagesexpecho.blob.core.windows.net%2Fblog%2Fllm-modelrouter-cover.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/let-a-classifier-pick-your-llm-model-routing-with-microsoft-decis-358791.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Let a classifier pick your LLM: model routing with Microsoft Decision-1", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagesexpecho.blob.core.windows.net%2Fblog%2Fllm-modelrouter-cover.png"], "datePublished": "2026-12-09T19:44:14", "dateModified": "2026-12-09T19:58:14.764428", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/let-a-classifier-pick-your-llm-model-routing-with-microsoft-decis-358791.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Let a classifier pick your LLM: model routing with Microsoft Decision-1</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 6 min read (1181 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Be honest: how often do you switch models in a chat UI?</li><li style='margin-bottom:6px;'>That default is wrong most of the time, in one direction or the other:.</li><li style='margin-bottom:6px;'>Recent findings suggest that the same problem indicates up in a second form: agents you build into products.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-358791"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-358791"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-358791"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Let a classifier pick your LLM: model routing with Microsoft Decision-1" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fimagesexpecho.blob.core.windows.net%2Fblog%2Fllm-modelrouter-cover.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-358791">Be honest: how often do you switch models in a chat UI? Most people don't. They pick a default once and stick with it for everything.</p>
+<p>That default is wrong most of the time, in one direction or the other:.</p>
+<p>Recent findings suggest that the same problem indicates up in a second form: agents you build into products. Most of those don't offer a model picker at all. Someone picked one model at build time, and every user and every request gets it, whether it's a trivial lookup or a hard multi-step task. Nobody can switch, so the wrong-fit problem is permanent.</p>
+<p>Sources indicate that the fix isn't asking people to switch more. They won't, and in many products they can't. It's taking the decision away from them, quietly, in the background, per message. And since this is a "which option fits best?" question, it's really a classification problem, not a generation problem. Asking an LLM which LLM to use works, but it's the slow, expensive way. You don't need prose. You need a probability per option.</p>
+<p>This post is about how I built exactly that in Agent42, and agentic system I am working on (.NET, Orleans, Microsoft Agent Framework). It uses Microsoft Decision-1, a small Foundry model that returns probabilities instead of text, and a few rules around it that matter more than the model does.</p>
+<p>Sources indicate that spoiler: the classifier call is the easy part. The real work is making sure a wrong guess can't break anything.</p>
+<p>It has been revealed that microsoft Decision-1 is a small classification model hosted in Azure AI Foundry. You give it:.</p>
+<p>Sources indicate that it answers with a probability per option. No tokens generated, no chain of thought. In my spike it came back in ~0.24 s p50 / 0.28 s p95 with four options. That latency is what makes per-message routing viable: it sits in front of every turn, so it has to be nearly free.</p>
+<p>and the answer is the part we care about:.</p>
+<p>Here's the whole turn, end to end:.</p>
+<p>According to recent reports, the rule I held myself to: the classifier is advice, the filter is the check. The model never gets to propose something the turn can't run on.</p>
+<p>Before the classifier sees anything, ineligible models are removed. If the turn has an image attached, only vision models survive. If tools are on, only tool-capable models survive. A model that can't do the job isn't "unlikely", it's not an option.</p>
+<p>This is the single best decision in the design. It means a misbehaving, misled, or just-wrong classifier can cost you quality, but never correctness. A model with no vision support will never receive your screenshot, no matter what the probabilities say. It also means that with one candidate left, there's no network call at all.</p>
+<p>In a recent development, A classifier is only as good as the option text. Mine resolves in layers, each a fallback for the one above:.</p>
+<p>Layer 3 alone is enough to work. Layer 1 is where you get real gains: telling the router "use this one for SQL and data questions" is worth more than any threshold tuning.</p>
+<p>The call has a 4-second ceiling, no retries (a retry would double the delay of a turn that is waiting on it), and one non-negotiable property:.</p>
+<p>A router failure never fails the turn.</p>
+<p>Timeout, non-2xx, malformed JSON, an unknown key: every one of them logs a warning and returns null, and null means "keep the current model".</p>
+<p id="sec-mid-358791">It has been revealed that optimisation components should degrade to "do nothing", not "do something wrong". If Foundry has a bad afternoon, Auto quietly turns into "the model you were already on".</p>
+<p>It has been revealed that the simplest approach is to take the highest-probability model on every turn. It has two problems:.</p>
+<p>So switching has to earn it. The winner must clear an absolute bar and beat the current model by a margin:.</p>
+<p>Concretely, with the current model at m1:.</p>
+<p>And note the last line of the snippet: when the current model can't run the turn (you just pasted an image and it's text-only), stickiness is moot, so the best eligible model wins with no margin required. Correctness beats comfort.</p>
+<p>Here's the same logic as a state picture:.</p>
+<p>According to recent reports, auto is supposed to remove manual picking, and "draw a cat" under a text-only router gets you a text reply about cats. So image generators join the candidate list. But a picture is not a chat turn: if you switched the conversation to the image model, your next "thanks!" would hit the image endpoint.</p>
+<p>So an image win is a one-off turn: that turn runs on the image model, and the conversation's own model is untouched.</p>
+<p>Because a wrong picture costs money and a wrong chat reply doesn't, the bar is higher, and asymmetric:.</p>
+<p>Recent findings suggest that two more guardrails: an image model is never chosen when no chat model could run the turn at all (no picture without a fallback), and the classifier instructions say to pick an image generator only when the user asks to create, draw, generate or edit. Describing or reading a picture is a vision chat model's job.</p>
+<p>Make the privacy story explicit. Routing sends the last user message to a classifier, and then sends the whole conversation to a provider the user didn't pick for that chat. I recorded it as an extension of my egress decision record, because "which provider sees my conversation" is exactly the thing users assume they control.</p>
+<p>It has been revealed that show your work. The UI highlights which model an Auto turn actually ran on. A silent router is a debugging nightmare: "why is this answer so shallow?" should have a visible answer.</p>
+<p>The router's cost is real but small, and it's not in your usage dashboard. The call isn't a chat completion, so it won't appear in token accounting built around chat spans. I tag the input tokens on the tracing span instead. At roughly $0.04 per million input tokens it's cheap, but "cheap and invisible" is how surprises happen, so make it observable.</p>
+<p>In a recent development, test the rules, not the model. The classifier is an interface (IDecisionClient) returning a probability dictionary, so every row of the table above is a unit test with a fake. The sticky rule, the filter and the failure paths are plain deterministic code; only the probabilities come from a model.</p>
+<p>A single default is a compromise you pay for on every message. Routing turns that into a per-message choice:.</p>
+<p>Recent findings suggest that the user doesn't have to know any of this exists. They keep typing, and the model that answers is just a better fit more often, at lower average cost. Auto can even be the account-wide default, so a latest chat starts there without anyone choosing it.</p>
+<p>The pattern generalises well beyond picking chat models:.</p>
+<p id="sec-end-358791">If you're building something similar, I'd love to hear what you route on, and what thresholds ended up working for you.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/expecho/let-a-classifier-pick-your-llm-model-routing-with-microsoft-decision-1-l85" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="microsoft-calls-for-ai-safety-law-that-would-let-the-government-h-354101.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #354101. Microsoft calls for AI safety law that would let the government halt dangerous model releases
+        </a>
+        
+        <a href="hugging-face-collaborates-with-microsoft-to-launch-hugging-face-m-359498.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #359498. Hugging Face Collaborates with Microsoft to launch Hugging Face Model Catalog on Azure
+        </a>
+        
+        <a href="the-internet-needs-latest-locks-dont-let-nsa-pick-them-351917.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #351917. The internet needs latest locks. Don't let NSA pick them
+        </a>
+        
+        <a href="breaking-model-routing-is-simple-until-it-isnt-347434.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347434. Breaking: Model Routing Is Simple. Until It Isn’t.
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
