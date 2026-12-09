@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life in the fastlanes (2024)</title>
+    <meta name="description" content="It has been revealed that vortex is our open-source Rust library for compressed Arrow. If you want to have compressed Arrow arrays on-disk, in-memory, or o">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/life-in-the-fastlanes-2024-347387.html">
+    <meta property="og:title" content="Life in the fastlanes (2024)">
+    <meta property="og:description" content="It has been revealed that vortex is our open-source Rust library for compressed Arrow. If you want to have compressed Arrow arrays on-disk, in-memory, or o">
+    <meta property="og:image" content="https://spiraldb.com/blog/life-in-the-fastlanes/opengraph-image-d09wn6?02662a7c34412feb">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/life-in-the-fastlanes-2024-347387.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Life in the fastlanes (2024)", "image": ["https://spiraldb.com/blog/life-in-the-fastlanes/opengraph-image-d09wn6?02662a7c34412feb"], "datePublished": "2024-06-19T00:00:00.000Z", "dateModified": "2026-12-09T03:17:06.294466", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/life-in-the-fastlanes-2024-347387.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Life in the fastlanes (2024)</h1>
+        <div class="meta-line">🌐 Source: <strong>Spiraldb</strong> &bull; 📅 19 Jun 2024 &bull; ⏱️ 7 min read (1486 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that vortex is our
+open-source Rust library for compressed Arrow.</li><li style='margin-bottom:6px;'>Recent findings suggest that of course, a compressed Arrow library wouldn’t be much good without a set of
+compression codecs.</li><li style='margin-bottom:6px;'>Be sure to check out and star our
+Rust port of FastLanes
+🦀 on GitHub.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-347387"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-347387"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-347387"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Life in the fastlanes (2024)" loading="lazy" src="https://spiraldb.com/blog/life-in-the-fastlanes/opengraph-image-d09wn6?02662a7c34412feb" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-347387">It has been revealed that vortex is our
+open-source Rust library for compressed Arrow. If you want to have compressed
+Arrow arrays on-disk, in-memory, or over-the-wire, Vortex is designed to help
+out.</p>
+<p>Recent findings suggest that of course, a compressed Arrow library wouldn’t be much good without a set of
+compression codecs. While Vortex codecs are fully extensible, we ship a handful
+of state-of-the-art codecs out of the box, including the namesake of this post:
+FastLanes.</p>
+<p>Be sure to check out and star our
+Rust port of FastLanes
+🦀 on GitHub.</p>
+<p>The FastLanes paper was published in May 2023 by
+Azim Afroozeh
+and
+Peter Boncz
+from the CWI in Amsterdam.</p>
+<p>According to recent reports, 🎓 Azim Afroozeh and Peter Boncz. 2023. The FastLanes Compression
+Layout: Decoding &gt; 100 Billion Integers per Second with Scalar Code. Proc. VLDB Endow. 16, 9 (May 2023),
+2132–2144. https://doi.org/10.14778/3598581.3598587.</p>
+<p>Breaking down the title of the paper, we have two statements:.</p>
+<p>Decoding &gt;100 billion integers per second….</p>
+<p>To put the first statement into context, on a regular MacBook CPU running at
+~3.5GHz, that would equate to ~28.5 integers per CPU cycle. This is of
+course just napkin math, not a benchmarking result, so take it with a hefty
+pinch of salt. But for those even somewhat familiar with how a CPU works, that’s
+a really quite astounding number.</p>
+<p>The second point is perhaps more interesting. Scalar code, in this case, means
+there is no use of any architecture-specific compiler intrinsics as would
+typically be required to make effective use of SIMD (single instruction,
+multiple data) instructions.</p>
+<p>FastLanes therefore provides a way to write incredibly high-performance
+compression codecs in a fully portable way.</p>
+<p>According to recent reports, there’s no messing around with
+intrinsics,
+and no use of SIMD abstractions like Rust’s
+std::simd
+or C++’s Highway. Instead relying entirely on LLVM’s ability to auto-vectorize certain loops.</p>
+<p>Our exploration of FastLanes will be split into two parts:.</p>
+<p>This first post looks at the main building block of FastLanes: auto-vectorized
+bit-packing.</p>
+<p>The second post will then look at the FastLanes unified transpose ordering. A
+clever shuffling of array elements that enables SIMD parallelism for encodings
+that appear to be very serial, such as delta and run-length.</p>
+<p>Let’s start with a general refresher on bit-packing.</p>
+<p>In the fast-paced, high-stakes world of compression, the real game is all about
+unsigned integers. If we can convert our data into low-valued positive integers,
+we’re doing pretty well. That’s because bit-packing is incredibly simple and
+incredibly effective.</p>
+<p>👀 We’ll see just how important this idea is in a future post on compressing
+floating point data with ALP.</p>
+<p>Industry observers note that suppose we have a small unsigned 32-bit integer, say, 17. The (big-endian) bits
+in memory look like this:.</p>
+<p>It is immediately obvious in binary form that there’s a lot of unused bits. We
+only really care about the final 5-bits worth of information.</p>
+<p>So when we talk about bit-packing u32 into u5, we mean taking a sequence of
+32-bit integers and squeezing them into adjacent runs of 5 bits.</p>
+<p>If we ever find ourselves with signed negative signed integers, we can easily
+get rid of the sign bit by applying either frame-of-reference encoding (adding
+an offset to shift all numbers positive), or zig-zag encoding (rotating all the
+bits left by one so the sign bit moves to the last position).</p>
+<p>In a recent development, not all loops can be auto-vectorized to use SIMD. Instead of asking the general
+and very complex question of which ones can be, we’re going to look at the
+single case of loop vectorization that’s relevant to FastLanes.</p>
+<p>In this case, vectorization occurs when each iteration of the loop applies the
+same set of instructions to the same relative offsets of the input and output
+arrays.</p>
+<p>The following example shows each iteration of the loop executing two loads, an
+addition, and a store operation.</p>
+<p>Supposing our CPU supports these three operations over 4-lane u32 SIMD registers
+(u32x4), then we can unroll our loop 4 times. Note that the compiler may have to
+add an instance of the un-vectorized loop to handle the tail when N isn’t known
+to be a multiple of 4).</p>
+<p>We can then see how LLVM is able to vectorize this loop to operate over 4
+elements concurrently.</p>
+<p>If our CPU instead only supported u32x2 SIMD registers, the loop vectorizer
+would unroll it only twice.</p>
+<p>The tricky thing with bit-packing, and the problem that FastLanes addresses, is
+how to layout the packed bits such that the same compressed array data can be
+read on both of these CPUs, whether they are running with 2 lanes, 4 lanes, or
+even up to 32 lanes.</p>
+<p id="sec-mid-347387">FastLanes implements all of its codecs over individual vectors of 1024 elements.</p>
+<p>Industry observers note that we're going to walk through the FastLanes scalar implementation of bit-packing
+u8 into u3 in semi-pseudo Rust. We therefore define our unpacked width T = 8,
+and our packed width W = 3.</p>
+<p>Note that for the sake of simplicity and alignment, our packed array also has
+type u8 even though it contains contiguous 3-bit integers. The output array
+will therefore have length W * 1024 / T = 384.</p>
+<p>This gives us our function signature.</p>
+<p>Sources indicate that the FastLanes paper defines a virtual 1024-bit SIMD register called MM1024. “MM”
+is a nod to the naming convention of Intel SIMD registers, and we say “virtual”
+because the widest SIMD register today has only 512 bits.</p>
+<p>Conceptually, FastLanes uses these MM1024 registers to process batches of 1024
+elements, 1024 bits at a time.</p>
+<p>According to recent reports, if we write our code to support these 1024-bit registers, then it necessarily
+supports all smaller SIMD widths too. The compiler can simply swap a single
+MM1024 add instruction for 2x512-bit instructions, 4x256-bit instructions, and
+so on.</p>
+<p>Recent findings suggest that armed with our newfound knowledge of loop vectorization and a magic 1024-bit
+SIMD register, we can write ourselves an outer-loop such that–were we to compile
+for our uber-modern magic CPU–it would vectorize to use MM1024 registers. Sadly,
+such a CPU doesn’t yet exist.</p>
+<p>This means we want an outer-loop of 1024-bits / T = 128 virtual SIMD lanes.</p>
+<p>For example, if our CPU only supports 256-bit SIMD, then LLVM will vectorize our
+loop to run over the maximum possible 256-bits / T = 32 lanes at a time.</p>
+<p>Industry observers note that with our loop iterating over 1024-bits / T = 128 lanes, it’s helpful to
+visualize what this means for our input array. We first imagine rearranging our
+vector into T rows of 128 lanes (columns) each.</p>
+<p>Within each lane, we step forward 128 elements at a time over T rows in order
+to pack T  T** bits into **T  W bits. Our output array can be laid out
+analogously, and is also accessed in increments of 128.</p>
+<p>It has been revealed that each input element must then be masked and shifted into the correct position in
+the output array. The first integer packs into bits 0-3, and the second into
+3-6. The third is where things get fiddly, we need to store 2 bit in the
+remainder of the first output byte, and carry 1 bit over the next output byte.</p>
+<p>We can now write a body for our outer loop that takes each element of the input
+lane, applies a 3-bit mask, shifts the masked bits into position, accumulates
+them into a tmp variable, and then writes to one of W packed output
+elements.</p>
+<p>Full Rust implementation of the u8 -&gt; u3 bit-packing kernel.</p>
+<p>All that’s left is to verify that the code does indeed compile to what we expect
+using the
+cargo-show-asm
+tool.</p>
+<p>Extract of the generated ASM with ARM NEON.</p>
+<p>On an M2 MacBook, the ARM suffix “.16b” indicates that we’re operating with a
+u8x16 SIMD register, as we’d expect with ARM’s 128-bit NEON instruction set.</p>
+<p>Partly as an exercise to better understand FastLanes, and partly to avoid using
+FFI, we wrote a
+Rust port of FastLanes
+🦀.</p>
+<p>While the original FastLanes consists of several thousand lines of generated
+code, the Rust implementation makes extensive use of macros to compute the mask
+and shift of each element at compile-time.</p>
+<p>Recent findings suggest that the FastLanes Rust implementation of the above kernel, admittedly with most of
+the logic hidden inside the pack! macro, looks like this:.</p>
+<p>The bit-packing kernel from FastLanes Rust.</p>
+<p>This structure makes it trivial to implement additional compression codecs, like
+frame-of-reference and delta.</p>
+<p>↔️ We explore how the FastLanes unified transpose order enables vectorization
+of delta encoding.</p>
+<p>🏎️ We learn how to implement our own FastLanes-accelerated compression codecs.</p>
+<p>🌶️ We look at why FastLanes Rust is NOT binary compatible with the original
+FastLanes.</p>
+<p>Train on everything you record.</p>
+<p id="sec-end-347387">Sources indicate that spiral keeps video, sensor streams, agent traces, spatial data, and rows in one system. Analytics, search, and training read them straight from object storage.</p>
+<p style="margin-top: 25px;">
+<a href="https://spiraldb.com/blog/life-in-the-fastlanes" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-hp-omnibook-5-review-vibrant-14-inch-oled-display-a-347772.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347772. Latest Update: HP OmniBook 5 review: Vibrant 14-inch OLED display and 19+ hours of battery life in a 2.6-pound package
+        </a>
+        
+        <a href="nvidia-brings-agents-to-life-with-dgx-spark-and-reachy-mini-347591.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347591. NVIDIA brings agents to life with DGX Spark and Reachy Mini
+        </a>
+        
+        <a href="breaking-top-9-free-ai-tools-that-make-your-life-easier-347097.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347097. Breaking: Top 9 Free AI Tools That Make Your Life Easier
+        </a>
+        
+        <a href="top-10-ai-tools-in-2023-that-will-make-your-life-easier-347022.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347022. Top 10 AI Tools in 2023 That Will Make Your Life Easier
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

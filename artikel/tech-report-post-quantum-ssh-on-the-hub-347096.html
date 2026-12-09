@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Post-quantum SSH on the Hub</title>
+    <meta name="description" content="On Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each l">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-post-quantum-ssh-on-the-hub-347096.html">
+    <meta property="og:title" content="Tech Report: Post-quantum SSH on the Hub">
+    <meta property="og:description" content="On Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each l">
+    <meta property="og:image" content="https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-post-quantum-ssh-on-the-hub-347096.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Post-quantum SSH on the Hub", "image": ["https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png"], "datePublished": "2026-12-08T00:00:00", "dateModified": "2026-12-09T03:16:52.871288", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-post-quantum-ssh-on-the-hub-347096.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Post-quantum SSH on the Hub</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugging Face</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 5 min read (987 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>On Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs).</li><li style='margin-bottom:6px;'>You are affected if you connect to the Hub over SSH, on your machine or in CI:.</li><li style='margin-bottom:6px;'>RSA keys of any size keep working: every OpenSSH client since 7.2 (2016) signs them with SHA-2 (rsa-sha2-256 or rsa-sha2-512).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-347096"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-347096"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-347096"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Post-quantum SSH on the Hub" loading="lazy" src="https://huggingface.co/blog/assets/ssh-post-quantum/thumbnail.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-347096">On Wednesday, December 9, 2026 at 09:00 UTC, we will rotate the SSH host keys of hf.co (Git over SSH), ssh.hf.space (Spaces) and ssh.hf.jobs (Jobs). Each latest set includes a post-quantum host key. You can optionally use post-quantum SSH keys on your account.</p>
+<p>You are affected if you connect to the Hub over SSH, on your machine or in CI:.</p>
+<p>Tokens and HTTPS access are not affected.</p>
+<p>On December 9, 2026 at 09:00 UTC:.</p>
+<p>RSA keys of any size keep working: every OpenSSH client since 7.2 (2016) signs them with SHA-2 (rsa-sha2-256 or rsa-sha2-512). Only older clients, or libraries that always sign with SHA-1, are affected.</p>
+<p>Your Ed25519, ECDSA and RSA keys keep working.</p>
+<p>After the rotation, your next git pull or git push over SSH, or your next SSH connection to a Space or a Job, will stop with:.</p>
+<p>Install the official keys first, then connect with strict checking:.</p>
+<p>If you use another known_hosts file, add -f  to ssh-keygen -R. If you connect through an alias in ~/.ssh/config, or on a custom port, use the name that is in your known_hosts file.</p>
+<p>Industry observers note that if you prefer to accept the key when SSH asks, compare the key type and the full SHA256 fingerprint with the list below. If anything does not match, stop, and contact us at security@huggingface.co.</p>
+<p>If you pin our host keys in CI, in a Docker image or in a deploy script:.</p>
+<p>According to recent reports, during the cutover, which takes a few minutes, a connection can still reach a server with the old keys. With both sets in your file, it works either way.</p>
+<p>Keep StrictHostKeyChecking=yes in CI, and make sure the pins are in the known_hosts file that your Git process reads. Do not use ssh-keyscan to fill it: its output is not authenticated.</p>
+<p>Our servers do not support OpenSSH's UpdateHostKeys extension, so clients do not pick up the fresh keys on their own.</p>
+<p>Replace it with an Ed25519 key (ssh-keygen -t ed25519) and add it to your account.</p>
+<p>From December 9, 2026 at 09:00 UTC, our servers will present these keys.</p>
+<p>Until then, they present the current keys:.</p>
+<p>To check the fingerprints of the entries in your known_hosts file:.</p>
+<p>Industry observers note that the ssh-rsa in the hf.co lines is the type of the public key, not the SHA-1 signature algorithm. Clients older than OpenSSH 10.6 ignore the ssh-mldsa44-ed25519 lines.</p>
+<p id="sec-mid-347096">In a recent development, until recently, the case for post-quantum cryptography (also called post-AI cryptography by some) was about the future: a large enough quantum computer could one day break the elliptic curves SSH relies on, and traffic recorded today could be decrypted then ("store now, decrypt later"). Most estimates put such a computer in the 2030s.</p>
+<p>It has been revealed that that timeline is no longer the only reason to move. On December 5, Anthropic and OpenAI announced that their researchers had found weaknesses in some of the cryptography the internet uses today, and that NIST's post-quantum standards "rely on different math principles that do not share the same weaknesses." Both companies are bringing their own migrations forward to the first half of 2027.</p>
+<p>For SSH, this means two things:.</p>
+<p>We are rotating all the host keys of hf.co, ssh.hf.space and ssh.hf.jobs at once, post-quantum keys included, so that you update your known_hosts only once.</p>
+<p>You should see kex: algorithm: mlkem768x25519-sha256. The -S none option forces a upcoming connection, in case you reuse one with ControlMaster.</p>
+<p>Industry observers note that you need OpenSSH 10.6 or later (check with ssh -V). Generate a key:.</p>
+<p>Add the content of ~/.ssh/id_mldsa44_ed25519.pub in your SSH key settings. Then test it, with only this key:.</p>
+<p>Check that the output contains a Server accepts key: line with the path of this key, and that the greeting shows your username. The same key also works for ssh.hf.space and ssh.hf.jobs.</p>
+<p>Industry observers note that do I need to generate a newly introduced SSH key? No. The rotation only concerns the keys of our server. You need a new key only if you still use DSA.</p>
+<p>Industry observers note that do I have to use a post-quantum key? No, it is optional. Your traffic is protected against recorded-traffic attacks as soon as your client negotiates the post-quantum key exchange, whatever key type you use.</p>
+<p>I see "REMOTE HOST IDENTIFICATION HAS CHANGED". Is it an attack? Before December 9 at 09:00 UTC, treat it as one: do not connect. After that, install the new keys as shown above. If a fingerprint does not match, contact security@huggingface.co.</p>
+<p>Does this affect HTTPS or tokens? No. Only SSH is affected.</p>
+<p>If you see a fingerprint that does not match this post, contact us at security@huggingface.co. For setup questions, open a thread on the forum. Thanks for helping us keep the Hub secure!</p>
+<p>According to recent reports, on the OpenSSH 10.2p1 (Ubuntu) build we tested, ssh -Q key | grep -Fx ssh-mldsa44-ed25519 printed nothing. With the current hf.co pin and the eight lines from this post in one file, ssh accepted the current Ed25519 pin, while ssh-keygen -R and ssh-keygen -H refused to edit the file. Here is the -R result.</p>
+<p>It exits 1 and the file is unchanged, even though it lists the lines it found. Two consequences:.</p>
+<p>Industry observers note that if your client does not support ssh-mldsa44-ed25519, leave those lines out when you add the keys. In the post's step, replace cat &gt;&gt; ~/.ssh/known_hosts &lt;&lt;'EOF' with:.</p>
+<p>The rest of the step stays the same.</p>
+<p>Recent findings suggest that if those three lines are already in your file, delete just those lines with an editor and keep the other pins. Once we removed those lines from our test file, ssh-keygen -R could edit it again.</p>
+<p id="sec-end-347096">Sources indicate that we ran this on OpenSSH 10.2p1 (Ubuntu) only. The same refusal logic is in the OpenSSH 9.2 and 9.6 source, but we did not run those versions.</p>
+<p style="margin-top: 25px;">
+<a href="https://huggingface.co/blog/ssh-post-quantum" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="docker-and-the-move-to-post-quantum-cryptography-347433.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347433. Docker and the move to post-quantum cryptography
+        </a>
+        
+        <a href="tech-report-turning-database-grading-into-rl-rewards-post-trainin-347269.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347269. Tech Report: Turning Database Grading into RL Rewards: Post-Training Agents with ThinkingBox
+        </a>
+        
+        <a href="industry-news-a-001-graphics-card-test-of-post-quantum-cryptograp-347129.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #347129. Industry News: A $0.01 Graphics-Card Test of Post-Quantum Cryptography on Nosana
+        </a>
+        
+        <a href="industry-news-is-post-quantum-cryptography-still-unhackable-343622.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #343622. Industry News: Is post-quantum cryptography still 'unhackable'?
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
