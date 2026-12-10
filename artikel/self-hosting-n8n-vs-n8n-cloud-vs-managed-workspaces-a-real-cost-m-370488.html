@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Hosting n8n vs. n8n Cloud vs. Managed Workspaces: A Real Cost & Maintenance Breakdown</title>
+    <meta name="description" content="Self-hosting n8n is often presented as the cheapest way to run workflow automation. In a recent development, the self-hosted Community Edition is free. You">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/self-hosting-n8n-vs-n8n-cloud-vs-managed-workspaces-a-real-cost-m-370488.html">
+    <meta property="og:title" content="Self-Hosting n8n vs. n8n Cloud vs. Managed Workspaces: A Real Cost & Maintenance Breakdown">
+    <meta property="og:description" content="Self-hosting n8n is often presented as the cheapest way to run workflow automation. In a recent development, the self-hosted Community Edition is free. You">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpqkqnccr83vaz0u8yi2k.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/self-hosting-n8n-vs-n8n-cloud-vs-managed-workspaces-a-real-cost-m-370488.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Self-Hosting n8n vs. n8n Cloud vs. Managed Workspaces: A Real Cost & Maintenance Breakdown", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpqkqnccr83vaz0u8yi2k.png"], "datePublished": "2026-12-10T12:11:45", "dateModified": "2026-12-10T12:18:55.448705", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/self-hosting-n8n-vs-n8n-cloud-vs-managed-workspaces-a-real-cost-m-370488.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Self-Hosting n8n vs. n8n Cloud vs. Managed Workspaces: A Real Cost & Maintenance Breakdown</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 9 min read (1837 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Self-hosting n8n is often presented as the cheapest way to run workflow automation.</li><li style='margin-bottom:6px;'>In a recent development, the self-hosted Community Edition is free.</li><li style='margin-bottom:6px;'>But there is a difference between free software and free infrastructure.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-370488"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-370488"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-370488"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Self-Hosting n8n vs. n8n Cloud vs. Managed Workspaces: A Real Cost &amp; Maintenance Breakdown" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpqkqnccr83vaz0u8yi2k.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-370488">Self-hosting n8n is often presented as the cheapest way to run workflow automation.</p>
+<p>In a recent development, the self-hosted Community Edition is free. You can install it on a VPS, configure Docker, connect a database, and run workflows without paying n8n a monthly subscription for the software.</p>
+<p>But there is a difference between free software and free infrastructure.</p>
+<p>Once you start running n8n in a real environment, you have to account for server costs, storage, backups, security, maintenance, monitoring, and the time spent troubleshooting infrastructure problems.</p>
+<p>Then there is n8n Cloud, where the hosting infrastructure is managed for you but you pay a subscription based on your usage.</p>
+<p>And finally, there are third-party managed n8n workspaces, which offer another option: access to an n8n environment without having to independently provision and maintain your own VPS.</p>
+<p>So which option actually costs less?</p>
+<p>Before comparing prices, let's establish what we're comparing.</p>
+<p>You rent a VPS from a cloud provider, install n8n, configure the environment, and manage the infrastructure yourself.</p>
+<p>The Community Edition of n8n is free under its Sustainable Use License, subject to its usage restrictions.</p>
+<p>You pay for the infrastructure and take responsibility for operating it.</p>
+<p>n8n Cloud is the official hosted offering from n8n.</p>
+<p>The hosting, application environment, and underlying infrastructure are managed by n8n.</p>
+<p>The trade-off is that you pay a recurring subscription and work within the execution allowances and features of your selected proposal.</p>
+<p>This is where platforms such as SeltechAI fit.</p>
+<p>Instead of renting a VPS and deploying n8n yourself, you use a provider that offers managed n8n workspaces.</p>
+<p>The provider handles the hosting environment, while you focus on building and running workflows.</p>
+<p>The exact responsibilities vary between providers, so you should check what is included in the service.</p>
+<p>The important distinction is that you're paying for access to a managed n8n environment, not simply renting a virtual machine.</p>
+<p>Let's start with the option developers often choose first.</p>
+<p>You find a VPS provider, select a server, install Docker, and deploy n8n.</p>
+<p>The software itself may cost nothing, but the infrastructure doesn't.</p>
+<p>Your first recurring expense is the server.</p>
+<p>For a concrete example, DigitalOcean right now lists these Basic Droplet configurations:.</p>
+<p>Source: DigitalOcean Droplet Pricing.</p>
+<p>For this comparison, let's use the $24/month, 4 GiB RAM and 2 vCPU configuration as an illustrative starting point.</p>
+<p>This is not a universal n8n sizing recommendation. Actual resource requirements depend on your workflows, concurrency, execution data, and connected services.</p>
+<p>The current n8n Docker Compose documentation lists at least 4 GB RAM and 2 vCPUs among its prerequisites. Always check the deployment requirements for your intended configuration.</p>
+<p>For a basic deployment, you might use SQLite. For a more production-oriented setup, you may choose PostgreSQL.</p>
+<p>PostgreSQL introduces additional operational considerations:.</p>
+<p>If you run PostgreSQL on the same VPS, you are using the resources of that server.</p>
+<p>If you use a separate managed database, that becomes another recurring expense.</p>
+<p>For a production deployment, you will usually want a domain or subdomain and HTTPS.</p>
+<p>You may also need to configure:.</p>
+<p>Some of these components can be configured using free software and services. However, configuration and maintenance still take time.</p>
+<p>A working n8n instance is not the same as a recoverable n8n instance.</p>
+<p>You need to consider what happens if:.</p>
+<p>Backups need to be stored somewhere reliable, ideally outside the server being backed up.</p>
+<p>Depending on your backup frequency, storage requirements, and retention period, this can introduce additional costs.</p>
+<p>You also need to know when your deployment stops working.</p>
+<p>You can build your own monitoring setup, use external services, or pay for managed monitoring.</p>
+<p>But somebody has to configure and maintain it.</p>
+<p>This is the part most VPS pricing comparisons ignore.</p>
+<p>Imagine you are an automation developer charging $30 per hour for your technical work.</p>
+<p>You spend one hour each month on server-related maintenance, updates, troubleshooting, or investigating deployment problems.</p>
+<p>That's $30 in opportunity cost.</p>
+<p>Your VPS may cost $24, but your actual monthly operating cost becomes:.</p>
+<p>This is an illustrative scenario, not a claim that every n8n deployment requires one hour of maintenance each month.</p>
+<p>Some months you may spend almost no time on infrastructure. Other months you may spend several hours troubleshooting an concern.</p>
+<p>The point is that your time has economic value.</p>
+<p>If you are a freelancer, agency owner, or developer, time spent managing infrastructure is time you could have spent building workflows or delivering client projects.</p>
+<p>Let's compare three hypothetical maintenance scenarios.</p>
+<p>These figures exclude backups, domains, monitoring, database services, and other infrastructure costs.</p>
+<p>The server's advertised price is only one part of the equation.</p>
+<p>Now let's look at the official hosted option.</p>
+<p>According to n8n's published pricing, its Cloud looks include:.</p>
+<p>In a recent development, these are annual-billing monthly equivalents. Monthly billing is higher.</p>
+<p>Check the current pricing page for regional currency, billing frequency, execution allowances, and initiative changes:.</p>
+<p>One important difference is how n8n measures usage.</p>
+<p>n8n Cloud pricing is based on workflow executions, not the number of individual nodes or steps in a workflow.</p>
+<p>For example, a workflow that runs from a webhook trigger and executes ten nodes is generally one workflow execution, not ten.</p>
+<p>This makes the pricing model easier to understand, but you still need to estimate how frequently your workflows will run.</p>
+<p>n8n Cloud can be a good choice if:.</p>
+<p id="sec-mid-370488">The main consideration is that your monthly cost is tied to the selected proposal and its usage limits.</p>
+<p>For a solo builder running a relatively small number of workflows, the Starter blueprint may be sufficient.</p>
+<p>For a team or a more active production environment, you may need a higher blueprint.</p>
+<p>This is the third option, and one that deserves more attention.</p>
+<p>A managed n8n workspace gives you an environment for running n8n without requiring you to independently rent and configure a VPS.</p>
+<p>Instead of starting with a server, you start with a workspace.</p>
+<p>The provider operates the hosting infrastructure, while you use the n8n environment to build and execute workflows.</p>
+<p>Platforms such as SeltechAI are built around this approach.</p>
+<p>With a managed workspace, the subscription or hosting fee is not simply the price of a VPS.</p>
+<p>You are paying for a managed environment and the convenience of not having to independently handle the underlying deployment.</p>
+<p>Depending on the provider, this may include:.</p>
+<p>Industry observers note that always verify the provider's actual service scope. Backups, updates, monitoring, uptime commitments, support, and resource limits should never be assumed to be included.</p>
+<p>Consider an automation freelancer.</p>
+<p>It has been revealed that they have already built an automation for a client. The workflow connects a form, an AI model, a CRM, and an email service.</p>
+<p>Now they need somewhere to run it.</p>
+<p>Or they could use a managed n8n workspace and spend more of their time on the actual automation project.</p>
+<p>The second option does not eliminate workflow maintenance, API troubleshooting, or credential management.</p>
+<p>It reduces the need to independently manage the hosting infrastructure.</p>
+<p>Let's put the three hosting models together.</p>
+<p>There is no universally cheapest option.</p>
+<p>Instead of comparing hosting prices alone, calculate the total cost of ownership.</p>
+<p>Total monthly cost = Hosting + Additional infrastructure + Maintenance time + Operational services.</p>
+<p>For self-hosting, this could look like:.</p>
+<p>Notice something notable: external API costs are separate from hosting costs.</p>
+<p>If your workflow uses OpenAI, Anthropic, Google APIs, or other paid services, those charges may apply regardless of where n8n is hosted.</p>
+<p>Hosting does not make those API calls free.</p>
+<p>Imagine you are building and operating workflows for several clients.</p>
+<p>You pay for a VPS and take responsibility for the deployment and maintenance.</p>
+<p>You pay for a strategy that supports your execution volume and features.</p>
+<p>You pay a hosting provider for a managed n8n environment and reduce your own infrastructure administration.</p>
+<p>The right choice depends on your total workload and the value of your time.</p>
+<p>If managing your own infrastructure is part of your skill set and you enjoy it, self-hosting may be perfectly reasonable.</p>
+<p>If infrastructure management is not where you create value, paying for a managed environment may be a better business decision.</p>
+<p>A cheaper server does not automatically mean a cheaper operation.</p>
+<p>Let's look at the ongoing responsibilities.</p>
+<p>With self-hosting, you own both the automation environment and the underlying infrastructure responsibilities.</p>
+<p>With n8n Cloud and managed workspaces, infrastructure administration is reduced or delegated to the provider.</p>
+<p>However, there is an important distinction:.</p>
+<p>Managed hosting does not mean managed automation.</p>
+<p>The provider manages the hosting service within its stated scope. You remain responsible for the automations you build and the services you connect.</p>
+<p>This is something developers should not overlook when choosing how to host n8n commercially.</p>
+<p>n8n's Community Edition uses the Sustainable Use License.</p>
+<p>According to n8n's licensing guidance, agencies can build and run workflows for clients on their own instance and charge for that work, provided clients do not get access to the n8n editor or change workflow logic.</p>
+<p>However, hosting n8n as a service, white-labeling it, or allowing external customers to build or configure their own workflows can require a commercial agreement.</p>
+<p>This distinction matters if you are building an automation agency, a SaaS product, or a hosting business.</p>
+<p>Read the official guidance before designing your business model:.</p>
+<p>Recent findings suggest that do not assume that choosing a third-party managed workspace changes n8n's licensing requirements. Check both the hosting provider's terms and the applicable n8n license.</p>
+<p>Here's how I would approach the decision.</p>
+<p>If you are an n8n builder who wants a managed workspace without the usual VPS setup, SeltechAI is built around that use case.</p>
+<p>Instead of independently provisioning a server and configuring the entire n8n environment, you can get started through SeltechAI's click-to-install workspace experience.</p>
+<p>The setup is designed to get you started in under 8 minutes.</p>
+<p>That means less time spent preparing infrastructure and more time focused on:.</p>
+<p>It has been revealed that seltechAI is not intended to replace the work of building reliable workflows. It provides a managed place to run them.</p>
+<p>You should still evaluate the available strategy, workspace resources, provider responsibilities, and terms before choosing it for production workloads.</p>
+<p>If you want to explore this approach, visit SeltechAI.</p>
+<p>Self-hosting n8n can be inexpensive, especially if you are comfortable managing your own infrastructure.</p>
+<p>n8n Cloud offers a convenient official hosting option with subscription-based pricing.</p>
+<p>Managed workspaces offer another approach for builders who want to run n8n without taking on independent VPS administration.</p>
+<p>The mistake is comparing only the monthly server price.</p>
+<p>Industry observers note that A $24 VPS is not necessarily cheaper than a managed service if you spend several hours maintaining it every month. Likewise, a managed service is not automatically better if you need complete infrastructure control.</p>
+<p>The right choice comes down to your workload, technical requirements, budget, and the value of your time.</p>
+<p>If your business is building automations, make sure you're spending more time building them than maintaining the servers they run on.</p>
+<p id="sec-end-370488">Explore SeltechAI managed n8n hosting if you want a simpler way to get your n8n workspace running.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/aloymascotsamuel/self-hosting-n8n-vs-n8n-cloud-vs-managed-workspaces-a-real-cost-maintenance-breakdown-4fn4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-specializing-the-vocabulary-of-slms-can-cut-inference-cost-by-370713.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #370713. How Specializing the Vocabulary of SLMs Can Cut Inference Cost by 77% in Real Applications
+        </a>
+        
+        <a href="latest-update-your-ssl-certificates-can-now-last-200-days-at-most-371334.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #371334. Latest Update: Your SSL certificates can now last 200 days at most: The real risk isn’t renewal
+        </a>
+        
+        <a href="hostinger-vps-in-2026-hands-on-with-the-ai-managed-vps-371324.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #371324. Hostinger VPS in 2026: Hands-On With the AI-Managed VPS
+        </a>
+        
+        <a href="lerobot-goes-to-driving-school-worlds-largest-open-source-self-dr-371309.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #371309. LeRobot goes to driving school: World’s largest open-source self-driving dataset
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

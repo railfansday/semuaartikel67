@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Your AI agent's tool timed out and it answered anyway: how to catch it with OpenTelemetry</title>
+    <meta name="description" content="✅ Your agent's dashboard is green. Every request returned 200, no exception was logged, and the user got an answer. ⏱️ But the tool behind that answer time">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/latest-update-your-ai-agents-tool-timed-out-and-it-answered-anywa-370477.html">
+    <meta property="og:title" content="Latest Update: Your AI agent's tool timed out and it answered anyway: how to catch it with OpenTelemetry">
+    <meta property="og:description" content="✅ Your agent's dashboard is green. Every request returned 200, no exception was logged, and the user got an answer. ⏱️ But the tool behind that answer time">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2ama93lz7srw8fuwcg9p.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/latest-update-your-ai-agents-tool-timed-out-and-it-answered-anywa-370477.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Your AI agent's tool timed out and it answered anyway: how to catch it with OpenTelemetry", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2ama93lz7srw8fuwcg9p.png"], "datePublished": "2026-12-10T12:12:34", "dateModified": "2026-12-10T12:18:54.980126", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/latest-update-your-ai-agents-tool-timed-out-and-it-answered-anywa-370477.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Your AI agent's tool timed out and it answered anyway: how to catch it with OpenTelemetry</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 10 Dec 2026 &bull; ⏱️ 2 min read (449 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Every request returned 200, no exception was logged, and the user got an answer.</li><li style='margin-bottom:6px;'>Sources indicate that this happens because most agent frameworks treat a tool error as something to tell the model, not as a failure.</li><li style='margin-bottom:6px;'>According to recent reports, 🔍 The good news: the trace still knows.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-370477"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-370477"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-370477"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Latest Update: Your AI agent's tool timed out and it answered anyway: how to catch it with OpenTelemetry" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2ama93lz7srw8fuwcg9p.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-370477">✅ Your agent's dashboard is green. Every request returned 200, no exception was logged, and the user got an answer.</p>
+<p>⏱️ But the tool behind that answer timed out.</p>
+<p>Sources indicate that this happens because most agent frameworks treat a tool error as something to tell the model, not as a failure. The OpenAI Agents SDK, LlamaIndex, Semantic Kernel and CrewAI all catch the exception by default and pass an error message to the model as the tool's result. The model then answers anyway: sometimes with an apology, sometimes with something it made up. Either way, your code sees a successful run.</p>
+<p>According to recent reports, 🔍 The good news: the trace still knows. Here's how to see it, in about 30 lines of Python.</p>
+<p>In a recent development, run it with python agent.py. You get an answer ✅, no exception ✅, and exit code 0 ✅. As far as your application knows, this run worked. 🙃.</p>
+<p>Recent findings suggest that 💡 No API key? The nexaitrace/examples repo has a small fake model server (python/fake_model.py) that answers like the OpenAI API, with no key and no cost.</p>
+<p>Open spans.json. The agent's root span says everything is fine 👇.</p>
+<p id="sec-mid-370477">But the tool span tells the truth 🚨 (trimmed):.</p>
+<p>⚠️ "Non-fatal" is the whole problem in one word. Note also that the SDK redacts the error details by default, so even the trace doesn't say it was a timeout; it says the tool failed.</p>
+<p>📏 The rule is simple: if the last tool call in a run failed, but the run reported success, flag it.</p>
+<p>It works for both common conventions: OpenInference (openinference.span.kind = TOOL) and the OpenTelemetry GenAI semantic conventions (gen_ai.operation.name = execute_tool).</p>
+<p>🌐 If you'd rather not write code, I put this check and a few others into a free browser tool: Agent trace checker. Open spans.json there and it highlights the run step by step with "Answered after its last tool failed" flagged. It runs entirely in your browser; nothing is uploaded.</p>
+<p>In a recent development, the console exporter is for trying things out. In production, send the same spans with the OTLP exporter to any OpenTelemetry backend and run these checks on every run, with alerts.</p>
+<p>In a recent development, disclosure: I'm building NexAITrace, a self-hosted monitoring tool for AI agents that runs these checks on every run (one container and PostgreSQL in your own cloud; there's a free Community edition). For Python, pip install nexaitrace then nexaitrace.init(service_name="my-agent") sends the spans there. But the checks above work with whatever backend you use.</p>
+<p id="sec-end-370477">In a recent development, 💬 What other silent failures have you seen in your agents? I'd like to add more checks.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nexaitrace/your-ai-agents-tool-timed-out-and-it-answered-anyway-how-to-catch-it-with-opentelemetry-4hkg" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="catch-token-misuse-with-agent-anomaly-detection-370792.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #370792. Catch token misuse with Agent Anomaly Detection
+        </a>
+        
+        <a href="where-did-that-email-address-come-from-tracing-tool-call-argument-358795.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #358795. Where did that email address come from? Tracing tool-call arguments back to what the agent read
+        </a>
+        
+        <a href="industry-news-running-an-ai-agent-on-a-local-llm-what-i-measured--371336.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #371336. Industry News: Running an AI Agent on a Local LLM: What I Measured on One GPU
+        </a>
+        
+        <a href="what-is-the-best-ui-design-tool-8-tools-compared-by-the-job-they--371328.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #371328. What Is the Best UI design Tool? 8 Tools Compared by the Job They Do (2026)
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
