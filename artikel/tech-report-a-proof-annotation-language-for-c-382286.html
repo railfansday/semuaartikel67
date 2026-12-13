@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: A Proof Annotation Language for C#</title>
+    <meta name="description" content="Industry observers note that we’re introducing PAL C#, a newly introduced verification tool for a growing fragment of C#. PAL stands for Proof Annotation L">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-a-proof-annotation-language-for-c-382286.html">
+    <meta property="og:title" content="Tech Report: A Proof Annotation Language for C#">
+    <meta property="og:description" content="Industry observers note that we’re introducing PAL C#, a newly introduced verification tool for a growing fragment of C#. PAL stands for Proof Annotation L">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-a-proof-annotation-language-for-c-382286.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: A Proof Annotation Language for C#", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-12", "dateModified": "2026-12-13T11:06:20.687820", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-a-proof-annotation-language-for-c-382286.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: A Proof Annotation Language for C#</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 8 min read (1568 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that we’re introducing PAL C#, a
+newly introduced verification tool for a growing fragment of C#.</li><li style='margin-bottom:6px;'>Recent findings suggest that in earlier posts, I’ve written about
+using agents to develop programs with proofs in F* and Pulse, including
+classic algorithms and a
+garbage collector for OCaml.</li><li style='margin-bottom:6px;'>It has been revealed that it’s still early days.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-382286"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-382286"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-382286"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: A Proof Annotation Language for C#" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-382286">Industry observers note that we’re introducing PAL C#, a
+newly introduced verification tool for a growing fragment of C#. PAL stands for Proof
+Annotation Language: you write ordinary C#, add specifications describing
+what it should do, and use the palcs verifier to check that the code meets
+those specifications.</p>
+<p>Recent findings suggest that in earlier posts, I’ve written about
+using agents to develop programs with proofs in F* and Pulse, including
+classic algorithms and a
+garbage collector for OCaml. A natural question is
+whether we can bring some of this style of programming to languages that
+people already use without asking them to rewrite their code in a
+proof-oriented language. PAL C# is an experiment in that direction.</p>
+<p>It has been revealed that it’s still early days. This isn’t a verifier for arbitrary C# applications,
+but it already handles examples ranging from array algorithms and mutable
+data structures to the transactional core of a small web application. The tool is open source, and we’d like people to try it, help us find its
+limits, and contribute to improving it.</p>
+<p>Recent findings suggest that for a guided introduction and some fun with PAL C#, we’re also launching
+Advent of pal-cs: twelve days of lessons and
+puzzles, building toward a verified SAT solver in C# that solves a Sudoku
+on Christmas Eve. SAT solvers are themselves building blocks of
+verification tools, so there’s a nice connection here: using a verifier
+to build a small verified solver.</p>
+<p>Let’s start with a small example: multiplication by repeated addition. It’s not how one would normally implement multiplication, of course,
+but it gives a quick taste of what writing a proof alongside C# looks like.</p>
+<p>The Requires clause says that the inputs are nonnegative and their
+product fits in an int. The Ensures clause says that the returned
+value is their product. Notice that arithmetic in the specification is
+mathematical integer arithmetic—the expression x * y in the
+precondition does not itself overflow.</p>
+<p>It has been revealed that to convince the verifier that the loop meets this specification, we give
+it a few invariants. The main one is total == x * i: after i
+additions, we’ve computed x * i. The other invariants provide the bounds
+needed to show that the additions and increments don’t overflow. Finally, y - i decreases on each iteration and cannot go below zero,
+which proves that the loop terminates. These properties hold for every
+input satisfying the precondition, not just for a collection of test cases.</p>
+<p>According to recent reports, importantly, this is still ordinary C# that you can compile and run with
+the usual compiler. The contracts are attributes, and proof statements
+such as Pal.Invariant, including their arguments, are erased from
+normal builds (with PAL left undefined). The proof annotations don’t
+add runtime checks or change how the multiplication executes.</p>
+<p>Sources indicate that verification is a separate step from compilation: dotnet build compiles
+the program but does not check its proofs. With the tool installed and the
+code saved as Example.cs, run:.</p>
+<p>This checks that the implementation meets its contract, along with
+overflow safety and termination. If a proof fails, PAL reports
+a diagnostic at the corresponding C# source location.</p>
+<p>How does this work? PAL uses Roslyn to analyze C# and translates the
+annotated code to Pulse,
+the concurrent separation logic developed in F*. F* checks the resulting proof obligations, using Z3 for SMT automation. The approach is the same as in PAL for C:
+use Pulse as an intermediate language for verification, while keeping
+the implementation in the source language.</p>
+<p>There’s a long line of work behind this approach, including intermediate
+verification languages and platforms such as
+Boogie,
+Viper, and
+Why3; object invariants in
+Spec# and
+abstract predicates for reasoning
+about encapsulated state in separation logic; and modern concurrent
+separation logics such as Iris.</p>
+<p>PAL C# is also an experiment in developing a verifier with agents. The
+verifier’s implementation was written by agents, with detailed human
+design guidance and review. Building on an existing verification
+foundation is notable here: the agents implement a translation
+to Pulse, rather than invent a latest logic and proof checker.</p>
+<p>In a recent development, the multiplication example doesn’t use much separation logic, but the
+logic becomes useful when we start manipulating mutable data structures. A method can own an array, lend access to a span, or share
+read access without granting write permission. A class can describe its
+behavior through a mathematical model, while keeping its fields private. Callers then reason about that model rather than the representation.</p>
+<p id="sec-mid-382286">Recent findings suggest that along with integers and loops, the tool currently supports arrays,
+borrowed spans, classes with invariants, linked structures, a restricted
+exception model, and some forms of generics. You don’t need to learn
+Pulse to get started: the guide
+introduces the ideas through C# examples.</p>
+<p>Recent findings suggest that what if the property you want to express needs concepts that PAL doesn’t
+already know about? Extensibility is a key part of the design. You (or your
+agents) can develop mathematical models and theories in F*, prove lemmas
+about them, and use those definitions and lemmas in C# contracts and
+proofs. Pulse also lets you describe stateful operations and ownership
+protocols. Through this
+extension mechanism,
+specifications can use the vocabulary of the application: a mathematical
+map, a protocol state, or a history of database transactions. The
+definitions and proofs are libraries checked alongside the translated
+program, not newly introduced rules that have to be added to the translator.</p>
+<p>This is also useful when verifying code that calls a .NET library or an
+application component whose implementation is outside the scope of
+verification. A model in F*/Pulse can describe the component’s relevant
+behavior and provide contracts for its C# API. PAL checks
+those contracts against the model, but agreement between the actual
+component and its model remains a trust assumption—the tool reports
+this explicitly. So, this doesn’t verify the external component itself,
+but it makes clear what’s needed from it to prove its callers correct.</p>
+<p>To get a better sense of what this looks like beyond multiplication,
+the guide has three worked examples, with complete sources and
+instructions for checking the proofs:.</p>
+<p>The repository also includes an
+Adler-32 checksum
+and annotated collection implementations from dotnet/runtime,
+including List, Stack, Queue, and PriorityQueue. These are existing implementations with annotations added, rather than
+latest implementations written for the verifier. To be clear, this isn’t a
+claim to have verified the whole .NET collections library: the sample
+documentation describes which members are checked, the specialized
+bindings they use, and what’s left out.</p>
+<p>Recent findings suggest that quite a bit! Language coverage, automation, and diagnostics are all still
+developing. We don’t yet support general C# interfaces, constrained
+generics, async, or general concurrent C# verification. But we’re
+building on dependent types and concurrent separation logic, which give
+us a rich foundation for these extensions. We believe these features can
+be supported over time, and we’d welcome your feedback on which to
+prioritize.</p>
+<p>There’s also work to do on integration with everyday C# development. The tool currently takes explicitly selected source files, not a whole
+project or solution. For now, a small component with a clear contract is
+a good place to start.</p>
+<p>Sources indicate that beyond language coverage, there are important questions about what to
+trust. F* checks the translated program, but we don’t have a general proof
+that the translation preserves C# semantics. The translator is part of the trusted code, as
+are the underlying verification tools and any external bindings. The
+limitations and trust guide
+describes these assumptions and the ongoing soundness work.</p>
+<p>And, as in the earlier posts, there’s the question of what the
+specifications actually say. A successful proof doesn’t tell us that a
+contract captures our intent, or that unverified callers meet its
+preconditions. The top-level specifications of a verified component
+require human review: are these the
+properties we want, under assumptions we’re willing to accept?</p>
+<p>According to recent reports, the proofs themselves, however, require no human inspection: F* checks
+them mechanically. All the proofs in this repository were written by
+agents, without human guidance or review. This is an crucial division
+of labor—agents construct the proofs, while humans review the top-level
+specifications, not the proof steps.</p>
+<p>The quickest way to experiment is to
+open a Codespace. Setup builds the tool and checks the Adler-32 example, giving you a
+working proof to inspect and modify. For a local installation, follow the
+getting-started guide;
+packages are not yet published to NuGet.</p>
+<p>In a recent development, or, for a more gradual introduction and some puzzles along the way, join
+Advent of pal-cs. From December 13 to 24,
+each day introduces an idea through a short lesson and a two-part puzzle. Together, the lessons build toward a proved-correct SAT solver and its
+application to Sudoku. You can start in the browser without installing
+anything.</p>
+<p>According to recent reports, we’d welcome feedback and contributions, whether that’s a bug report, a
+fresh example, improvements to the documentation, or extensions to the
+translator and its proof libraries. The
+contributor guide
+explains how to build and test changes. If you try PAL on a piece of code
+you care about, we’d be interested to hear what worked and what got in
+the way.</p>
+<p id="sec-end-382286">In a recent development, many thanks to Sai Hemanth Kapila, B. Rakshika, Supreet Singh, Angelica
+Moreira, Gabriel Ebner, Tahina Ramananandro, and many others!</p>
+<p style="margin-top: 25px;">
+<a href="https://risemsr.github.io/blog/2026-12-12-palcs/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-very-large-language-models-and-how-to-evaluate-them-383002.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #383002. Tech Report: Very Large Language Models and How to Evaluate Them
+        </a>
+        
+        <a href="tech-report-evaluating-language-model-bias-with-evaluate-382994.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382994. Tech Report: Evaluating Language Model Bias with 🤗 Evaluate
+        </a>
+        
+        <a href="tech-report-paligemma-googles-cutting-edge-open-vision-language-m-382661.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382661. Tech Report: PaliGemma – Google's Cutting-Edge Open Vision Language Model
+        </a>
+        
+        <a href="tech-report-paligemma-2-mix-latest-instruction-vision-language-mo-382141.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382141. Tech Report: PaliGemma 2 Mix - Latest Instruction Vision Language Models by Google
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

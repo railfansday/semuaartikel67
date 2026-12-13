@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barnard's exact test: why take the worst common success probability?</title>
+    <meta name="description" content="Two groups each run a fixed number of independent trials and their success proportions differ—can one conclude that A's success probability is lower than B">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/barnards-exact-test-why-take-the-worst-common-success-probability-381996.html">
+    <meta property="og:title" content="Barnard's exact test: why take the worst common success probability?">
+    <meta property="og:description" content="Two groups each run a fixed number of independent trials and their success proportions differ—can one conclude that A's success probability is lower than B">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh4d1dl1tagef1j02p5zx.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/barnards-exact-test-why-take-the-worst-common-success-probability-381996.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Barnard's exact test: why take the worst common success probability?", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh4d1dl1tagef1j02p5zx.png"], "datePublished": "2026-12-13T11:00:00", "dateModified": "2026-12-13T11:06:04.672950", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/barnards-exact-test-why-take-the-worst-common-success-probability-381996.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Barnard's exact test: why take the worst common success probability?</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 8 min read (1575 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Two groups each run a fixed number of independent trials and their success proportions differ—can one conclude that A's success probability is lower than B's?</li><li style='margin-bottom:6px;'>Recent findings suggest that consider a table constructed to illustrate the method.</li><li style='margin-bottom:6px;'>In a recent development, group A's success proportion is 0.3 and B's is 0.8.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-381996"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-381996"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-381996"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Barnard's exact test: why take the worst common success probability?" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fh4d1dl1tagef1j02p5zx.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-381996">Two groups each run a fixed number of independent trials and their success proportions differ—can one conclude that A's success probability is lower than B's? Barnard's exact test answers that only after facing a point often overlooked: even if the two success probabilities are equal, what is that common probability? It might be 0.1, 0.5, or 0.9; different values change how likely each table is. Barnard's test considers those possibilities one by one and takes as the p-value the probability that makes the observed result least unusual.[1].</p>
+<p>Recent findings suggest that consider a table constructed to illustrate the method. Groups A and B each have 10 trials; each trial is a success or failure; groups and trials are mutually independent; success probability is constant within a group; and both groups use the same definition of success. Write the success probabilities pA and pB, and before seeing the data specify the one-sided alternative H1: pA
+Group A's success proportion is 0.3 and B's is 0.8. To judge how far the difference leans toward the alternative, first choose a ranking statistic. Here use the pooled-variance form: for any possible table with success counts xA and xB, set p̂=(xA+xB)/20 and compute T=(xA/10−xB/10)/√[p̂(1−p̂)(1/10+1/10)]. For the observed table T is about −2.2473; smaller T means a table more tilted toward a lower success probability in A.[1]
+With group sizes fixed, xA and xB each have 11 possibilities from 0 through 10, so there are 121 possible tables. Rank them with the same statistic and put tables with T≤−2.2473 into the lower tail—21 tables in all. The lower-tail set is fixed by the observed table and the prechosen ranking; when the common probability later changes, what changes is each table's probability, not membership of these 21 tables. Constructed table of two independent binomial samples: 10 trials per group with 3 and 8 successes. The left panel enumerates all 121 tables and marks the pre-specified lower tail; the right panel takes the maximum tail probability over the common success probability. Numbers computed by this article's script. With an unknown common probability, the tail is not a single number
+Start on the null boundary pA=pB=π. If π is temporarily given a value, the independent binomial model assigns a probability to every table. Summing the probabilities of the 21 lower-tail tables yields the tail function
+L(π) = ∑T(xA,xB)≤Tobs C(10,xA) C(10,xB) πxA+xB(1−π)20−xA−xB. Here C(10,x) is the number of ways to choose x successes in 10 trials. L(π) answers: if both groups share success probability exactly π, how probable is a result as tilted toward A—or more—than the observed table? Because π is not fixed by the null, the Barnard p-value is the maximum of L(π) over 0≤π≤1.[1]
+The maximum makes the conclusion robust to any common probability the null allows. If a table's maximum tail probability never exceeds the significance level α, then for every boundary common probability the corresponding tail stays at most α. For the one-sided ranking fixed here, interior null points with pA&gt;pB push results opposite the alternative; the worst case on the boundary therefore also protects H0: pA≥pB. The cost is that the result may be more conservative than a tail computed at one nominated π. In this example the maximum occurs at π=0.5, with p≈0.0206947. The pooled success proportion in the data is 11/20=0.55; plugging only 0.55 into the tail function yields about 0.0201715, which is not the Barnard p-value here. The pooled proportion is used to build each table's ranking statistic; the common probability π is used to compute those tables' probabilities under the null boundary—different roles. Taking the maximum is also not a Bayesian average over π. Computing with SciPy and reading the result
+Table columns are the two groups; the first row is successes and the second failures. The code below fixes the one-sided direction and pooled-variance statistic, and contrasts more numerical optimization sample points:
+If the significance level was set to 0.05 in advance, this example's Barnard p-value is below that level, so H0 is rejected and the result supports a lower success probability in A than in B. The p-value is not the probability that the null is true, nor does it by itself give the size of the success-probability difference or an uncertainty interval. The one-sided direction and the pooled option should be chosen from the question before analysis; pooled names the form of the ranking statistic here and does not require a preliminary equal-variance test. A one-sided Fisher's exact test on the same table yields p≈0.0348893 and also rejects at level 0.05. Fisher's test further conditions on the observed total number of successes; Barnard's test keeps that total random and takes the maximum tail over the unknown common probability. Both calculations can be used for such independent binomial sampling, but they answer the question under different reference distributions. The key is not to find a π that looks most like the truth, but to see how large a tail probability any π on the null boundary can produce. Fix sample sizes, direction, and ranking first, enumerate the tail, then maximize over the unknown common probability—that indicates what this p-value protects. [1] SciPy community. “scipy.stats.barnard_exact.” SciPy Manual. Originally published at Research Methods.</p>
+<p>In a recent development, group A's success proportion is 0.3 and B's is 0.8. To judge how far the difference leans toward the alternative, first choose a ranking statistic. Here use the pooled-variance form: for any possible table with success counts xA and xB, set p̂=(xA+xB)/20 and compute T=(xA/10−xB/10)/√[p̂(1−p̂)(1/10+1/10)]. For the observed table T is about −2.2473; smaller T means a table more tilted toward a lower success probability in A.[1].</p>
+<p>With group sizes fixed, xA and xB each have 11 possibilities from 0 through 10, so there are 121 possible tables. Rank them with the same statistic and put tables with T≤−2.2473 into the lower tail—21 tables in all. The lower-tail set is fixed by the observed table and the prechosen ranking; when the common probability later changes, what changes is each table's probability, not membership of these 21 tables.</p>
+<p>Recent findings suggest that constructed table of two independent binomial samples: 10 trials per group with 3 and 8 successes. The left panel enumerates all 121 tables and marks the pre-specified lower tail; the right panel takes the maximum tail probability over the common success probability. Numbers computed by this article's script.</p>
+<p>According to recent reports, start on the null boundary pA=pB=π. If π is temporarily given a value, the independent binomial model assigns a probability to every table. Summing the probabilities of the 21 lower-tail tables yields the tail function.</p>
+<p>L(π) = ∑T(xA,xB)≤Tobs C(10,xA) C(10,xB) πxA+xB(1−π)20−xA−xB.</p>
+<p id="sec-mid-381996">Here C(10,x) is the number of ways to choose x successes in 10 trials. L(π) answers: if both groups share success probability exactly π, how probable is a result as tilted toward A—or more—than the observed table? Because π is not fixed by the null, the Barnard p-value is the maximum of L(π) over 0≤π≤1.[1].</p>
+<p>According to recent reports, the maximum makes the conclusion robust to any common probability the null allows. If a table's maximum tail probability never exceeds the significance level α, then for every boundary common probability the corresponding tail stays at most α. For the one-sided ranking fixed here, interior null points with pA&gt;pB push results opposite the alternative; the worst case on the boundary therefore also protects H0: pA≥pB. The cost is that the result may be more conservative than a tail computed at one nominated π.</p>
+<p>In this example the maximum occurs at π=0.5, with p≈0.0206947. The pooled success proportion in the data is 11/20=0.55; plugging only 0.55 into the tail function yields about 0.0201715, which is not the Barnard p-value here. The pooled proportion is used to build each table's ranking statistic; the common probability π is used to compute those tables' probabilities under the null boundary—different roles. Taking the maximum is also not a Bayesian average over π.</p>
+<p>Industry observers note that table columns are the two groups; the first row is successes and the second failures. The code below fixes the one-sided direction and pooled-variance statistic, and contrasts more numerical optimization sample points:.</p>
+<p>If the significance level was set to 0.05 in advance, this example's Barnard p-value is below that level, so H0 is rejected and the result supports a lower success probability in A than in B. The p-value is not the probability that the null is true, nor does it by itself give the size of the success-probability difference or an uncertainty interval. The one-sided direction and the pooled option should be chosen from the question before analysis; pooled names the form of the ranking statistic here and does not require a preliminary equal-variance test.</p>
+<p>According to recent reports, A one-sided Fisher's exact test on the same table yields p≈0.0348893 and also rejects at level 0.05. Fisher's test further conditions on the observed total number of successes; Barnard's test keeps that total random and takes the maximum tail over the unknown common probability. Both calculations can be used for such independent binomial sampling, but they answer the question under different reference distributions.</p>
+<p>The key is not to find a π that looks most like the truth, but to see how large a tail probability any π on the null boundary can produce. Fix sample sizes, direction, and ranking first, enumerate the tail, then maximize over the unknown common probability—that shows what this p-value protects.</p>
+<p id="sec-end-381996">Originally published at Research Methods.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/landisaac1/barnards-exact-test-why-take-the-worst-common-success-probability-245j" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-to-test-wcag-22-in-ci-what-axe-core-misses-382847.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382847. How to Test WCAG 2.2 in CI: What axe-core Misses
+        </a>
+        
+        <a href="latest-update-how-to-test-android-apps-on-windows-a-practical-gui-382813.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382813. Latest Update: How to Test Android Apps on Windows: A Practical Guide to Emulators and APK Testing
+        </a>
+        
+        <a href="breaking-a-classic-brain-test-exposed-ais-biggest-weakness-382703.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382703. Breaking: A classic brain test exposed AI's biggest weakness
+        </a>
+        
+        <a href="how-long-does-it-take-to-build-an-app-timelines-by-app-type-and-s-382501.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382501. How Long Does It Take to Build an App? Timelines by App Type and Stage
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

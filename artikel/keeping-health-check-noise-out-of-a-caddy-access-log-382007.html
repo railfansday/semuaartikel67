@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keeping health check noise out of a Caddy access log</title>
+    <meta name="description" content="According to recent reports, last week I wrote about swapping nginx for Caddy on a small project and losing my access log without noticing, because Caddy o">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/keeping-health-check-noise-out-of-a-caddy-access-log-382007.html">
+    <meta property="og:title" content="Keeping health check noise out of a Caddy access log">
+    <meta property="og:description" content="According to recent reports, last week I wrote about swapping nginx for Caddy on a small project and losing my access log without noticing, because Caddy o">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5moh8pemnwolrvgc1gni.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/keeping-health-check-noise-out-of-a-caddy-access-log-382007.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Keeping health check noise out of a Caddy access log", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5moh8pemnwolrvgc1gni.png"], "datePublished": "2026-12-13T11:00:00", "dateModified": "2026-12-13T11:06:04.983290", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/keeping-health-check-noise-out-of-a-caddy-access-log-382007.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Keeping health check noise out of a Caddy access log</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 7 min read (1434 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, last week I wrote about swapping nginx for Caddy on a small project and losing my access log without noticing, because Caddy only logs what you explicitly tell it to log.</li><li style='margin-bottom:6px;'>I pulled both caddy:2.11.8 and the previous patch, caddy:2.11.7, as Docker images, and ran them side by side.</li><li style='margin-bottom:6px;'>Industry observers note that caddy validate against 2.11.8 states the config is fine.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-382007"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-382007"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-382007"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Keeping health check noise out of a Caddy access log" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5moh8pemnwolrvgc1gni.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-382007">According to recent reports, last week I wrote about swapping nginx for Caddy on a small project and losing my access log without noticing, because Caddy only logs what you explicitly tell it to log. The fix was easy enough, but it left me with every request landing in the same log at the same level, health checks included. So when Caddy 2.11.8 shipped a few weeks ago with a log_level directive, I wanted to know whether it would have actually solved that, or just moved the problem somewhere else.</p>
+<p>I pulled both caddy:2.11.8 and the previous patch, caddy:2.11.7, as Docker images, and ran them side by side.</p>
+<p>Industry observers note that caddy validate against 2.11.8 states the config is fine. Against 2.11.7, the same file fails immediately:.</p>
+<p>That's the easy part confirmed: log_level genuinely is latest in 2.11.8, not something I'd missed in the docs.</p>
+<p>Here's where it got less obvious than I expected. I ran the 2.11.8 config, hit /health and / once each, and only one line showed up in the log: the request to /, at INFO. The /health request, tagged DEBUG, never appeared at all.</p>
+<p>That's not a bug. My log block didn't set a level, and Caddy's own documentation gives INFO as the default, so a DEBUG-tagged entry gets filtered out before it's ever written, the same as any other logger that respects levels. I confirmed that's really what's happening by adding level DEBUG to the log block and running the exact same two requests again. This time both lines indicated up, /health tagged DEBUG and / still tagged INFO:.</p>
+<p>So the directive does exactly one thing: it changes the level a matched request is logged at. Whether that makes the entry disappear depends entirely on what level your logger is already set to. If you leave the logger at its default INFO and tag your health checks DEBUG, they vanish, which is probably what most people want. If you've turned your logger up to DEBUG for troubleshooting, tagging something DEBUG stops doing anything useful, because everything else is already showing up at DEBUG too. I'd read the release notes as "set a level for matched requests" and assumed that meant "hide them," which is only true under the default configuration.</p>
+<p>In a recent development, I wanted to check this wasn't a fluke of testing one request at a time, so I fired fifteen backgrounded curl requests at /health, then fifteen more at / moments later while the first batch was still being handled, with the logger at DEBUG, and counted the results from the raw log file rather than eyeballing it. The two bursts overlapped by only a few milliseconds, not a single simultaneous batch, but it's still fifteen requests landing close together on each path:.</p>
+<p>Every single request landed at the level its own matcher specified, with nothing crossing over. I don't think this proves there's no edge case anywhere in Caddy's logging pipeline, but it's enough to trust the feature for an ordinary health-check-filtering use case.</p>
+<p>Industry observers note that A real site usually needs more than one log_level line: one broad default, and exceptions for specific paths. So I added a second matcher for every path (@all path *, set to WARN) alongside the health-check one (@health path /health, set to DEBUG), and checked which level wins for a request that matches both.</p>
+<p>With @all declared first and @health second, /health logged at DEBUG and everything else at WARN. That looked like "the later directive wins," so I swapped the order, putting @health first and @all second, and ran it again. /health still logged at DEBUG. The order of the two directives in the file made no difference at all; what mattered was that /health is an exact path match and * is a wildcard. My first guess, based on one test, was wrong, and the second test is the only reason I know that.</p>
+<p>In a recent development, I'd read this as: a specific path match beats a wildcard regardless of where you put it in the file, at least for this pair of matchers. I only tried one combination, exact path against path *, so I'm not claiming that as a general precedence rule for every kind of matcher Caddy supports, only for this one.</p>
+<p>The same release lets a CEL expression matcher call tls(), tls('complete') or tls('early_data'), according to the release notes. caddy validate accepts a bare expression tls() matcher on its own, so the syntax itself is live. What I actually wanted to check is whether tls('complete') reflects the real state of the connection, not just the site's configuration.</p>
+<p>It has been revealed that I set up two separate Caddy sites: one on localhost:8443 with tls internal, matching expression tls('complete'); one on :8081 with no TLS at all, same matcher. A request to the HTTPS site:.</p>
+<p id="sec-mid-382007">A plain HTTP request to the other site:.</p>
+<p>So the matcher does what it claims: true when the handshake completed, false when there was no handshake to speak of. I didn't get as far as testing tls('early_data') properly, since forcing a real TLS 1.3 0-RTT request from curl needs session resumption set up in advance, and I ran out of time to do that honestly rather than guessing at the result.</p>
+<p>Sources indicate that the 2.11.8 release notes mention stricter Caddyfile validation, including rejecting two expression lines in the same matcher block. I wrote one on purpose:.</p>
+<p>On 2.11.8, caddy validate stops immediately:.</p>
+<p>On 2.11.7, the same file passes caddy validate and adapted config to JSON without complaint, and only fails once the server actually tries to start, with an error about a CEL compile failure that doesn't mention anything about repeated expressions:.</p>
+<p>That's a real improvement, not a cosmetic one. The old message would have sent me looking in the wrong place entirely, hunting for a missing CEL function instead of a duplicated directive.</p>
+<p>Industry observers note that not every validation changed, though. I also tried an invalid TLS curve name on both versions, and got the identical message both times:.</p>
+<p>That check was already there. log_level itself also refuses an unrecognised level name, which is a smaller version of the same improvement:.</p>
+<p>My first attempt at the TLS matcher test used a bare :8443 address with no hostname. The server started, logged "server running" and everything looked healthy, but every HTTPS request failed with a TLS "internal error" alert. I assumed it was a startup race and added sleeps before retrying, twice, before I actually read the logs properly and noticed Caddy had only installed its local root CA, never obtained an actual leaf certificate for the site. Without a hostname there was nothing for the internal issuer to issue a certificate for. Giving the site block a name (localhost:8443) fixed it immediately. The sleeps were never going to help.</p>
+<p>Sources indicate that I'm going to add log_level to the Caddy config on that project, tagging health checks and anything else noisy at DEBUG, and leave the logger itself at its default INFO. That gets me the quiet log I thought I'd lost, without a separate log-skipping rule to maintain.</p>
+<p>According to recent reports, I'd hold off on the CEL tls() matchers for anything beyond routing decisions until I've actually tested early_data properly, since 0-RTT requests have different replay characteristics and I don't want to make a security-relevant decision on an untested assumption. And I'd read "stricter validation" in any release notes as a reason to re-run caddy validate against existing configs before upgrading, not just upcoming ones, since the old duplicate-expression config in my test had been silently broken the whole time and I'd never have known without the new check.</p>
+<p>The precedence test is the most valuable part here, Alex — swapping the declaration order and getting the same result is exactly the experiment most write-ups skip, and "specificity beats order" is the thing I'd otherwise have guessed wrong.</p>
+<p>One gap your setup leaves open, though: log_level tags by matcher, not by outcome. So a /health that starts returning 500 is still DEBUG, and with the logger left at the INFO default it disappears at precisely the moment it becomes the most important line in the log. The noise you wanted gone and the failure signal you wanted kept are the same path, separated only by status code.</p>
+<p id="sec-end-382007">Did you test a failing health check under this config — and if it does get buried, would you rather escalate by status, or alert on the absence of successful checks instead of reading the log at all?</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/alexgeorgiev17/keeping-health-check-noise-out-of-a-caddy-access-log-3hp0" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-sempre-health-is-leveraging-the-expert-acceleration-program-t-383049.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #383049. How Sempre Health is leveraging the Expert Acceleration Program to accelerate their ML roadmap
+        </a>
+        
+        <a href="how-to-build-api-health-checks-that-dont-lie-382588.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382588. How to Build API Health Checks That Don't Lie
+        </a>
+        
+        <a href="quantum-computers-are-getting-too-powerful-to-check-scientists-ha-382544.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382544. Quantum computers are getting too powerful to check. Scientists have a solution
+        </a>
+        
+        <a href="soc-2-for-developers-how-to-implement-and-prove-the-controls-audi-382436.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #382436. SOC 2 for Developers: How to Implement and Prove the Controls Auditors Check
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
