@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We can do better than realloc</title>
+    <meta name="description" content="In a recent development, every time I think realloc might be the answer, I look up its behavior and shake my head. Baking the memcpy into the semantics is ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/we-can-do-better-than-realloc-393966.html">
+    <meta property="og:title" content="We can do better than realloc">
+    <meta property="og:description" content="In a recent development, every time I think realloc might be the answer, I look up its behavior and shake my head. Baking the memcpy into the semantics is ">
+    <meta property="og:image" content="https://belkadan.com/blog/images/logo-large">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/we-can-do-better-than-realloc-393966.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "We can do better than realloc", "image": ["https://belkadan.com/blog/images/logo-large"], "datePublished": "2026-12-12T00:00:00-08:00", "dateModified": "2026-12-14T03:13:08.519576", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/we-can-do-better-than-realloc-393966.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>We can do better than realloc</h1>
+        <div class="meta-line">🌐 Source: <strong>Belkadan</strong> &bull; 📅 12 Dec 2026 &bull; ⏱️ 6 min read (1218 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, every time I think realloc might be the answer, I look up its behavior and shake my head.</li><li style='margin-bottom:6px;'>The C and POSIX standards define a few functions for managing heap-allocated memory.</li><li style='margin-bottom:6px;'>This is all you really need—well, actually, aligned_alloc and free are all you really need—but it leaves two possibilities on the table:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-393966"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-393966"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-393966"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="We can do better than realloc" loading="lazy" src="https://belkadan.com/blog/images/logo-large" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-393966">In a recent development, every time I think realloc might be the answer, I look up its behavior and shake my head. Baking the memcpy into the semantics is just so, so bad. - Doug Gregor.</p>
+<p>The C and POSIX standards define a few functions for managing heap-allocated memory.</p>
+<p>This is all you really need—well, actually, aligned_alloc and free are all you really need—but it leaves two possibilities on the table:.</p>
+<p>To address this, C and POSIX also specify one additional function1:.</p>
+<p>realloc does have a number of problems, several around various edge cases:.</p>
+<p>Recent findings suggest that but the bigger problem is that if you wanted to use malloc+memcpy+free, you could have just done that, likely with greater knowledge of how much you actually want to memcpy. The reason people want to use realloc is because of that optimization path, where the allocation is updated in-place. And that is a useful optimization in a lot of cases!</p>
+<p>According to recent reports, this post was prompted by me griping about Rust’s recently-stabilized Allocator API and someone else asking “what’s wrong with realloc?” None of this is novel, just accumulated insight from others over years working on compilers and low-level libraries. It’s probably been written up before, even, but this is my version; if you find others, send them to me and I’ll link them.</p>
+<p>According to recent reports, when resizing a vector (Rust Vec, Swift Array, Zig ArrayList), realloc’s behavior is pretty close to ideal. But that isn’t always true; as a simple example, expanding a hashtable requires moving the items around to the positions appropriate for the latest table size. In this case, the “memcpy” part of the realloc slow path is wasted work! Not only are some of the entries in the hashtable unoccupied, but if you already have an in-place post-realloc adjustment algorithm available, it works just as well as a cross-allocation adjustment algorithm.2 So a hashtable expand would ideally look something like this:.</p>
+<p>Now, you might say this is a micro-optimization, and you wouldn’t be wrong. But data structures are exactly where micro-optimizations can make a real difference. Still, if that doesn’t convince you, there is a correctness argument to be made as well.</p>
+<p>Sources indicate that the other consequence of realloc formally doing a latest allocation is that…the contents of the allocation are no longer at the same address! Which wouldn’t matter so much except that pointers exist. Expanding an existing allocation would mean that existing objects would keep their addresses, and that means pointers to them don’t need to be updated or recreated.</p>
+<p>Now, this still has to be used carefully. Extending an allocation in-place can fail (e.g. if there’s already something immediately following the existing allocation!), but whatever reason you originally had for wanting to expand the allocation didn’t go away. But what you do about it might be different; in a rope data structure, for example, failure to extend an existing allocation could mean adding a latest link in the chain rather than replacing an existing one. For a C++ vector containing types that are non-trivial to move, reallocating the buffer in a new place requires that custom code be run to move the objects rather than memcpy. (The most common reason for this is that the object is self-referential, i.e. it has a pointer referring to something within its own bounds.) As is, realloc cannot be used with such types, dropping that fast path on the floor. Basically, by doing less, we can make stronger guarantees, which in turn makes the API suitable for a broader set of use cases.</p>
+<p>In a recent development, as I mentioned above, none of this is upcoming. People have known that expand is a better API for a long time, and consequently a lot of them have done something about it!</p>
+<p id="sec-mid-393966">Unfortunately, it’s not in the C standard, though it was proposed back in 2004. It’s not in POSIX either, since there doesn’t quite seem to be a common interface for it. And it’s not in Rust’s Allocator API, though it may get added in the future. And every time I see it, it’s just a little more frustrating that it’s not there.</p>
+<p>For Rust, they’re worried about the current compiler assumptions:.</p>
+<p>Notably, in-place growing and/or shrinking without invalidating preexisting pointers (i.e. actually changing the size of the allocation in the abstract machine) needs proper support from LLVM which may not happen in the near future.</p>
+<p>In a recent development, this does make me wonder whether Clang, an LLVM-based C compiler, is doing the correct thing when interacting with C code that uses the expand/resize functions above. (If any LLVM folks know where this is tracked, I’ll link it here.).</p>
+<p>In any case, there are years of discussion around allocators in Rust, and I did not find the precise place where the in-place APIs were removed from the proposal, which were there in the past. (Nor did I look very hard, nor do I want you to use an LLM to look for me.) Don’t go shout at the Rust folks about this; they at least left space for adding it in the future, since it can have a trivial default implementation (“failed to resize”). If you do want to get involved here, go ask—in a friendly way—if there’s a way to help in one of their usual channels. A possible reference: “Support realloc without copying?” in the wg-allocators space.</p>
+<p>According to recent reports, for the C standard, the problem as I understand it is mostly inertia. Anything fresh added to C means more work for the people who make C stdlibs, even with the “trivial default implementation”. And since it’s not available everywhere, it can’t be framed as “standardizing existing practice”. But since it’s not in the standard, general-purpose libraries and portable programs can’t use it, and the desire for it is invisible!</p>
+<p>Recent findings suggest that so, Apple and glibc and musl and tcmalloc folks, maybe try to get this into your libraries? Break the cycle! Cite a 1% speedup somewhere, I don’t care. And then complain if Clang and GCC don’t handle it correctly—for once MSVC should be ahead of the curve here.</p>
+<p>Thanks to Doug for letting me quote him, and to JeanHeyd Meneide / ThePhD and several others for past discussions on realloc.</p>
+<p>According to recent reports, technically there’s another common extension mentioned in POSIX, reallocarray. This does the same overflow-checking multiplication that calloc does but otherwise behaves like realloc.</p>
+<p>It has been revealed that there are also new heap management functions in C23, free_sized and free_aligned_sized, which behave like free but may be implemented more efficiently with the size/alignment of the allocation available. free_sized_aligned can only be used with aligned_alloc and free_sized must not be used with aligned_alloc. These likewise are not so relevant to our story. ↩︎.</p>
+<p>In a recent development, technically a cross-allocation adjustment algorithm is accessing twice as much memory and thus may be accessing twice as many cache lines, thus resulting in slower behavior than in-place. Someone who’s a better micro-optimizer than me may therefore choose to use a different access pattern for in-place vs cross-allocation post-realloc hashtable adjustment. ↩︎.</p>
+<p id="sec-end-393966">Sources indicate that this entry was posted on
+			December
+			12,
+			
+				2026
+				and is filed under
+				Technical. Tags:
+				
+					C, 
+				
+					Rust.</p>
+<p style="margin-top: 25px;">
+<a href="https://belkadan.com/blog/2026/12/realloc/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-pixel-tag-review-better-than-you-thought-quite-good-394194.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #394194. Latest Update: Pixel Tag review: Better than you thought, quite good in fact [Video]
+        </a>
+        
+        <a href="for-better-mental-health-how-often-you-exercise-may-matter-more-t-393445.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #393445. For better mental health, how often you exercise may matter more than how hard
+        </a>
+        
+        <a href="better-a-bald-head-than-a-cat-thats-dead-this-common-hair-growth--391956.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391956. Better a Bald Head Than a Cat That’s Dead: This Common Hair Growth Formula Is Killing Pets
+        </a>
+        
+        <a href="chewys-ai-referrals-convert-better-than-seo-so-far-ceo-says-via-s-391298.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #391298. Chewy’s AI Referrals Convert Better Than SEO So Far, CEO Says via @sejournal, @MattGSouthern
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

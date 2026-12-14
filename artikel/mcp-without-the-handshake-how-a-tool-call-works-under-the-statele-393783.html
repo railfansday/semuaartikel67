@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Without the Handshake: How a Tool Call Works Under the Stateless 2026-07-28 Spec</title>
+    <meta name="description" content="Industry observers note that most &quot;what is MCP&quot; explainers stop at the diagram: a host (your AI app), one client per connection, and servers that expose to">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/mcp-without-the-handshake-how-a-tool-call-works-under-the-statele-393783.html">
+    <meta property="og:title" content="MCP Without the Handshake: How a Tool Call Works Under the Stateless 2026-07-28 Spec">
+    <meta property="og:description" content="Industry observers note that most &quot;what is MCP&quot; explainers stop at the diagram: a host (your AI app), one client per connection, and servers that expose to">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3b6jjf35qgbr7wgg1sgo.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/mcp-without-the-handshake-how-a-tool-call-works-under-the-statele-393783.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MCP Without the Handshake: How a Tool Call Works Under the Stateless 2026-07-28 Spec", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3b6jjf35qgbr7wgg1sgo.png"], "datePublished": "2026-12-14T03:00:00", "dateModified": "2026-12-14T03:13:02.628253", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/mcp-without-the-handshake-how-a-tool-call-works-under-the-statele-393783.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>MCP Without the Handshake: How a Tool Call Works Under the Stateless 2026-07-28 Spec</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 14 Dec 2026 &bull; ⏱️ 5 min read (940 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that most "what is MCP" explainers stop at the diagram: a host (your AI app), one client per connection, and servers that expose tools, resources and prompts over JSON-RPC.</li><li style='margin-bottom:6px;'>Recent findings suggest that if you learned MCP in 2025, your mental model of "connect, initialize, then call tools" is now the legacy flow.</li><li style='margin-bottom:6px;'>Function calling is still how the model decides to use a tool.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-393783"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-393783"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-393783"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="MCP Without the Handshake: How a Tool Call Works Under the Stateless 2026-07-28 Spec" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3b6jjf35qgbr7wgg1sgo.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-393783">Industry observers note that most "what is MCP" explainers stop at the diagram: a host (your AI app), one client per connection, and servers that expose tools, resources and prompts over JSON-RPC. That part is still true. What changed is the wire protocol underneath. The 2026-07-28 revision of the Model Context Protocol made MCP stateless: no initialize handshake, no protocol-level sessions, and every request carries its own version and capabilities.</p>
+<p>Recent findings suggest that if you learned MCP in 2025, your mental model of "connect, initialize, then call tools" is now the legacy flow. This post walks through what a tool call looks like on the wire today, message by message, and what that means if you write or run MCP servers.</p>
+<p>Function calling is still how the model decides to use a tool. MCP is how that tool is described, discovered and invoked in a standard way, so one server works across many hosts.</p>
+<p>Under 2025-11-25 and earlier, a client opened a connection, sent initialize, got the server's capabilities back, sent notifications/initialized, and only then started calling tools. On HTTP, the session was tracked with an Mcp-Session-Id header. The server could remember who you were for the life of that session.</p>
+<p>Under 2026-07-28, there's no negotiation step. The spec says it directly: "There is no negotiation handshake. Every request carries its protocol version, and the server accepts or rejects each request independently.".</p>
+<p>Servers must implement server/discover; clients may call it to learn supported versions, capabilities and identity up front.</p>
+<p>Industry observers note that the response lists supportedVersions, capabilities (e.g. tools, resources), optional instructions for the model, and the server's identity in _meta. It also includes caching hints, ttlMs and cacheScope, so a client doesn't have to ask again every time.</p>
+<p>Note the _meta block. That's the core of the stateless design: every request must include io.modelcontextprotocol/protocolVersion and io.modelcontextprotocol/clientCapabilities, and should include clientInfo. A request missing the required fields gets rejected with -32602 (Invalid params).</p>
+<p>According to recent reports, the result contains each tool's name, description and inputSchema (JSON Schema, 2020-12 by default), plus "resultType": "complete" and cache hints like "ttlMs": 300000. Two newer rules matter here:.</p>
+<p>This part isn't MCP at all. The host puts the tool definitions in front of the model, and the model uses ordinary function calling to choose get_weather with {"location": "New York"}. The spec recommends a human in the loop who can deny tool invocations.</p>
+<p id="sec-mid-393783">Sources indicate that every result now carries resultType. "complete" is the normal case. Clients must treat a missing resultType (from older servers) as "complete".</p>
+<p>Previously, a server that needed something mid-call (user input, a model completion, the client's root directories) sent its own request back to the client. In 2026-07-28 that's replaced by Multi Round-Trip Requests (MRTR). The server returns "resultType": "input_required" with inputRequests (for example an elicitation form) and an opaque requestState. The client gathers the answers and retries the original tools/call with a upcoming JSON-RPC id, inputResponses and the same requestState. Each request is still self-contained.</p>
+<p>In a recent development, state goes into explicit handles. With no session, a server can't remember "this connection has an open cart". The spec's guidance: return a handle from a creation tool (create_basket returns bsk_a1b2c3) and accept it as an argument on later calls. Make handles opaque, check authorization against the handle on every call, give them a stated lifetime, and return a clear tool error when one expires so the model can recover.</p>
+<p>Sources indicate that scaling gets easier. Because every request is self-contained, any instance behind a load balancer can serve any request. On Streamable HTTP, POSTs also carry Mcp-Method and Mcp-Name headers so gateways can route without parsing the body. A tool can even mirror simple, non-sensitive parameters into Mcp-Param-* headers via x-mcp-header.</p>
+<p>Sources indicate that errors come in two kinds. Unknown tools and malformed requests are JSON-RPC errors. Business failures ("date must be in the future") go in a normal result with isError: true, so the model can read the message and self-correct.</p>
+<p>Backward compatibility is your job for a while. A dual-era server can answer both initialize (legacy clients) and per-request _meta (modern clients) on the same endpoint. Modern-only servers break legacy clients, which have no way to fall forward. If you're a client, the spec says to probe with server/discover on stdio and fall back to initialize on any non-modern error.</p>
+<p>Migrate off deprecated features. Instead of Roots, pass directories via tool parameters or config. Instead of Sampling, call the LLM provider directly. Instead of Logging, write to stderr (stdio) or use OpenTelemetry.</p>
+<p>In a recent development, the spec is blunt: tools represent arbitrary code execution, tool descriptions and annotations are untrusted unless the server is trusted, and hosts must get explicit user consent before invoking tools. Servers must validate inputs, enforce access control, rate-limit and sanitize outputs. The practical rules are the same as before: connect only servers you trust, grant the narrowest scope that works, and assume any external data a tool returns may contain prompt injection.</p>
+<p>MCP's architecture (host, client, server; tools, resources, prompts) hasn't changed. The protocol under it has: it's now stateless, request-scoped and much friendlier to load balancers and gateways, at the cost of a migration for anyone who built around sessions or server-initiated requests. If you maintain a server, check which protocol versions your SDK speaks, plan for dual-era support, and move any per-connection state into explicit handles.</p>
+<p>For the authoritative details, read the 2026-07-28 changelog and the versioning and compatibility page.</p>
+<p id="sec-end-393783">New to MCP? I wrote a beginner-friendly overview in Traditional Chinese: What is MCP (Model Context Protocol)? A beginner's guide (Traditional Chinese).</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/_gary_f8a5c9d66a48f501/mcp-without-the-handshake-how-a-tool-call-works-under-the-stateless-2026-07-28-spec-2nlg" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-ai-startup-harmoneyes-debuts-upcoming-age-verificat-389350.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #389350. Latest Update: AI startup HarmonEyes debuts upcoming age verification tool that works by tracking eye movements
+        </a>
+        
+        <a href="industry-news-mariani-to-referee-como-v-juventus-with-como-still--384880.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #384880. Industry News: Mariani to referee Como v Juventus, with Como still without a win under him
+        </a>
+        
+        <a href="latest-update-whatsapp-is-launching-a-scam-alert-tool-heres-how-i-383421.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #383421. Latest Update: WhatsApp Is Launching a Scam Alert Tool. Here’s How It Works
+        </a>
+        
+        <a href="industry-news-tiny-agents-an-mcp-powered-agent-in-50-lines-of-cod-394514.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #394514. Industry News: Tiny Agents: an MCP-powered agent in 50 lines of code
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

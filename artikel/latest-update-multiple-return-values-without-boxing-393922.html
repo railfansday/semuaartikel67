@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Multiple Return Values, Without Boxing</title>
+    <meta name="description" content="It is sometimes necessary to return multiple values from a function. Most mainstream languages do not support this directly, and require that developers “b">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/latest-update-multiple-return-values-without-boxing-393922.html">
+    <meta property="og:title" content="Latest Update: Multiple Return Values, Without Boxing">
+    <meta property="og:description" content="It is sometimes necessary to return multiple values from a function. Most mainstream languages do not support this directly, and require that developers “b">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/latest-update-multiple-return-values-without-boxing-393922.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Multiple Return Values, Without Boxing", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-13T13:51:44", "dateModified": "2026-12-14T03:13:07.260699", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/latest-update-multiple-return-values-without-boxing-393922.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Multiple Return Values, Without Boxing</h1>
+        <div class="meta-line">🌐 Source: <strong>Jnkr</strong> &bull; 📅 13 Dec 2026 &bull; ⏱️ 7 min read (1496 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It is sometimes necessary to return multiple values from a function.</li><li style='margin-bottom:6px;'>Let’s dig into an example of an interface which traditionally requires boxing.</li><li style='margin-bottom:6px;'>We can generate the even numbers 2 through 10 by specifying a starting value, immutable “update” behavior, and a termination condition:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-393922"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-393922"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-393922"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Latest Update: Multiple Return Values, Without Boxing" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-393922">It is sometimes necessary to return multiple values from a function. Most mainstream languages do not support this directly, and require that developers “box” the multiple values by wrapping them in a single data structure. This post indicates an alternative which avoids boxing under specific circumstances. While highly situational, it can result in nontrivial performance optimizations where it applies. This post uses TypeScript but I believe the technique will be applicable across multiple languages.</p>
+<p>Let’s dig into an example of an interface which traditionally requires boxing. Consider an “unfold” function, which enables a functional approach to generating collections. This function is the conceptual opposite of reduce: whereas reduce will iteratively consume an array using a function which combines values with an accumulator, unfold will iteratively produce an array using a function which pulls values out of a seed. The function passed to reduce takes two values (the current item and the last accumulator), while the function passed to unfold returns two values (the current item and the next seed.).</p>
+<p>Here’s an implementation for unfold:.</p>
+<p>Here’s an example of its usage. We can generate the even numbers 2 through 10 by specifying a starting value, immutable “update” behavior, and a termination condition:.</p>
+<p>It has been revealed that we can see here that, at every step of unfold, we create an object inside of unfold’s argument, just to deliver two values that are immediately pulled back out inside of unfold. These objects are immediately discarded and must be collected by the garbage collector. As we’ll see in the benchmarks below, this garbage collection has a negative performance impact when operating on large arrays.</p>
+<p>It has been revealed that the function that we pass to unfold needs to do two things: produce a fresh seed, and produce a result entry. There is no way around communicating these two separate values to unfold at each step. This shows the situation in which our technique will be applicable:.</p>
+<p>unfold’s behavior depends on local mutable state. We patch that state based on the return value of the passed function. What if we cut out the middleman, and allowed the function being passed to update unfold’s state directly?</p>
+<p>Sources indicate that doing this using some sort of global state stored outside of unfold would be both easy and terrible. We need to provide a reference to the local variables. We can do so by moving our mutation logic into functions which reference the local variables using closure scope, and then providing these mutation functions to unfold’s argument:.</p>
+<p>Here’s an example of its use, again computing the even numbers 2 through 10:.</p>
+<p>Industry observers note that note that the function accepted by unfoldUnboxed is now a higher-order function, which accepts two functions as arguments. This is a transformation into continuation-passing style. Rather than returning a value directly, a cps-transformed function passes its result to its provided function and returns that function’s result. This wins us two things1:.</p>
+<p>According to recent reports, now we can see why it’s notable to this technique that the function in question be invoked multiple times. We haven’t done away with boxing entirely, because we now have functions wrapping unfoldUnboxed’s local state. However, because these functions can be reused, we’re no longer boxing on every function invocation. We pay a constant cost for a linear speedup.2.</p>
+<p>Note the type parameter T on the signature of fn inside the signature of unfoldUnboxed. This is essential to the safety of this interface. Consider what would happen if we allowed fn to return another value, like undefined:.</p>
+<p>It has been revealed that in this case the argument we passed to unfoldUnboxed could forget to call either of its continuations, leading to invalid behavior. We can force it to call a continuation by making it return a value which can only be obtained by invoking a continuation. A generic type T is perfect for this, because any (well-behaved) implementation of this function will not be able to know what T is, meaning that the type system will not allow users to “fake” any return value. In our implementation of unfoldUnsafe the actual step and end functions being passed do indeed return undefined but the type system hides this behind an abstraction barrier.</p>
+<p>Sources indicate that the safety is not perfect here. Nothing prevents a caller from invoking step multiple times, for example. A language with proper linear types may be able to solve this by ensuring that T must be “disposed of”, and ensuring that the only allowed way to dispose of it is to return it. (If you find a way to do this in your language of choice, please let me know!).</p>
+<p>It’s worth mentioning that this use of generics is not possible in every language. Let’s look at the signature of unfoldUnboxed again:.</p>
+<p id="sec-mid-393922">Note that the type parameter T is introduced on the right-hand side of the equals sign. The ability to do so is called “higher-rank polymorphism”, and it is relatively uncommon amongst mainstream languages. This further limits the applicability of the technique shown here.</p>
+<p>So we’ve reduced boxing, but can this actually save runtime? A quick test says yes. For these tests I’m generating ranges of numbers, counting up or down from some starting point, by some step count, until an ending point is reached. First I generated a thousand values which specify the start and end points:.</p>
+<p>Here’s some summary stats on the data that was produced, done by checking how many steps each piece of data will cause the functions to execute:.</p>
+<p>We can see that there is a decent range of input sizes.</p>
+<p>Next I defined the functions which consume this data:.</p>
+<p>According to recent reports, and finally, I recorded how long it took to run each of these functions ten times. Here’s the stats for thirty runs. Times are measured in milliseconds:.</p>
+<p>Not a bad speedup! Nothing earth shattering, but definitely nontrivial. It’s worth noting that the unboxed runtime was not only faster, but also more predictable. I assume this was due to the complexity of the garbage collector not needing to come into play while the unboxed implementation was running.</p>
+<p>Benchmarks were run on Node.js version 26.15.0. The full benchmark code may be viewed here.</p>
+<p>Any conversation about synchronous runtime performance in JavaScript needs to come with the asterisk that JavaScript is not a great language to do CPU-bound work in. That remarked, sometimes we have to use languages outside of their optimal use-case, and it never hurts to have extra techniques to help us when we do so. I have not benchmarked this technique in other languages but I suspect that JavaScript is not the only language in which this could cause a speedup. Again, if you run similar benchmarks in your language of choice please tell me about it.</p>
+<p>More than anything I find it really cool that continuation-passing style can be used for performance optimizations like this. CPS comes from deep within the functional programming world and I love seeing cases where functional programming techniques can be used to improve runtime performance. I also like that this highlights an argument for higher-rank types beyond their standard application for Church encodings. I believe that higher-rank polymorphism is an underappreciated language feature so I’m happy that I was able to find a newly introduced (to me) way to apply it.</p>
+<p>This technique came to me while on a walk recently and I haven’t seen anything similar written down anywhere. Very little is newly introduced under the sun, though, and I expect that I am not the first person to come up with this. If anyone knows of other resources or writing about this or similar techniques I would really appreciate being provided with references.</p>
+<p>Thank you to PolyWolf for providing feedback on an earlier draft of this post.</p>
+<p>Sources indicate that all code samples in this post are released into the public domain under a Creative Commons 0 license. Code samples and full license text may be found here.</p>
+<p>Recent findings suggest that there is a third benefit here, in this specific case. We’ve removed duplication between the conditional logic inside unfold and inside the argument to unfold. There is no if statement inside of unfoldUnboxed, because its behavior is already driven by the decision made inside its argument. ↩.</p>
+<p id="sec-end-393922">Industry observers note that the constant number of functions which we must create will most easily correspond to the number of alternatives in the boxing type that’s being replaced. UnfoldResult can be either an object with two fields, or undefined (which can be thought of as an object with zero fields). The result of our CPS transformation is a function with two arguments and a function with zero arguments. The implication should be clear to anyone who is familiar with Scott encodings: we can apply this optimization to functions which returns more complex algebraic data types by providing continuations which are equivalent to those data types’ Scott encodings. ↩.</p>
+<p style="margin-top: 25px;">
+<a href="https://jnkr.tech/blog/unboxed-multiple-returns" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-sims-developer-vows-our-values-are-unchanged-as-it-teases-mul-388277.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #388277. The Sims developer vows "our values are unchanged," as it teases multiple projects from post-Saudi-owned EA
+        </a>
+        
+        <a href="consilium-when-multiple-llms-collaborate-394461.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #394461. Consilium: When Multiple LLMs Collaborate
+        </a>
+        
+        <a href="how-to-shut-down-a-nodejs-api-without-dropping-requests-394175.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #394175. How to Shut Down a Node.js API Without Dropping Requests
+        </a>
+        
+        <a href="tech-report-kalshi-exits-utah-as-state-moves-to-drop-14-criminal--394085.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #394085. Tech Report: Kalshi exits Utah as state moves to drop 14 criminal charges without prejudice
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

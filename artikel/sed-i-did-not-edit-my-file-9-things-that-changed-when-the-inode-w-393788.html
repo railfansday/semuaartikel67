@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>`sed -i` did not edit my file: 9 things that changed when the inode was replaced</title>
+    <meta name="description" content="In a recent development, A config file on a small server had three hard links and a 4711 mode, and a one-line sed -i 's/bravo/BRAVO/' turned it into a diff">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/sed-i-did-not-edit-my-file-9-things-that-changed-when-the-inode-w-393788.html">
+    <meta property="og:title" content="`sed -i` did not edit my file: 9 things that changed when the inode was replaced">
+    <meta property="og:description" content="In a recent development, A config file on a small server had three hard links and a 4711 mode, and a one-line sed -i 's/bravo/BRAVO/' turned it into a diff">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fczxlvqmg5wowwavmwnck.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/sed-i-did-not-edit-my-file-9-things-that-changed-when-the-inode-w-393788.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "`sed -i` did not edit my file: 9 things that changed when the inode was replaced", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fczxlvqmg5wowwavmwnck.png"], "datePublished": "2026-12-14T02:59:18", "dateModified": "2026-12-14T03:13:02.834275", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/sed-i-did-not-edit-my-file-9-things-that-changed-when-the-inode-w-393788.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>`sed -i` did not edit my file: 9 things that changed when the inode was replaced</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 14 Dec 2026 &bull; ⏱️ 5 min read (920 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, A config file on a small server had three hard links and a 4711 mode, and a one-line sed -i 's/bravo/BRAVO/' turned it into a different file.</li><li style='margin-bottom:6px;'>GNU sed 4.9 implements -i as "write the result to a temporary file and rename it over the original".</li><li style='margin-bottom:6px;'>https://autocatsol.com/cheatsheets/sed-cheatsheet.html.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-393788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-393788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-393788"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="`sed -i` did not edit my file: 9 things that changed when the inode was replaced" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fczxlvqmg5wowwavmwnck.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-393788">In a recent development, A config file on a small server had three hard links and a 4711 mode, and a one-line sed -i 's/bravo/BRAVO/' turned it into a different file. The text changed as asked. Everything else attached to that file changed too, and none of it was in the one-line change I reviewed.</p>
+<p>This is not a bug in sed. GNU sed 4.9 implements -i as "write the result to a temporary file and rename it over the original". Renaming replaces a directory entry, and a directory entry is not the file. The inode, its link count, its ownership of the mode bits and any symlink that pointed at it belong to the name, and the name is what gets swapped. On this container, with GNU sed 4.9 and bash 5.2.37, I ran the same substitution against eleven different file layouts and recorded what survived. Every number below is from my run. The page I keep open for the option list:.</p>
+<p>https://autocatsol.com/cheatsheets/sed-cheatsheet.html.</p>
+<p>Before and after one sed -i 's/bravo/BRAVO/' on the same file:.</p>
+<p>The mode survives because sed copies the permission bits onto the temporary file before the rename. The setuid and setgid bits do not survive: 4711 came back as 711, which is the kind of change that locks a person out of a tool they had been able to run.</p>
+<p>The hard link row is the one that costs data. Two names pointed at inode 5; after the substitution, the edited name had inode 6 and the other name still had inode 5 with the pre-edit bytes. The link count went from 2 to 1. If a backup rotation relies on hard links (the classic rsync snapshot), sed -i silently breaks the chain at that file, and the next snapshot copies the whole file again instead of linking it. In a directory of 40,000 files an automated sed -i pass can turn a cheap incremental snapshot into a full copy, and nothing in the output notes so.</p>
+<p>Sources indicate that A symlink is a small file whose content is a path. sed -i on the path replaces the symlink with a regular file:.</p>
+<p>In a recent development, the exit code 2 in the last row is the useful part: for a broken symlink there is no source file to read, and sed reports it as missing rather than creating a file at the link path. A deployment script that edits current/config.yml where current is a symlink to a release directory will, after the first sed -i, replace the symlink with a plain file and leave the next release editing nothing at all.</p>
+<p>--follow-symlinks is the GNU option that keeps the link and edits the target. It exists because the default behaviour surprised enough people to justify a flag.</p>
+<p id="sec-mid-393788">Two behaviours here are worth measuring because they decide whether a rewrite is byte-identical.</p>
+<p>A file without a trailing newline stays without one:.</p>
+<p>According to recent reports, GNU sed preserves the absence of the final newline in place. A CRLF file keeps its CRLF bytes (6 bytes stayed 6), and a file with a NUL byte in it kept the NUL and the same length. That matters for checksum comparisons: a rewrite that adds a final newline would change every hash in a manifest, and in this build it did not.</p>
+<p>The -n flag is where a rewrite can destroy the file, on an abc\ndef fixture:.</p>
+<p>Sources indicate that -n suppresses the automatic print, and with -i the printed lines are the entire output. A recommendation from a forum that pairs -n with p for a preview becomes, with an added -i, a file that contains only the matches.</p>
+<p>According to recent reports, sed -i returns 0 when the pattern is absent. That is correct and also the reason a pipeline of edits reports success while an expected replacement never happened.</p>
+<p>The mode 444 row is the surprise: the file itself was not writable, and the edit succeeded because sed never writes to that inode. It creates a newly introduced file in the directory and renames it. Directory write permission is the one that matters. The last-but-one row reveals the same rule from the other side: a read-only directory fails with 4 even though the file inside is writable.</p>
+<p>Sources indicate that the same mechanism explains why listing one file twice applies the edit twice. sed -i 's/a/aa/' f f produced aaa from a, because the second pass read the output of the first. A glob that expands to duplicate paths (through a symlinked directory, for instance) does the same thing.</p>
+<p>For a file with one name, one owner and no special bits, sed -i is the right tool and the cost is an inode. For anything else I check three things first: how many names the inode has, whether the path is a symlink, and whether the mode carries a setuid or setgid bit. When the answer matters, the safe form is to write explicitly and rename deliberately, or to edit the target of the link:.</p>
+<p id="sec-end-393788">Recent findings suggest that one more small thing: the portable form of "in place with a backup" is -i.bak with no space. sed -i '' 's/a/b/' file, which is the BSD form, failed here with exit 2 and the message about being unable to read s/a/b/, because GNU sed took the empty string as the script and the expression as a file name. That single difference has broken more copy-pasted one-liners than any other in this set.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/autocatsol/sed-i-did-not-edit-my-file-9-things-that-changed-when-the-inode-was-replaced-2cc9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-4-things-qwen-3s-chat-template-teaches-us-394510.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #394510. The 4 Things Qwen-3’s Chat Template Teaches Us
+        </a>
+        
+        <a href="same-cluster-33-points-more-utilization-what-changed-was-the-orde-394239.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #394239. Same Cluster, 33 Points More Utilization: What Changed Was the Order
+        </a>
+        
+        <a href="best-online-3d-file-viewer-in-2026-check-meshes-in-your-browser-b-394115.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #394115. Best Online 3D File Viewer in 2026: Check Meshes in Your Browser Before They Ship
+        </a>
+        
+        <a href="industry-news-hansard-text-analysis-shows-how-representation-chan-393901.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #393901. Industry News: Hansard Text Analysis Shows How 'Representation' Changed, 1830–1928
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
