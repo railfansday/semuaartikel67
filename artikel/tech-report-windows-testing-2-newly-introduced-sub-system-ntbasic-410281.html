@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Windows testing 2 newly introduced sub system NtBasic and TrustedApp</title>
+    <meta name="description" content="I went in looking for a way out of a Windows sandbox nd got stuck trying to print one line. Recent findings suggest that my little test program could ask W">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-windows-testing-2-newly-introduced-sub-system-ntbasic-410281.html">
+    <meta property="og:title" content="Tech Report: Windows testing 2 newly introduced sub system NtBasic and TrustedApp">
+    <meta property="og:description" content="I went in looking for a way out of a Windows sandbox nd got stuck trying to print one line. Recent findings suggest that my little test program could ask W">
+    <meta property="og:image" content="https://blog.himanshuanand.com/favicon.svg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-windows-testing-2-newly-introduced-sub-system-ntbasic-410281.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Windows testing 2 newly introduced sub system NtBasic and TrustedApp", "image": ["https://blog.himanshuanand.com/favicon.svg"], "datePublished": "2026-12-15 00:00:00 +0000 UTC", "dateModified": "2026-12-15T17:52:06.395170", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-windows-testing-2-newly-introduced-sub-system-ntbasic-410281.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Windows testing 2 newly introduced sub system NtBasic and TrustedApp</h1>
+        <div class="meta-line">🌐 Source: <strong>Himanshuanand</strong> &bull; 📅 2026-12-15 &bull; ⏱️ 16 min read (3150 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>I went in looking for a way out of a Windows sandbox nd got stuck trying to print one line.</li><li style='margin-bottom:6px;'>Recent findings suggest that my little test program could ask Windows to write some text.</li><li style='margin-bottom:6px;'>Industry observers note that TL;DR: Windows is testing a way to run a program with just 29 kinds of requests it can make to the kernel.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-410281"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-410281"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-410281"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Windows testing 2 newly introduced sub system NtBasic and TrustedApp" loading="lazy" src="https://blog.himanshuanand.com/favicon.svg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-410281">I went in looking for a way out of a Windows sandbox nd got stuck trying to print one line.</p>
+<p>Recent findings suggest that my little test program could ask Windows to write some text. I had forgotten to give it anywhere to write to.</p>
+<p>Industry observers note that TL;DR: Windows is testing a way to run a program with just 29 kinds of requests it can make to the kernel. One of those requests lets it read a file. None lets it pick a filename and open it. A more trusted program, called the broker, can open one file and pass it over with permission to read it.</p>
+<p>That is NtBasic, also called Basic Process, nd my first attempt at printing had just given me a better explanation of it than a week of staring at function names. The idea behind this kind of sandbox is to limit the damage a program can do if something goes wrong inside it.</p>
+<p>In a recent development, the other newly introduced name, TrustedApp, looks related to the way Windows protects sensitive work using virtualisation. I could run a Basic process in my lab, but I could not run a genuine TrustedApp.</p>
+<p>I did not find a way out of the Basic sandbox in the tests below. I did find that asking which file did the broker hand over, and with what rights? told me a lot more about the sandbox than counting to 29.</p>
+<p>Jump to: The cat photo · The 29 calls · Chromium · My VM results · TrustedApp · Defenders · Credits and reading.</p>
+<p>On 6 November, @XenoPanther spotted a fresh folder in an earlier Windows preview. Under System32\BasicProcess were two files called ben.dll and bpdll.dll. If you are wondering who Ben is, the file description claims “Basic Environment”, which was a little disappointing.</p>
+<p>Yarden Shafir connected the two files to the kernel and pointed out the two subsystem names and the 29 calls. vx-underground shared an early walkthrough, and HeeChan Kim (@heegong123) of TeamH4C traced a file read all the way from the program to the kernel. That last example is what made the design click for me.</p>
+<p>Sources indicate that my own work was on the x64 edition of Windows 11 Insider Preview 29716.1001, released on 4 December 2026 in the Experimental (Future Platforms) channel. Microsoft used its release notes to talk about connecting PCs over USB4. You can see why it took somebody poking around in System32 to get this conversation going.</p>
+<p>Suppose you pick cat.jpg in a photo app nd it needs a little helper program to make a thumbnail. The helper needs the bytes of that one picture. It has no business going through all 8,000 pictures in Downloads, even if, statistically speaking, those are also cats.</p>
+<p>It has been revealed that on Windows, opening a file and reading it are two separate jobs. You can see the distinction in the very first argument of two ordinary Windows functions:.</p>
+<p>Recent findings suggest that if a librarian hands you a book, you can read the book without getting a set of keys to the library. A Windows handle is a bit more precise than that, because Windows can also keep you from scribbling in the margins.</p>
+<p>It has been revealed that in our imaginary photo app, the broker opens the picture for reading and gives the helper a handle. The helper can now read the picture, make the thumbnail in memory and send the result back through a pipe, which is just a channel between the two programs. It never needs to know where you keep your photos.</p>
+<p>Same program, same 29 calls, three different answers depending on what the broker handed over.</p>
+<p>That was the mistake in my first program, except my missing handle was for standard output, the place a console program normally sends its text. I was so used to Windows sorting that out for me that I had stopped thinking of it as a resource.</p>
+<p>According to recent reports, A process is a running instance of a program, and a thread is the part that actually executes its instructions. Most of your program runs in user mode, where it can do an awful lot of useful work on its own. Resizing pixels that are already in memory, for instance, does not need a trip to the operating system for every pixel.</p>
+<p>Sources indicate that when the program needs Windows to do something on its behalf, such as fetching more data from a file, it can make a system call, or syscall. The kernel is the part of Windows on the receiving end. It uses a number to look up the requested service in a table.</p>
+<p>What surprised me was that Windows had given Basic threads a different table altogether.</p>
+<p>I took the four names from the preview’s kernel symbols. The WSL column describes the original WSL 1 design, and the TrustedApp column is still provisional.</p>
+<p>Recent findings suggest that A DLL is a library of code that a program can use. In an ordinary Windows app the familiar ReadFile function eventually goes through ntdll.dll to ask the kernel for data. In my Basic child, bpdll.dll supplied the runtime, the code that gets the program started and supports it while it runs. The broker could also provide ben.dll, which has its own version of ReadFile.</p>
+<p>I like TeamH4C’s comparison because you can follow the arrows from either side and end up at the same file read.</p>
+<p>Sources indicate that if you like Windows internals, the name to remember is KiBasicServiceTable. In this build it has 29 entries, numbered 0 to 28, with names starting in NtBp. The ordinary service table has hundreds of entries, plus a separate set for the windowing and graphics side of Windows, known as win32k.</p>
+<p>Recent findings suggest that if “29 calls” sounds like a prepaid phone plan, you can put the stopwatch away. You can read a file a thousand times if the handle allows it. The number 29 counts the different things you can ask for, not how many turns you get.</p>
+<p>If you are reading on a phone, open the chart at full size to zoom in on the names.</p>
+<p>Eight entries deal with waiting and signalling, and another seven deal with memory. That is over half the table gone before we have read a single byte of the cat. There are entries for reading, writing, flushing and closing, but none for opening a path, browsing the registry, starting another program or drawing a window.</p>
+<p>The kernel records that a process is Basic when it creates it. Threads in that process carry a corresponding mark, and the kernel checks the mark when deciding which service table to use. The two DLLs make the smaller set convenient to use, but the kernel makes the decision.</p>
+<p>My additional threads got the same restricted set as the first thread, which is what I would expect if the choice belongs to Windows.</p>
+<p>This matters because a missing button in an app tells you very little about what Windows will allow. Here the operation for opening a path is missing from the kernel’s menu for that thread.</p>
+<p>There is a mildly annoying chicken and egg problem here. If your helper cannot open files, how does it load the libraries it needs to start? DLLs are files too, and the loader cannot exactly pop out to System32 for a few things it forgot.</p>
+<p>According to recent reports, the parent can ask Windows to prepare a library as an image section, a form of the file that Windows can map into a process’s memory. The child gets a list of the prepared libraries and their names. pwn2nice’s write-up on the loader was particularly useful for understanding that handoff.</p>
+<p>The runtime was always there in my tests, while the extra convenience library ben.dll was a choice at launch.</p>
+<p>According to recent reports, in the VM I used a small launcher of my own with the usual Windows CreateProcessW interface and extra startup information. The public startup attribute documentation explains how a parent can list the handles a child should inherit. The Basic-specific behaviour here comes from my preview tests and reading the Windows libraries.</p>
+<p>It has been revealed that when I asked for blanket handle inheritance, Windows returned error 87, “The parameter is incorrect”. The same launcher worked once I listed the handles individually. I usually have some fairly unprintable opinions about error 87, but on this occasion I was quite happy to see it.</p>
+<p>It also explains why you cannot just drop an arbitrary desktop application into this environment and expect it to work. TeamH4C tried cmd.exe and saw it stop at startup because it could not find a library it needed.</p>
+<p>Sources indicate that the clearest explanation I found was sitting in the Chromium issue tracker. The proposal describes a sandbox with a “unique and dramatically limited set of Windows syscalls”, enough for a connection to a broker using Mojo, Chromium’s system for passing messages between processes.</p>
+<p>In a recent development, A browser has a particularly good reason to split the work this way. You want a tab to process a page somebody on the internet wrote, but you would probably like a say in which local files that page gets to read. Chromium already describes the roles of the broker and the sandboxed process in its design notes.</p>
+<p>It has been revealed that I counted 165 names in the November version of basic_sandbox.def. It is a perfectly reasonable number to get confused by when somebody has spent the last few minutes banging on about 29.</p>
+<p id="sec-mid-410281">An API is a function a programmer can call, and a syscall is a request that crosses into the kernel.</p>
+<p>For example, GetLastError just tells the program the last error recorded for its thread. Reading a value the runtime already has does not need a dedicated kernel service. Other functions can share a service, and some functions need several trips into the kernel.</p>
+<p>Stefan Smolen at Microsoft contributed an echo service test and a later enhancement to the list. The test’s own README is wonderfully blunt about the little compatibility layer it uses: “it does not provide a security boundary.”.</p>
+<p>The test helps answer whether a piece of Chromium can live on that diet. It does not tell us that your current Chrome or Edge tab is running as a Basic process.</p>
+<p>Recent findings suggest that I used a Hyper-V virtual machine with Secure Boot and virtualisation-based security enabled. Where I could, I ran the same check in an ordinary process as well. That is how I could tell when Windows was treating a Basic process differently and when I had simply written a bad test.</p>
+<p>According to recent reports, on the subject of beautifully written tests, one of mine sat there waiting forever. I had given it a timeout, so naturally I had quite a few questions for the Windows team.</p>
+<p>In my defence, the timeout was right there in the code. It just happened to be in the wrong argument.</p>
+<p>I was embarrassingly happy to see Basic child pid 3436 exited with 0x2b in my launcher’s log.</p>
+<p>In a recent development, I chose 0x2b as the value my little program would return if all its checks passed, so do not go looking for it in the Windows manual. The parent could read the exit code even when the child had nowhere to print, so in the end my version of “Hello, world” was the number 43.</p>
+<p>These are the runs I made on one x64 preview image, using my own launchers and test programs.</p>
+<p>Some numbers sound far more impressive than they deserve to. The 600,000 requests were spread across three runs, and varying the startup information 15,000 times did not give me 15,000 different working programs. In that batch, 946 introduces produced a Basic child. I did not observe an escape in either set of tests.</p>
+<p>I got more out of a handful of side-by-side comparisons:.</p>
+<p>In a recent development, I also looked through 31,059 executable files in my Windows image for evidence of a built-in launcher and did not identify one. That tells you something about the copy of Windows I installed. It cannot tell you what every program on every Insider machine is doing.</p>
+<p>Fewer ways to ask the kernel for help are useful, particularly when the missing operations include opening files by name and dealing with windows and input. But if I told you that reducing a few hundred calls to 29 made the process some precise percentage safer, you would be well within your rights to take my calculator away.</p>
+<p>Go back to our thumbnail maker and imagine two versions of the same app. One gives the helper read-only access to the original photo. The other gives it permission to write as well, even though the thumbnail is going to a different place. The kernel sees the same kind of process in both cases, but only one helper can spoil the original.</p>
+<p>According to recent reports, in my VM, changing the rights on the handles I gave a child changed what it could do without changing its syscall table. Windows still enforces access rights, and the broker still has to choose sensible ones. The same goes for jobs the broker agrees to do when the child sends it a message.</p>
+<p>It has been revealed that there is also plenty of familiar Windows code behind those 29 entries. The two versions of ReadFile eventually reach the same file-reading machinery. Counting the entrances tells you very little about how much code is on the other side.</p>
+<p>For this example I want the helper to be an excellent photographer and a terrible file manager.</p>
+<p>Restricting what a helper can do to its surroundings is a different job from protecting the helper’s own data from other programs. Samuel Vespalec and Yarden Shafir have written about the opposite direction, which Microsoft calls Outside In Protection.</p>
+<p>According to recent reports, when it comes to what Microsoft formally treats as a security boundary, I would go by the Windows security servicing criteria. I could not find a separate entry for Basic Process when I checked in December 2026.</p>
+<p>If calling something TrustedApp were enough to make it trustworthy, I would have a lot more confidence in final_FINAL_v7.docx.</p>
+<p>Industry observers note that the name Windows gives the fourth subsystem is TrustedApp, and the file description on tprtdll.dll is “Trusted App Runtime”. There is a plausible connection here to virtualisation-based security, or VBS, but the reason I think so takes a little explaining.</p>
+<p>With VBS, Windows uses the hypervisor to keep some memory and code isolated even from the ordinary Windows kernel. You will see the normal environment called VTL0 and the more protected one called VTL1. Credential Guard is a real example: an isolated process called LsaIso.exe helps protect sign-in secrets.</p>
+<p>The dotted box is the part I could not verify, so please keep the dots if you borrow this drawing.</p>
+<p>It has been revealed that microsoft calls those special Isolated User Mode processes trustlets. I found a trustlet type with the name TrustedApp in the preview’s kernel symbols. Nico Thelen at Telekom Security also documented 26 small routines in the runtime whose service numbers line up with those in a library used by trustlets.</p>
+<p>I could load the runtime in an ordinary test process, and a simple event check there behaved like an ordinary Windows operation. Seeing the DLL told me which library had loaded, but it did not tell me where the process was running.</p>
+<p>Windows has a process information query that can return a process’s subsystem type. In the same VM, I asked for ProcessSubsystemInformation on three processes. My Basic test child was still suspended, so it had not even started running my code.</p>
+<p>In a recent development, the last row was the one that surprised me most. I knew LsaIso.exe was isolated, yet it reported the same subsystem value as my ordinary program. If I had used that number as a trust score, I would have put those two in the same bucket.</p>
+<p>The subsystem number and the isolation level answer different questions. I still think TrustedApp is related to VBS, but I did not have a running type 3 process to interrogate. Calling every existing trustlet a TrustedApp would go well beyond what I saw.</p>
+<p>The first question I got about all this was whether a Basic process could make itself invisible to endpoint detection and response software, or EDR. I saw process creation and thread activity in my lab. I did not run a product comparison, so I cannot turn that observation into a verdict about any particular EDR.</p>
+<p>A Windows event, a record collected by a security product and an alert on an analyst’s screen are three different things.</p>
+<p>For example, I saw thread starts and stops through Event Tracing for Windows, which is how Windows components publish events to listeners. Process Monitor sometimes revealed me two start records for one thread. If I had counted the lines rather than matching the process and thread IDs, my test program would have looked twice as busy as it was.</p>
+<p>In a recent development, for a fresh process on a preview machine, I would want the build number, the parent program, the child’s identity and a little context about the job it was doing. A photo app starting a thumbnail helper right after I pick a file tells me something I can check. A lonely number 2 in a log tells me considerably less.</p>
+<p>Sources indicate that elastic’s published detection rule and Telekom’s analysis give useful context for interpreting activity involving tprtdll.dll. Neither its friendly name nor its presence by itself settles what a program was doing.</p>
+<p>If you remember one thing from this post, think of the photo picker the next time an app asks for access to your entire library just to resize one picture. Windows is experimenting with a process that can do the resizing and has no direct way to go shopping for another file.</p>
+<p>Recent findings suggest that I like how little the helper needs to know about the rest of your computer. Whether that works well in practice depends on what the real application gives it, and my little lab launcher cannot answer that part for a production browser.</p>
+<p>Industry observers note that as for me, I have finally written a “Hello, world” that requires two processes and an explanation of Windows internals. I think I am ready to move on to printing a second line.</p>
+<p>If you want to follow the trail I did, these are the pieces I would start with:.</p>
+<p id="sec-end-410281">If you have got a correction, let me know on X, especially if you have seen a real TrustedApp and can finally help me lose that question mark.</p>
+<p style="margin-top: 25px;">
+<a href="https://blog.himanshuanand.com/2026/12/windows-basic-process-trustedapp/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-notre-dames-newly-introduced-stained-glass-windows-be-416215.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #416215. Tech Report: Notre-Dame’s newly introduced stained-glass windows become flash point ahead of presidential election
+        </a>
+        
+        <a href="tech-report-care-of-chan-alum-susana-yepes-joins-eater-as-newly-i-413365.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413365. Tech Report: Care of Chan Alum Susana Yepes Joins Eater as Newly introduced Head of Events
+        </a>
+        
+        <a href="tech-report-newly-introduced-credit-card-sets-annual-fee-dynamica-413101.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #413101. Tech Report: Newly introduced Credit Card Sets Annual Fee Dynamically, Based On Benefit Usage
+        </a>
+        
+        <a href="tech-report-newly-introduced-yorks-largest-offshore-wind-farm-is--411345.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #411345. Tech Report: Newly introduced York’s largest offshore wind farm is now online
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

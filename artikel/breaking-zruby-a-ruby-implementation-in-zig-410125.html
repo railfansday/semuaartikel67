@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: ZRuby: A Ruby Implementation in Zig</title>
+    <meta name="description" content="A Ruby implementation written in Zig, built on the Prism parser, and MMTk garbage collector. ZRuby is a Ruby implementation written in Zig. ZRuby targets R">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/breaking-zruby-a-ruby-implementation-in-zig-410125.html">
+    <meta property="og:title" content="Breaking: ZRuby: A Ruby Implementation in Zig">
+    <meta property="og:description" content="A Ruby implementation written in Zig, built on the Prism parser, and MMTk garbage collector. ZRuby is a Ruby implementation written in Zig. ZRuby targets R">
+    <meta property="og:image" content="https://opengraph.githubassets.com/3e6e76bab0b99eee771b51bbdae2daddf74021508361f02c2ab2c13ed2927439/tenderlove/zruby">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/breaking-zruby-a-ruby-implementation-in-zig-410125.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: ZRuby: A Ruby Implementation in Zig", "image": ["https://opengraph.githubassets.com/3e6e76bab0b99eee771b51bbdae2daddf74021508361f02c2ab2c13ed2927439/tenderlove/zruby"], "datePublished": "2026-12-15T15:31:05", "dateModified": "2026-12-15T17:51:58.444313", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/breaking-zruby-a-ruby-implementation-in-zig-410125.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: ZRuby: A Ruby Implementation in Zig</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 10 min read (1935 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A Ruby implementation written in Zig, built on the Prism parser, and MMTk garbage collector.</li><li style='margin-bottom:6px;'>ZRuby is a Ruby implementation written in Zig.</li><li style='margin-bottom:6px;'>The compiler is an optimizing compiler, so it takes more liberties with Ruby than CRuby's YARV compiler.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-410125"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-410125"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-410125"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Breaking: ZRuby: A Ruby Implementation in Zig" loading="lazy" src="https://opengraph.githubassets.com/3e6e76bab0b99eee771b51bbdae2daddf74021508361f02c2ab2c13ed2927439/tenderlove/zruby" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-410125">A Ruby implementation written in Zig, built on the Prism parser, and MMTk garbage collector.</p>
+<p>ZRuby is a Ruby implementation written in Zig. ZRuby targets Ruby master (currently 4.1). It uses MMTk for the GC implementation and Prism as the parser. The object relationships and internals are very similar to CRuby. The virtual machine uses registers and a register transfer language.</p>
+<p>The compiler is an optimizing compiler, so it takes more liberties with Ruby than CRuby's YARV compiler.</p>
+<p>It has been revealed that I initially wrote ZRuby as a way to play with compiler techniques before implementing them in ZJIT. But working with Ruby and Zig together made me wonder how far I could take the project. My goal now is to write a Ruby implementation in Zig that makes language level trade-offs: trading language features for speed or ease of implementation. Don't expect ZRuby to be 100% compatible with CRuby. Expect it to be VERY compatible with commonly used code and idioms, and incompatible with rarely used features.</p>
+<p>ZRuby is slower than CRuby today, but the goal is high speed on large Ruby applications — combining ahead-of-time (AOT) compilation over large compilation units with a speculative JIT for dynamic code.</p>
+<p>ZRuby already runs a substantial subset of Ruby 4.1:.</p>
+<p>Get real-world Ruby applications, gems, and test suites running reliably:.</p>
+<p>Build out the middle-end optimizations that both AOT and JIT code generation depend on:.</p>
+<p>Move from single-method bytecode interpretation to native code generation optimized for large Ruby apps:.</p>
+<p>ZRuby is developed on macOS (arm64), and CI also runs on x86_64 Linux. Other platforms probably don't work yet.</p>
+<p>If you already cloned without --recursive, run git submodule enhancement --recursive --init.</p>
+<p>The binary ends up in zig-out/bin/zruby.</p>
+<p>I recommend running unit tests like this:.</p>
+<p>Boot allocates a lot of Ruby objects, so Debug builds make the tests several times slower. To run a subset of unit tests, pass -Dtest-filter:.</p>
+<p>ZRuby's own Ruby-level tests live in test/ruby, one test_*.rb file per area, written against the small runner in test/ruby/helper.rb:.</p>
+<p>In a recent development, each file is its own build step, so files run in parallel, and a passing file isn't rerun until it or ZRuby changes. A passing run prints nothing. -Drtest-filter='substring of path' picks files, and -Drtest-name=test_name (or -Drtest-name=/pattern/) picks tests. To run one file directly, use zig-out/bin/zruby run test/ruby/core/numeric/test_to_s.rb -n test_name.</p>
+<p>CRuby's bootstrap tests run against ZRuby too, from the test/cruby submodule:.</p>
+<p>It has been revealed that assertions listed in test/btest/known_failures.txt are skipped, so the step fails only on a fresh failure. zig build btest -- --all also runs the known failures and lists the ones that pass now, and -- --record rewrites the list.</p>
+<p>Ruby specs (spec/ruby, run via spec/mspec) can be run individually or as the full CI suite:.</p>
+<p>zruby runs code like ruby does:.</p>
+<p>Common execution flags (accepted by both zruby and zruby run):.</p>
+<p>In a recent development, ZRuby ships with a code formatter. By default the formatter uses Standard rules.</p>
+<p>You can format your code like this:.</p>
+<p>Useful formatter flags include -n/--dry-run (print formatted output without modifying files), --check (exit 1 if any file would change), and --verify (re-parse output to verify AST preservation).</p>
+<p>If you're working in a Rails codebase, and you want to use the Rails Omakase rules, add the --rails flag:.</p>
+<p>If you're working in Rails itself:.</p>
+<p>If you're me (@tenderlove), or you like Seattle style:.</p>
+<p>ZRuby is meant to be "mostly compatible" with CRuby. The idea is to maximize "bang for your buck" changes. Any incompatibilities will be justified by improvements to performance or security, and will hopefully be small enough as to not impact "normal" code. Below is a non-exhaustive list of incompatibilities.</p>
+<p>ZRuby doesn't allow you to call aliases of eval or binding. For example the following code gives you an error:.</p>
+<p>Since people aren't allowed to call aliases of eval, ZRuby can make optimizations on local variables that CRuby cannot.</p>
+<p>ZRuby only allows user code to have references to binary or UTF-8 encoded strings. If you have a binary string that contains Shift_JIS encoded data, you must transcode it to UTF-8 before using it.</p>
+<p>You can't tag a string with any other encoding, so force_encoding only accepts UTF-8 and binary:.</p>
+<p>If you open a file with an external encoding, reads are transcoded to UTF-8 and writes are transcoded from it:.</p>
+<p>String literals default to frozen. If you want them to not be frozen, you need to opt in by adding # frozen_string_literal: false to the top of your scripts.</p>
+<p>Time objects are frozen by default (and Ractor-shareable unless attached to a non-shareable custom timezone object). Zone conversion methods such as Time#utc, Time#gmtime, and Time#localtime return a newly introduced Time instance instead of mutating the receiver in place. Time#utc and Time#gmtime return self when already UTC; Time#localtime returns self when called without an argument on a local-zone time.</p>
+<p id="sec-mid-410125">ZRuby doesn't support ruby2_keywords. You can call ruby2_keywords, but it doesn't do anything.</p>
+<p>ZRuby also doesn't support set_trace_func, trace_var, or untrace_var.</p>
+<p>In a recent development, RBS comments (#: (Integer) -&gt; String) in your code are enforced. When possible, RBS types are enforced at compile time, otherwise they will be checked at runtime, and a failed check is a fatal error that can't be rescued. In CRuby these comments do nothing, so a gem with a wrong annotation works fine there and crashes in ZRuby. See Types for details.</p>
+<p>Most core methods can't be monkey patched. I'm starting conservatively and annotating most methods as "not redefinable", but I think this restriction can be loosened. The reason for disallowing monkey patching is so that the compiler can make optimizations based on assumptions about what will happen at runtime. For example, ZRuby can do constant folding because it doesn't allow Integer#+ to be redefined. See Monkey Patch Restrictions.</p>
+<p>Recent findings suggest that C extension support is experimental, but working for real extensions compiled with mkmf. Extensions have to be compiled against ZRuby's own ruby.h, and extensions built for CRuby won't load. See docs/c-extensions.md for the handle design and details.</p>
+<p>It has been revealed that ZRuby's zlib is built on Zig's deflate implementation instead of C zlib. It's fully interoperable: data compressed by ZRuby decompresses with any zlib, and ZRuby decompresses anything zlib produces. The compressed bytes just aren't identical to C zlib's, so output sizes and the chunks yielded by Zlib::Deflate#deflate can be a little different.</p>
+<p>ZRuby has a bytecode interpreter that uses a stack and registers with an RTL representation for instructions. When possible, the interpreter tries to emulate a real CPU, so registers are reused between frames (unlike Lua).</p>
+<p>According to recent reports, the interpreter uses 19 registers (16 allocatable, 3 scratch), all of them are caller saved (at the moment). I may add callee saved registers at some point, I just haven't bothered for now.</p>
+<p>Instructions are fixed width, 64 bit integers.</p>
+<p>Industry observers note that ZRuby uses Prism to build an AST. The compiler converts the AST to a high level IR (HIR) in a CFG. The compiler uses techniques from the Braun SSA paper to convert the AST to simplified SSA CFG with a high-level IR. Optimizations are applied to the high level IR.</p>
+<p>Register allocation is an implementation of Wimmer linear scan with lifetime holes and is performed over the HIR. After registers are allocated, the HIR is converted to LIR and finally encoded for the interpreter.</p>
+<p>Industry observers note that the compiler uses a type lattice along with type information from RBS comments in the built-in classes. The built-in code is considered "trusted" and monkey patches are ignored, so it uses RBS types to optimize builtin functions.</p>
+<p>tool/gentypes/main.zig parses them at build time, with the C RBS parser from the rbs submodule, and emits the table the lattice uses.</p>
+<p>All methods in the builtin classes should have RBS comments.</p>
+<p>According to recent reports, if you add types to your code, they will be enforced at compile time if possible, otherwise they will be enforced at runtime. A failed check is a fatal error, not an exception, so it can't be rescued. For example, the following code is a fatal error:.</p>
+<p>If you declare parameter types and return types, they will be enforced. If you don't declare types, then it behaves like normal Ruby and nothing is enforced.</p>
+<p>Core class names like Integer and String always mean the core class in a type, even inside a namespace that defines its own constant with that name. If you mean your own class, qualify it. Shadowing a core class name you used in a type is a fatal error:.</p>
+<p>Recent findings suggest that instance variable types use Sorbet's RBS comment syntax. Put a #: comment above an attr_reader, attr_writer, or attr_accessor, or after an assignment in initialize. The type applies to every method in the class, so the following code is an error:.</p>
+<p>An instance variable assigned straight from a typed parameter in initialize takes that parameter's type:.</p>
+<p>This only applies when the assignment is the first write to the instance variable, at the top level of initialize, and nothing else declares its type.</p>
+<p>Each instance variable gets one type, and declaring it twice with different types is an error:.</p>
+<p>Arrays take a type argument, which is checked on every store. A failed check is a fatal error, like the others:.</p>
+<p>A Hash takes two, for its keys and its values:.</p>
+<p>An Array or Hash bound with type arguments can't have instance variables.</p>
+<p>Recent findings suggest that you can specify that certain methods can't be monkeypatched by using @frozen. For example the following code will raise an exception when you try to redefine the name method:.</p>
+<p>You can also specify that subclasses are not allowed to implement certain methods by using the @final directive. For example the following code will raise an exception:.</p>
+<p># @final also works on a class definition to prevent subclassing it.</p>
+<p>I want to do some optimization that CRuby can't do, so I don't allow certain methods to be monkey patched by default. For example, Integer#+ can't be monkey patched:.</p>
+<p>If you really want to relax these restrictions (builtin redefinition, @frozen/@final locks, and RBS type checks), pass ZRUBY_RELAXED=1.</p>
+<p>ZRuby has two collectors, and both of them move objects. The default is a simple semi-space copying collector written in Zig, meant for testing. The real collector is MMTk. To build with MMTk, do zig build -Dgc=mmtk.</p>
+<p>ZRuby doesn't have a GVL. Instead, Ruby threads are green threads, and each Ractor runs its threads on a single OS thread. IO is non-blocking under the hood (kqueue on macOS, epoll on Linux) and calls in to the thread scheduler. User code looks blocking (so calling file.read looks like a blocking operation), but it yields to other threads while it waits.</p>
+<p>Ractors are the only way to get true CPU parallelism.</p>
+<p>I didn't want to build my own regular expression engine, so ZRuby embeds Onigmo from CRuby. ZRuby's garbage collector allows objects (including strings) to move, but Onigmo depends on the string buffer being stable. Because of this, doing a regular expression match in ZRuby will block all green threads on that Ractor. Eventually I would like to rewrite Onigmo in Zig so that we can make it "movable object aware" and unblock green threads.</p>
+<p>Industry observers note that pull requests are only accepted from vouched contributors. See CONTRIBUTING.md for how to get vouched, how changes are reviewed, and the policy on AI-assisted contributions, and please follow the Code of Conduct.</p>
+<p id="sec-end-410125">ZRuby is licensed under the Apache License 2.0. Bundled third-party code (Prism, Onigmo, MMTk, and parts of CRuby) keeps its own license.</p>
+<p style="margin-top: 25px;">
+<a href="https://github.com/tenderlove/zruby" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-senior-implementation-engineer-at-clutch-414958.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414958. Breaking: Senior Implementation Engineer at Clutch
+        </a>
+        
+        <a href="latest-update-senior-implementation-engineer-at-clutch-414948.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #414948. Latest Update: Senior Implementation Engineer at Clutch
+        </a>
+        
+        <a href="the-n-implementation-details-of-rlhf-with-ppo-405642.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #405642. The N Implementation Details of RLHF with PPO
+        </a>
+        
+        <a href="democrats-fear-high-profile-losses-have-entrenched-the-presidenti-417724.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #417724. Democrats fear high-profile losses have entrenched the presidential gender barrier
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

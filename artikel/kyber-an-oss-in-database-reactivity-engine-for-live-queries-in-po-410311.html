@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kyber – An OSS in-database reactivity engine for live queries in Postgres</title>
+    <meta name="description" content="Kyber is a Postgres extension that turns any deterministic SELECT into a live query, including joins, aggregates, CTEs, and window functions. Any Postgres ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/kyber-an-oss-in-database-reactivity-engine-for-live-queries-in-po-410311.html">
+    <meta property="og:title" content="Kyber – An OSS in-database reactivity engine for live queries in Postgres">
+    <meta property="og:description" content="Kyber is a Postgres extension that turns any deterministic SELECT into a live query, including joins, aggregates, CTEs, and window functions. Any Postgres ">
+    <meta property="og:image" content="https://kybersql.com/og/whitepaper.png?a2f8b9e864f29353">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/kyber-an-oss-in-database-reactivity-engine-for-live-queries-in-po-410311.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Kyber – An OSS in-database reactivity engine for live queries in Postgres", "image": ["https://kybersql.com/og/whitepaper.png?a2f8b9e864f29353"], "datePublished": "2026-12-15T16:42:00", "dateModified": "2026-12-15T17:52:07.734726", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/kyber-an-oss-in-database-reactivity-engine-for-live-queries-in-po-410311.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Kyber – An OSS in-database reactivity engine for live queries in Postgres</h1>
+        <div class="meta-line">🌐 Source: <strong>Kybersql</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 11 min read (2238 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Kyber is a Postgres extension that turns any deterministic SELECT into a live query, including joins, aggregates, CTEs, and window functions.</li><li style='margin-bottom:6px;'>Any Postgres driver can speak the SQL protocol directly, or use kybersql (a drop-in for postgres.js):.</li><li style='margin-bottom:6px;'>According to recent reports, kyber is built for server-side application queries on self-hosted Postgres 14 or later, where your backend holds subscriptions and fans row edits out to clients over WebSockets, SSE, or RPC.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-410311"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-410311"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-410311"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Kyber – An OSS in-database reactivity engine for live queries in Postgres" loading="lazy" src="https://kybersql.com/og/whitepaper.png?a2f8b9e864f29353" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-410311">Kyber is a Postgres extension that turns any deterministic SELECT into a live query, including joins, aggregates, CTEs, and window functions.</p>
+<p>Any Postgres driver can speak the SQL protocol directly, or use kybersql (a drop-in for postgres.js):.</p>
+<p>According to recent reports, kyber is built for server-side application queries on self-hosted Postgres 14 or later, where your backend holds subscriptions and fans row edits out to clients over WebSockets, SSE, or RPC. Individual subscriptions are bounded by default (100,000 rows and 8 MB of JSON output), and a larger dataset is paged with LIMIT or a keyset cursor, each page its own live query. It is not an offline-first browser store, an unbounded CDC log, or a streaming engine for multi-table analytical joins.</p>
+<p>Kyber runs one background worker per active database, keeping WAL decoding, query reruns, and row diffing inside Postgres.</p>
+<p>Every delivered state is either the whole result Postgres returned under a REPEATABLE READ snapshot, or a delta update built from keyed probes at that snapshot and audited continuously against full runs. Queries that rerun in the same batch share one REPEATABLE READ snapshot. For read-your-writes consistency, live.awaitTxId(txid) and live.sync() wait until decoding reflects the caller's committed writes without blocking behind unrelated slow queries. After a worker restart, slot invalidation, or slow-client eviction, the client recovers automatically with a full-result resync.</p>
+<p>Static SQL parsing and EXPLAIN cannot capture what a query actually reads at runtime. They miss scans hidden inside row-level security policies, SQL and PL/pgSQL functions, nested-loop joins that probe an inner table with keys discovered mid-query, and which rows a LIMIT scan returned before stopping.</p>
+<p>Kyber installs an ExecutorStart_hook while a live query runs and records every scan node it starts. Take this query with an index on todos(owner):.</p>
+<p>As Postgres executes that strategy, the observer records a read set:.</p>
+<p>A commit can change a query's result only by making some scan return different rows. Take the first such scan in execution order: every earlier scan returned the same rows, so this scan ran with the same keys recorded on the last run. The commit must therefore insert or update a row into a recorded range, or update or delete a row whose key the scan returned.</p>
+<p>For a top-level LIMIT (without OFFSET) directly over an ordered B-tree index scan, the recorded range tightens further to a watermark bound at the last returned row (ties included), so appends past the page never wake the query. This read-set argument holds as long as execution is deterministic (enforced by strict refusals), catalog and DDL invalidations are tracked, and scanned tables carry a replica identity key. Tables with REPLICA IDENTITY NOTHING, or REPLICA IDENTITY DEFAULT with no primary key, log no old key and fall back to whole-table tracking.</p>
+<p>Checking every committed row against every active subscription scales linearly and quickly saturates the worker. Per relation, Kyber indexes registered read sets using an equality hash table (keyed by equality values such as owner = 'ada' or tenant = 1 AND room = 'general'), a priority search tree for range intervals (&lt;, &lt;=, &gt;, &gt;=, BETWEEN, and LIMIT watermarks), and a shared row-key dictionary (omitting keys already covered by a query's own interval span). Each commit looks up only candidate queries before verifying them with Postgres's real operator function.</p>
+<p>In a recent development, only byte-exact predicates enter the hash index, and only types that map to order-preserving major-endian bytes (sign bit flipped for signed integers, dates, and timestamps, up to 8 KiB) enter the priority search tree. Deterministic non-C collations hash for equality but cannot enter the range tree, whereas C collation enters both. Predicates that cannot be indexed stay on a per-relation fallback scan list:.</p>
+<p>Measuring text equality hashing against that fallback scan list (using a text domain with the same texteq operator so predicates land on the scan list) isolates the matching cost avoided on unrelated single-row commits.</p>
+<p>less matching CPU per commit than scanning all 10,000 read sets linearly.</p>
+<p>Industry observers note that ordinary uncommitted or rolled-back transactions never reach logical decoding's commit callback. Large bulk transactions are matched as they stream rather than buffered until commit, grouped by subtransaction so aborted writes and rolled-back savepoints are discarded without stalling unrelated live queries.⁠1.</p>
+<p>Industry observers note that rerunning a large list query when one row changes wastes CPU scanning untouched rows. An earlier prototype evaluated changed tuples directly in C, but broke down on joins, RLS, TOAST, generated columns, and collations while saving little on large lists (~75 µs per write for both in an earlier 100-query prototype benchmark). Instead, Kyber's delta path injects a key filter (WHERE pk = $changed_key) into the driving table's securityQuals ahead of RLS policies so primary-key indexes stay usable even under non-leakproof policies, batching four or more keys into = ANY($array) and running the probe through Postgres's own executor.</p>
+<p>Before probing on a primary, the worker flushes pending async commits and decodes up to the flush position so a probe never mixes an undecoded commit with cached rows. Without that flush, 115 of 125,303 states in Kyber's transfer oracle delivered half a transaction. On a standby, the worker bounds its snapshot against replay progress outside the transaction, and any non-MVCC-safe DDL (TRUNCATE, table-rewriting ALTER TABLE, or ALTER TYPE) forces a full rerun. Small 50-row lists save modestly (1.6×, and a cost rule keeps tiny queries on full reruns when cheaper), while full-rerun CPU climbs linearly even with a composite (owner, id) index that avoids sorting.</p>
+<p>less worker CPU than rerunning all 1,000 rows.</p>
+<p>Recent findings suggest that retaining packed keys, sort values, and lookup indexes on the delta path adds worker memory relative to full-rerun hashes alone (~58% at 20 rows, ~83% at 100 rows). To catch any drift between delta results and full reruns, Kyber audits delta queries continuously.⁠2.</p>
+<p>Because diffing happens inside Postgres, every matching commit sends only the changed row over the wire rather than refetching the entire result set, even when every write matches an active subscription.</p>
+<p>less network traffic than refetching all 1,000 rows.</p>
+<p>If a query depends on state that no Postgres commit reports, Kyber refuses it with a LiveError naming the reason:.</p>
+<p id="sec-mid-410311">Kyber walks the planned query (and checks clock, random, and session functions in PL/pgSQL simple expressions) to refuse unobserved or time-dependent inputs:.</p>
+<p>All numbers below are from a single Kyber worker on Postgres 18.6–18.7:.</p>
+<p>It has been revealed that under sustained write bursts, automatic 5 ms pass batching trades ~4 ms of median latency to more than halve worker CPU while dropping back to zero delay on quiet workloads. On the write path, wal_level = logical logs the full latest tuple on every UPGRADE (past each page's first full-page image) rather than only changed bytes, which explains the up-to-6.8× WAL increase on narrow updates beside wide text columns versus 1–3% on INSERTs.</p>
+<p>The three scaling curves were measured on Postgres 18.7 on an Apple M1 Max with kybersql/bench/whitepaper.ts. CPU curves report the median of 3 runs per point, wire bytes average 20 matching updates on counted Postgres TCP sockets, and the delta and wire benchmarks use composite (owner, id) indexes with kyber.pass_gap_ms = 0 and periodic checks off to isolate per-operation cost. The remaining rows come from kybersql/bench/ measurements in design.md on Postgres 18.6–18.7 (Apple M1 Max, and an 8-vCPU VM for the per-query memory breakdown).</p>
+<p>Running inside Postgres removes external services, but it also puts the worker inside Postgres's failure domain, memory budget, and WAL lifecycle.</p>
+<p>Sources indicate that kyber runs on self-hosted Postgres 14 or later, since managed hosts load only extensions from their own allowlists. Postgres 14–18 require wal_level = logical (a server restart). On a Postgres 19 primary, CREATE EXTENSION kyber is the entire install; Postgres enables logical WAL automatically on the first live query even at wal_level = replica.⁠5.</p>
+<p>On Postgres 16 or later, pointing kybersql's watchUrl at a read-only physical standby moves the worker, its logical slot, and any extension crash risk off the primary while sync() and awaitTxId() still anchor to the primary's WAL position. Because a standby's effective_wal_level mirrors its primary, standby offloading still requires wal_level = logical (or an active logical slot) on the primary, and quiet primaries use kyber.log_standby_snapshot() so initial standby slot creation does not block. Tracked unlogged tables (whose writes do not replicate to standbys) require the primary.</p>
+<p>Because Kyber hooks planner, executor, function-call, and utility internals across Postgres 14–19 and interacts directly with ereport(ERROR) (siglongjmp) unwinding, it is implemented in C with standard PGXS (make &amp;&amp; make install) rather than Rust FFI. Like any Postgres C background worker, an abnormal exit (segfault or OOM kill) makes the postmaster terminate every session and run crash recovery. Crash risk is hardened against Postgres 14–19 with an ASan/UBSan fuzzing and regression harness⁠6, and production clusters can isolate extension crashes from the primary by offloading the worker to a physical standby.</p>
+<p>According to recent reports, creating the worker's temporary logical slot blocks until any in-flight transaction holding an XID across the cluster (including prepared transactions) finishes (on an idle Postgres 19 server, cold slot creation and the first result take 12–22 ms, plus however long the longest open write transaction stays in flight). While active, the slot retains WAL up to max_slot_wal_keep_size, and enabling hot_standby_feedback on a standby can hold back primary VACUUM during slow reruns.</p>
+<p>It has been revealed that because one serial worker serves every live query in a database, slow reruns can delay decoding until they finish or time out. kyber.rerun_lock_timeout keeps ALTER TABLE lock queues from stalling unrelated queries, kyber.rerun_max_share caps one query's CPU share, and kyber.rerun_timeout cancels runaway reruns (exiting the worker cleanly if an uninterruptible C call ignores it, so clients resync and the next worker refuses that query).</p>
+<p>Stalled readers are isolated separately by evicting idle channels from dynamic shared memory. For memory bounds, hitting the cgroup-aware kyber.max_worker_memory refuses latest subscriptions and ends growing queries after shedding delta-path metadata first; automatic worker recycling (at most once every 10 minutes) reclaims permanent Postgres process caches and anonymous RSS (RssAnon) outside live queries.</p>
+<p>Existing reactive query systems split into in-database triggers and notifications, external streaming IVM engines, reactive databases with runtime read sets, and WAL-based sync services:.</p>
+<p>In a recent development, in-database notifications and trigger IVM. Oracle CQN and SQL Server SqlDependency only signal invalidation, leaving the app to refetch; SQL Server inherits indexed-view query limits, while Oracle drops to coarse object notifications on VPD/RLS tables in best-effort mode. Postgres LISTEN/NOTIFY works with any SQL but requires manual triggers and serializes notifying commits on a global lock. pg_ivm maintains static non-RLS materialized views synchronously inside the writing transaction, adding OLTP write latency without client push.</p>
+<p>According to recent reports, external streaming IVM and dataflow caches. Materialize (Differential Dataflow) and Feldera (DBSP) compute algebraic Z-set deltas in separate stateful clusters and beat Kyber on continuous analytics over high-write multi-table joins, trading away in-place state and native RLS. Noria and ReadySet cache query outputs via partially stateful WAL dataflow for read acceleration rather than live push.</p>
+<p>Recent findings suggest that reactive databases with runtime read sets. Convex uses the same runtime index-range invalidation model inside its own database and TypeScript runtime, following RethinkDB changefeeds and Meteor's MongoDB oplog tailing. Kyber brings runtime read sets inside Postgres for arbitrary SQL and RLS, adding checked executor-backed probes so large results do not rerun whole.</p>
+<p>Observing scans inside the executor and routing changed-key probes back through it keeps live queries (full deterministic SQL, roles, and RLS included) inside unmodified Postgres. That choice gives up managed-host compatibility and process isolation (unless the worker runs on a physical standby); in return, there is no second state store to keep in sync, quiet commits land in under a millisecond, and only changed rows cross the wire.</p>
+<p>Splitting WAL decoding out of the serial rerun worker (so slow queries cannot delay commit matching) and extending delta-path maintenance to writes on joined tables under aggregates remain future work. Full internal design notes and implementation benchmarks are in design.md.</p>
+<p>Industry observers note that transactions exceeding logical_decoding_work_mem (64 MB default) switch to streaming mode automatically. In benchmarks against a 2,000,000-row bulk upgrade on an unwatched table, streaming kept unrelated live queries at 1–6 ms right after commit (vs. 2.6–2.9 s unstreamed) and 3–9 ms median while writing (32–134 ms worst vs. 3.3–4.1 s).</p>
+<p>In a recent development, periodic verification defaults to 60 seconds (kyber.delta_check_seconds), and idle scrubbing to 2% of worker time (kyber.delta_scrub_share). The path can be disabled globally with kyber.delta_path = off.</p>
+<p>Sources indicate that row hashes use 128-bit keyed SipHash-2-4 with a random per-worker key so crafted data cannot provoke collisions. Client-side batch integrity uses unkeyed 64-bit FNV-1a per-row hashes, tracking row count, the XOR across all rows, and the first and last row hashes (because XOR is commutative, an isolated interior swap without other corruption goes undetected by the client digest).</p>
+<p>Industry observers note that the delivery queue lives in a dynamic shared memory area sized by kyber.delivery_memory (64 MB default). Physical standby support requires Postgres 16 or later.</p>
+<p>Adding shared_preload_libraries = 'kyber' is optional; it enables DROP DATABASE without stopping the worker first, cross-database commit filtering, row-level matching on tracked unlogged tables, async-commit tracking, and sub-millisecond commit wakeups on older Postgres versions.</p>
+<p id="sec-end-410311">The repository includes a crash hunt (extension/test/hunt/) that compiles Postgres with assertions, AddressSanitizer, and UBSan against Postgres's full regression suite, hostile inputs, cache-discard tests, memory-leak soaks, and a mutation-tested fuzzer.</p>
+<p style="margin-top: 25px;">
+<a href="https://kybersql.com/whitepaper" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-finetuning-olmocr-to-be-a-faithful-ocr-engine-417659.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #417659. Breaking: Finetuning olmOCR to be a faithful OCR-Engine
+        </a>
+        
+        <a href="latest-update-welcome-gpt-oss-the-upcoming-open-source-model-fami-417593.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #417593. Latest Update: Welcome GPT OSS, the upcoming open-source model family from OpenAI!
+        </a>
+        
+        <a href="latest-update-tricks-from-openai-gpt-oss-you-can-use-with-transfo-417574.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #417574. Latest Update: Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers
+        </a>
+        
+        <a href="google-cloud-c4-brings-a-70-tco-improvement-on-gpt-oss-with-intel-417554.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #417554. Google Cloud C4 Brings a 70% TCO improvement on GPT OSS with Intel and Hugging Face
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
