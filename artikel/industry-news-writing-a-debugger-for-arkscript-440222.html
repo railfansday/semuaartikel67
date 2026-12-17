@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Writing a debugger for ArkScript</title>
+    <meta name="description" content="Industry observers note that in February 2024, I first discussed adding a debugger to ArkScript with other devs that were involved in the project at that t">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/industry-news-writing-a-debugger-for-arkscript-440222.html">
+    <meta property="og:title" content="Industry News: Writing a debugger for ArkScript">
+    <meta property="og:description" content="Industry observers note that in February 2024, I first discussed adding a debugger to ArkScript with other devs that were involved in the project at that t">
+    <meta property="og:image" content="https://lexp.lt/og-image.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/industry-news-writing-a-debugger-for-arkscript-440222.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Writing a debugger for ArkScript", "image": ["https://lexp.lt/og-image.png"], "datePublished": "2026-10-06 19:31:10 +0200 +0200", "dateModified": "2026-12-17T12:23:49.868915", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/industry-news-writing-a-debugger-for-arkscript-440222.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Writing a debugger for ArkScript</h1>
+        <div class="meta-line">🌐 Source: <strong>Lexp</strong> &bull; 📅 2026-10-06 &bull; ⏱️ 6 min read (1132 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that in February 2024, I first discussed adding a debugger to ArkScript with other devs that were involved in the project at
+that time.</li><li style='margin-bottom:6px;'>If we want to place breakpoints everywhere in our code (either at runtime when the debugger is running, or when writing
+code), it has to be a special instruction that won’t push anything to the stack, to avoid messing up calls:.</li><li style='margin-bottom:6px;'>We wouldn’t want to be passing 4 arguments to foo, but instead trigger a breakpoint while passing arguments to foo.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-440222"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-440222"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-440222"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Industry News: Writing a debugger for ArkScript" loading="lazy" src="https://lexp.lt/og-image.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-440222">Industry observers note that in February 2024, I first discussed adding a debugger to ArkScript with other devs that were involved in the project at
+that time. I didn’t know where to start or how it should work ; and about two years later this is now done.</p>
+<p>With an ideal debugger, I’d like to be able.</p>
+<p>If we want to place breakpoints everywhere in our code (either at runtime when the debugger is running, or when writing
+code), it has to be a special instruction that won’t push anything to the stack, to avoid messing up calls:.</p>
+<p>We wouldn’t want to be passing 4 arguments to foo, but instead trigger a breakpoint while passing arguments to foo.</p>
+<p>Industry observers note that breakpoints should also take (an optional) boolean argument, to be able to conditionally trigger them.To me, this should be a basic feature of any debugger: maybe I always want to trigger a breakpoint, or only inside a
+while loop when a counter is over 5 and below 10, or inside a function being called from all over my code but only
+with a specific set of arguments. This helps a lot when debugging, because I don’t want to waste time skipping
+breakpoints until I find the call I’m interested in (and sometimes miss it, forcing me to start all over again): I want
+to focus on the weirdness of my code and the bugs.</p>
+<p>It has been revealed that in the current implementation, BREAKPOINT instructions are always emitted, and the VM skips them if the debugger
+wasn’t enabled via the CLI flag. I might compile breakpoints only if -fdebugger is passed in the future, to avoid
+computing unused conditions that would slow down code.</p>
+<p>In a recent development, another important thing is that enabling the debugger won’t disable optimisation passes, IR would still be optimised,
+unused code would still be pruned, which is something other languages wouldn’t do. When you are tracking down a bug, it
+sometimes only happen in a given configuration, and disabling every optimisation might make the bug go away, and thus
+harder to track down.</p>
+<p>Passing -fdebugger to the CLI would allow the VM to create and use a Debugger object which would know everything
+about the current execution state of the VM:.</p>
+<p>In a recent development, we should create only one debugger in the VM, and only on demand. Plus, since the debugger will most probably have to
+push values on the stack, create variables, call functions… we will have to save the VM state from before the debugger
+is called using m_debugger-&gt;saveState(context) (this is also done by the constructor of the debugger). This way, we
+can go back to the normal VM state (instruction, page and stack pointers, as well as locals and closures) after the
+debugger gives control back to the VM, using m_debugger-&gt;resetContextToSavedState(context).</p>
+<p>Done this way, it is very easy to test the BREAKPOINT instruction with a nearly empty Debugger class that prints the
+context and reset an ExecutionContext:.</p>
+<p>This seems identical to the breakpoint logic: catch C++ exceptions, display backtrace, launch debugger. However, there
+is a subtlety: the VM::backtrace() would traverse the stack, roll back the instruction and page pointers, and remove
+values from the stack to create a stack trace with all the function calls.</p>
+<p>Thus, we need to save the execution state before computing the backtrace, and reset the context to the saved state
+after. This is something that can easily be done, since popping a value from ArkScript’s VM stack doesn’t remove
+anything but returns a pointer to an element in an array, and decrement the stack pointer!</p>
+<p>We can now get to the heart of the debugger: we hit an error, and we want to inspect the current VM state using code!</p>
+<p id="sec-mid-440222">To achieve that goal, we need to be able to compile code given by the user that can reference live variables, which is
+tricky since we potentially do not have access to the original source code, and also we wouldn’t want to trigger a
+complete recompilation of all the user’s code, adding the debugger code to it!</p>
+<p>That’s why I introduced partial compilation: since the debugger has access to the entirety of the VM, it has also access
+to all the symbols and constants that are presently used, which we can use when compiling code:.</p>
+<p>Execution itself is very easy: like the REPL, we just have to reset the instruction and page pointers to point to our
+newly compiled code, and run the VM:.</p>
+<p>The magic happens on line 12, we have compiled the code entered in the debugger, using the symbols of the script to have
+everything align neatly, so that the compiled code is valid and will be able to reach live variables. We now have to
+add the compiled code to the running code, as a new bytecode page (which represents a function).</p>
+<p>Recent findings suggest that what we have to do to get our code to run is to add it to a major contiguous chunk of bytecode, potentially register some
+upcoming symbols and values, and… that’s it! Running the code is as simple as jumping to the first added page, which is
+done on line 7.</p>
+<p>According to recent reports, we can now run code pretty easily, inspect our code with code. But we still can’t access the virtual machine inner
+workings, like the stack, the locals, the pointers’ values!</p>
+<p>That’s something I solved with a custom prompt() function, asking the user for code… or for a debugger command:.</p>
+<p>We can ask how many lines of text we need to the user (until the parens are balanced for example), and if a line matches
+a registered command, we can run it with the needed context!</p>
+<p>The current implemented commands are:.</p>
+<p>That makes a decent framework of tools to catch bugs and understand them, and adding more commands is made easy, as they
+are all objects with a shared interface:.</p>
+<p>is_exact with require matching the entire command line as one of the names if true, otherwise we’ll try to match
+only a prefix, like stack 5 will match the command with a name stack, and the remaining text will be passed as
+args, separated by spaces. I basically wrote a small parser to implement a small language for the debugger of
+another language, ArkScript. Yes, I like implementing programming languages.</p>
+<p>In a recent development, trace displays the last n instructions executed by the virtual machine, stored in a queue to avoid storing millions
+of instructions in a vector. We only store the last 4096 last executed instructions, and only if the debugger is active! That way, when the debugger isn’t needed, the VM can avoid some useless work.</p>
+<p id="sec-end-440222">The next goals will be, in no particular order:.</p>
+<p style="margin-top: 25px;">
+<a href="https://lexp.lt/posts/writing_a_debugger_for_arkscript/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-ai-beats-humans-at-creative-writing-but-has-one-sur-429884.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #429884. Industry News: AI beats humans at creative writing but has one surprising weakness
+        </a>
+        
+        <a href="industry-news-finally-a-replacement-for-bert-introducing-modernbe-440807.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #440807. Industry News: Finally, a Replacement for BERT: Introducing ModernBERT
+        </a>
+        
+        <a href="industry-news-the-open-arabic-llm-leaderboard-2-440781.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #440781. Industry News: The Open Arabic LLM Leaderboard 2
+        </a>
+        
+        <a href="industry-news-welcome-gemma-3-googles-all-upcoming-multimodal-mul-440761.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #440761. Industry News: Welcome Gemma 3: Google's all upcoming multimodal, multilingual, long context open LLM
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
