@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Trading Bot Backtest: How to Do It Honestly</title>
+    <meta name="description" content="A grid trading bot backtest is only honest if it includes the periods when price left the grid, charges real fees and funding on every fill, and reports th">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/grid-trading-bot-backtest-how-to-do-it-honestly-428270.html">
+    <meta property="og:title" content="Grid Trading Bot Backtest: How to Do It Honestly">
+    <meta property="og:description" content="A grid trading bot backtest is only honest if it includes the periods when price left the grid, charges real fees and funding on every fill, and reports th">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbotlab.org.uk%2Fbrand%2Fog-image.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/grid-trading-bot-backtest-how-to-do-it-honestly-428270.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Grid Trading Bot Backtest: How to Do It Honestly", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbotlab.org.uk%2Fbrand%2Fog-image.png"], "datePublished": "2026-12-17T04:06:21", "dateModified": "2026-12-17T04:10:40.568066", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/grid-trading-bot-backtest-how-to-do-it-honestly-428270.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Grid Trading Bot Backtest: How to Do It Honestly</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 6 min read (1238 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A grid trading bot backtest is only honest if it includes the periods when price left the grid, charges real fees and funding on every fill, and reports the worst open loss, not just realised profit.</li><li style='margin-bottom:6px;'>This guide reveals how to run a grid trading bot backtest that can actually be wrong, which is the only kind worth running.</li><li style='margin-bottom:6px;'>According to recent reports, A grid bot places buy orders below the current price and sell orders above it, inside a fixed range.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-428270"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-428270"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-428270"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Grid Trading Bot Backtest: How to Do It Honestly" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbotlab.org.uk%2Fbrand%2Fog-image.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-428270">A grid trading bot backtest is only honest if it includes the periods when price left the grid, charges real fees and funding on every fill, and reports the worst open loss, not just realised profit. Most grid backtests look good because they are run on a sideways window chosen after the fact, with free trades and no funding cost.</p>
+<p>This guide reveals how to run a grid trading bot backtest that can actually be wrong, which is the only kind worth running. It is written for traders who already know what a grid bot does and want to judge one before connecting an exchange key.</p>
+<p>According to recent reports, A grid bot places buy orders below the current price and sell orders above it, inside a fixed range. Every time price bounces inside the range, the bot collects a small profit per grid step. That mechanic creates three traps for anyone testing it:.</p>
+<p>Honest backtesting means designing the test so each of these traps can show up in the numbers.</p>
+<p>Decide the test period first, then set the grid rules, then run. A fair window for a grid trading bot backtest includes at least three kinds of market:.</p>
+<p>Sources indicate that for crypto, a window of several months on the pair you proposal to trade usually contains all three. If the bot has a rule for moving or resetting the grid, that rule must be part of the backtest. It cannot be applied by hand after you see the chart.</p>
+<p>Recent findings suggest that the cleanest way to remove range bias is walk-forward testing, a standard technique in strategy research. Use the first part of the window to set the range and grid step. Then run the bot on the next part without changing anything. Repeat by sliding both parts forward. If the bot only works when the range is set on the same data it is tested on, you have measured hindsight, not the bot. The article on trading strategy backtest results covers how to read the output of a walk-forward run.</p>
+<p>Grid bots live or die on costs. Your backtest needs all of these, per fill:.</p>
+<p>According to recent reports, run the backtest once with zero costs and once with full costs, using the fee schedule published by your own exchange. The gap between the two tells you how fragile the edge is. A result that flips from positive to negative when fees are added is a result built on free trades.</p>
+<p>A proper grid trading bot backtest reports four numbers at every step, not just at the end:.</p>
+<p>The maximum drawdown is the most key of the four. It is the number that decides whether a real account would have survived. Also record the largest open position size, because that tells you how much margin the bot really needed, which is usually more than the starting figure suggests.</p>
+<p>What follows is a description of a typical pattern, not results from any real bot and not BOTLAB results.</p>
+<p>Picture a grid set around the current price with evenly spaced buy levels below and sell levels above.</p>
+<p id="sec-mid-428270">Recent findings suggest that now change one assumption. Suppose the bot used market orders and paid the taker fee instead of the maker fee. The sideways phase earns much less per round trip, and the overall result can turn negative. That single sensitivity check tells you more about the bot than a dozen screenshots of green closed trades.</p>
+<p>Sources indicate that many grid bots have no exit rule at all. They simply hold filled levels until price returns. Your backtest should ask what happens when it does not return. Points to test:.</p>
+<p>If a vendor's backtest reveals a smooth line through a period that included a massive crash on that pair, ask how the grid survived. The answer is often that the range was placed with hindsight or the drawdown line is realised-only.</p>
+<p>Once the backtest is done, the questions are the same as for any bot, which is why the article on how to read trading bot success rates applies here too. For grid bots specifically:.</p>
+<p>According to recent reports, this is also where published paper results are useful as a reference point for what real sample sizes look like. At BOTLAB, bots run as paper trading, meaning simulated money on real prices, and are judged by 6 statistical gates (G1–G6), defined on the site. As of 17 December 2026, the paper bot with the largest total result, Lab P/376A2, has 774 trades over 96 days from 12 September to 17 December 2026, a 37.0% win rate, and has passed 3 of 6 gates. Its status is NOT_READY, with the verdict "market beta, no proven edge." These are simulated results, and a bot with hundreds of trades can still fail to prove anything, which is the honest lesson of a careful test.</p>
+<p>Industry observers note that A backtest that passes every step above is still only a model. The next honest step is paper trading on live prices for long enough to meet a few upcoming market conditions, and then comparing the paper fills with the backtest's assumptions about fees and slippage. If you want to see what that kind of reporting looks like, the BOTLAB platform publishes paper-trading results and gate status for the bots it tracks. All paper results there are simulated.</p>
+<p>According to recent reports, not available in restricted jurisdictions (see the Service Agreement). You trade with your own exchange account; BOTLAB never holds funds.</p>
+<p>No. A grid bot is designed to profit in a sideways market, so testing it only there confirms the design and nothing else. The useful information comes from the periods when price leaves the range. Choose the window before you set the range, and include at least one strong trend.</p>
+<p>Recent findings suggest that use whichever the bot actually pays. Resting limit orders usually pay the maker fee, but if the bot cancels and replaces orders aggressively, or chases price after a break, some fills become taker fills. Run the backtest both ways. If the result only works at maker fees, note that as a condition the live bot must meet.</p>
+<p>Not by itself. Hundreds of round trips inside one range are repeats of the same bet and are not independent evidence. Judge the bot across different ranges, pairs and market types, and weight the drawdown of total equity far more than the number of closed trades.</p>
+<p>In a recent development, long enough for the market to leave the range at least once, since that is the event the backtest was most likely to get wrong. For many crypto pairs that means a few months, not a few days. Compare the paper fills, fees and funding to the backtest's assumptions and adjust the model if they differ. Remember that crypto trading can lose money, including all capital, and a good test reduces surprises but does not remove risk.</p>
+<p>Paper trading results are simulated. Past results don't predict future results. Crypto trading can lose money, including all capital. Not financial advice. Not available in restricted jurisdictions (see the Service Agreement). You trade with your own exchange account; BOTLAB never holds funds.</p>
+<p>According to recent reports, want these checks run on your own strategy? See the strategy and backtest audit.</p>
+<p id="sec-end-428270">According to recent reports, originally published on BOTLAB. Score your own bot's trade log free: Check your bot.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/botlab/grid-trading-bot-backtest-how-to-do-it-honestly-5602" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="your-back-button-is-breaking-accessibility-restoring-focus-when-o-428605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #428605. Your Back Button Is Breaking Accessibility: Restoring Focus When Owners Return to a Product Grid
+        </a>
+        
+        <a href="tech-report-players-spotted-the-bot-only-60-of-the-time-82-chat-t-428299.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #428299. Tech Report: Players Spotted the Bot Only 60% of the Time: 82 Chat Turing Tests You Can Play
+        </a>
+        
+        <a href="tech-report-your-aging-brain-may-be-trading-memory-for-something--428073.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #428073. Tech Report: Your aging brain may be trading memory for something more valuable
+        </a>
+        
+        <a href="pawel-achtelik-coral-red-grid-web-design-on-hover-states-427822.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #427822. Pawel Achtelik: Coral-Red Grid Web Design on Hover States
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

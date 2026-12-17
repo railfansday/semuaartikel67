@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Tapping Don't Allow did not stop an app from accessing camera in iOS</title>
+    <meta name="description" content="In a recent development, tapping Don't Allow did not stop an app from receiving live camera frames. The PoC app sent the sourceToken of a camera source mad">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-tapping-dont-allow-did-not-stop-an-app-from-accessing-421583.html">
+    <meta property="og:title" content="Tech Report: Tapping Don't Allow did not stop an app from accessing camera in iOS">
+    <meta property="og:description" content="In a recent development, tapping Don't Allow did not stop an app from receiving live camera frames. The PoC app sent the sourceToken of a camera source mad">
+    <meta property="og:image" content="https://dbg.re/og/base_hu_1dbc2fedc377cce6.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-tapping-dont-allow-did-not-stop-an-app-from-accessing-421583.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Tapping Don't Allow did not stop an app from accessing camera in iOS", "image": ["https://dbg.re/og/base_hu_1dbc2fedc377cce6.png"], "datePublished": "2026-12-15T22:23:00+00:00", "dateModified": "2026-12-17T04:05:13.514174", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-tapping-dont-allow-did-not-stop-an-app-from-accessing-421583.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">Gadgets</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Tapping Don't Allow did not stop an app from accessing camera in iOS</h1>
+        <div class="meta-line">🌐 Source: <strong>Dbg</strong> &bull; 📅 15 Dec 2026 &bull; ⏱️ 4 min read (762 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, tapping Don't Allow did not stop an app from receiving live camera frames.</li><li style='margin-bottom:6px;'>Sources indicate that the PoC app has not asked for the camera yet.</li><li style='margin-bottom:6px;'>It has been revealed that illustration of the PoC app.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-421583"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-421583"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-421583"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Tapping Don't Allow did not stop an app from accessing camera in iOS" loading="lazy" src="https://dbg.re/og/base_hu_1dbc2fedc377cce6.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-421583">In a recent development, tapping Don't Allow did not stop an app from receiving live camera frames. The PoC app sent the sourceToken of a camera source made for Apple's Measure app, and the camera daemon used Measure's permission instead. The PoC app is sandboxed, has no special entitlements, and its own permission read denied the whole time.1.</p>
+<p>Sources indicate that the PoC app has not asked for the camera yet. The user taps Don't Allow at the camera prompt. The PoC app's camera permission is now denied. The PoC app opens Measure, then returns a moment later. The PoC app highlights live camera frames. Its permission still reads denied.</p>
+<p>It has been revealed that illustration of the PoC app. Photo by Kelly Sikkema on Unsplash.</p>
+<p>Each source (FigCaptureSource) stores its owner's audit token and the owner's camera permission. The daemon resolved the sourceToken against every app's sources and never checked that the sending app was the owner.</p>
+<p>The sourceTokens are from the recorded run below.</p>
+<p>Apple fixed CVE-2026-86990 on 26 October 2026 in iOS and iPadOS 27.2, 26.7.2 and 18.7.11, macOS 27.2 and 26.7.2, and visionOS 27.2.</p>
+<p>FigCaptureSourceServerCopySourceForToken, in Apple's private CMCapture framework, finds the source for a given sourceToken. Its only caller, -[FigCaptureSourceConfiguration initWithXPCEncoding:], decodes the sourceToken field and passes it straight in. Here is the lookup in iPadOS 27.2 beta 3 (24B5099f).2.</p>
+<p>According to recent reports, the sourceToken is the only input. The global list sSourceList holds the sources of every app, Apple's included, and the function returns the first match.</p>
+<p>The daemon checks the owner's camera permission with the owner's 32-byte audit token3 and stores the answer on each source it hands out.</p>
+<p>Activating a source hands its stored answer to the camera.</p>
+<p>The video stream turns frames black when the stored answer is no (figVideoCaptureStream_blackenFrameIfNecessary, 0x1b054cd1c). The sending app is not checked, so the PoC app gets live frames from one of Measure's sources.</p>
+<p>According to recent reports, green is the sending app, which gets the frames. Red is the app whose permission is used. Nothing compares the two.</p>
+<p>New camera, microphone and ProprietaryDefaults sources all take their sourceTokens from one counter that goes up by one per source.</p>
+<p>To read the counter, an app asks for a fresh ProprietaryDefaults source (type 4) with FigCaptureSourceRemoteCopyCaptureSources(4) and reads that source's sourceToken. This needs no camera permission.</p>
+<p id="sec-mid-421583">In a recent development, the PoC app reads the counter, opens Measure, and reads the counter again. Measure's camera sources got sourceTokens in between. The PoC app tries each sourceToken in between until one gives live frames.</p>
+<p>The PoC app writes the sourceToken it wants into the session configuration AVFoundation builds.</p>
+<p>Industry observers note that AVFoundation also checks the permission inside the app. -[AVCaptureDeviceInput initWithDevice:error:] fails a denied app with AVErrorApplicationIsNotAuthorizedToUseDevice (-11852).4 The PoC app gets past this check in its own process.</p>
+<p>According to recent reports, this recorded run, on iPadOS 27.0 beta 5 (24A5408d), starts with Measure closed. … marks omitted lines.</p>
+<p>With its own sourceToken, the PoC app gets black frames (mean=0.00, max=0, lit=0.00%), so getting past the in-app check alone gives it nothing.</p>
+<p>On the test iPad, the green camera indicator showed while Measure was on screen and went off when the PoC app returned, though frames kept coming.5 In the recording below, from a later run on the same build (24A5408d), Control Center shows no camera indicator while the PoC app keeps receiving the live camera frames.</p>
+<p>Screen recording from the test iPad.</p>
+<p>In the 27.2 release (24B119), the lookup at 0x1b076760c also takes the sending app's audit token and returns only a source that app owns.</p>
+<p>Another app's sourceToken now fails like one that does not exist. Betas 3 and 4 lack this check. The RC and the release have it.</p>
+<p>Apple's Requesting authorization to capture and save media covers this permission. An app asks with requestAccessForMediaType:completionHandler:. After Don't Allow, authorizationStatusForMediaType: returns AVAuthorizationStatusDenied. ↩︎.</p>
+<p>Every address in this post comes from one of these four arm64e CMCapture images, split out of the dyld shared cache with Xcode's dsc_extractor.</p>
+<p>It has been revealed that audit_token_t is defined in XNU's osfmk/mach/message.h as eight unsigned int values. ↩︎.</p>
+<p>Apple documents authorizationStatusForMediaType:, initWithDevice:error: and AVErrorApplicationIsNotAuthorizedToUseDevice, which is -11852 in the iOS 27.2 SDK's AVError.h. In AVFCapture (24B5099f), initWithDevice:error: calls -[AVCaptureDeviceInput _authorizedToUseDeviceAndRequestIfNecessary:], which accepts authorized, asks when undetermined, and refuses the rest. ↩︎.</p>
+<p id="sec-end-421583">In a recent development, apple's iPad User Guide says a green indicator appears whenever an app uses the camera, and the top of Control Center shows when an app has recently used it. ↩︎.</p>
+<p style="margin-top: 25px;">
+<a href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-sony-a7-iv-has-a-security-flaw-that-could-allow-camer-427762.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #427762. Tech Report: Sony a7 IV Has a Security Flaw That Could Allow Camera Authentication Keys to Be Stolen
+        </a>
+        
+        <a href="galaxy-s27-ultras-camera-app-might-ditch-familiar-zoom-option-428883.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #428883. Galaxy S27 Ultra’s camera app might ditch familiar zoom option
+        </a>
+        
+        <a href="tech-report-google-partially-modernizes-what-appears-after-tappin-428848.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #428848. Tech Report: Google partially modernizes what appears after tapping the Pixel Launcher search bar
+        </a>
+        
+        <a href="tech-report-mondays-android-app-deals-and-freebies-balatro-sentin-428769.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #428769. Tech Report: Monday’s Android app deals and freebies: Balatro, SENTINEL 519, Branch Line, more
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

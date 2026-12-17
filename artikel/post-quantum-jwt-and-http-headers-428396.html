@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-quantum JWT and HTTP headers</title>
+    <meta name="description" content="After the rush to deploy post-quantum cryptography that followed the NSA announcements, people rapidly realized that TLS key exchange was only a small part">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/post-quantum-jwt-and-http-headers-428396.html">
+    <meta property="og:title" content="Post-quantum JWT and HTTP headers">
+    <meta property="og:description" content="After the rush to deploy post-quantum cryptography that followed the NSA announcements, people rapidly realized that TLS key exchange was only a small part">
+    <meta property="og:image" content="https://00f.net/favicon.ico">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/post-quantum-jwt-and-http-headers-428396.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Post-quantum JWT and HTTP headers", "image": ["https://00f.net/favicon.ico"], "datePublished": "2026-12-09T00:00:00+01:00", "dateModified": "2026-12-17T04:10:46.116481", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/post-quantum-jwt-and-http-headers-428396.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Post-quantum JWT and HTTP headers</h1>
+        <div class="meta-line">🌐 Source: <strong>00f</strong> &bull; 📅 09 Dec 2026 &bull; ⏱️ 5 min read (1010 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>After the rush to deploy post-quantum cryptography that followed the NSA announcements, people rapidly realized that TLS key exchange was only a small part of the story.</li><li style='margin-bottom:6px;'>In a recent development, JWT tokens are a horrible and inefficient design.</li><li style='margin-bottom:6px;'>For many existing applications using classical 64 byte ECDSA signatures, switching to ML-DSA is technically impossible.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-428396"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-428396"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-428396"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Post-quantum JWT and HTTP headers" loading="lazy" src="https://00f.net/favicon.ico" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-428396">After the rush to deploy post-quantum cryptography that followed the NSA announcements, people rapidly realized that TLS key exchange was only a small part of the story.</p>
+<p>In a recent development, JWT tokens are a horrible and inefficient design. Yet they are used everywhere and commonly sent in HTTP requests as HTTP headers.</p>
+<p>And this is where going post-quantum gets tricky.</p>
+<p>For many existing applications using classical 64 byte ECDSA signatures, switching to ML-DSA is technically impossible. And as an auth token goes out with every authenticated request, you want to keep it as small as possible anyway.</p>
+<p>In a recent development, worried about someone recovering your secret signing key? Whatever algorithm you use, start by making sure you arenât using the same key pair for everyone.</p>
+<p>If you serve a global .well-known/jwks.json file, remove that immediately and create a key pair for every customer (or derive it on demand based on each customerâs unique identifier).</p>
+<p>Sources indicate that then, even if an adversary manages to recover a secret key, they can only create tokens for their own account unless they can record and decrypt arbitrary TLS sessions. Reacting to rumors and theoretical threats doesnât replace good security engineering practices.</p>
+<p>Sources indicate that so, the signatures are too major. Now what?</p>
+<p>Turns out that ML-DSA is not the only post-quantum signature algorithm out there.</p>
+<p>SLH-DSA has also been standardized by NIST, but its signatures are even bigger than those of ML-DSA, and its performance is not ideal for interactive protocols.</p>
+<p>Recent findings suggest that but there are many more options. Some are very compelling, but still academic.</p>
+<p>Recent findings suggest that others are stable and well trusted: NIST either plans to standardize them or has advanced them to the 3rd round of its competition for additional signature schemes. Implementation issues aside, theyâre still believed to have a large security margin against both quantum and classical attacks, even after scrutiny by the best secret frontier AI models.</p>
+<p>NIST has declared that it will standardize Falcon (FN-DSA) as FIPS-206.</p>
+<p>Industry observers note that at NIST level 1, Falcon public keys are 897 bytes, and signatures are only 666 bytes (888 base64 characters). And performance isnât bad.</p>
+<p>The Falcon specification is stable. Itâs unlikely that NIST will make any changes to the algorithm before publishing FIPS-206. However, the encoding of keys and signatures is still not well defined: for example, some implementations use big-endian encoding, while others use little-endian encoding.</p>
+<p>Thereâs an IETF draft about the use of Falcon in COSE, but if you try implementing it, the test vectors may not match because they use a different encoding than the one shown in NIST presentations.</p>
+<p>Itâs also notoriously hard to write a portable Falcon implementation without side channels because Falcon depends on how the hardware handles floating-point arithmetic.</p>
+<p>Still, safe implementations exist, especially the ones written by Falconâs co-author Thomas Pornin himself.</p>
+<p>The floating-point arithmetic has another downside, though: itâs slow in WebAssembly, where floating point has to be emulated.</p>
+<p>Still, Falcon is a solid option if you want post-quantum signatures that take up less room in your tokens.</p>
+<p>Multivariate digital signature schemes are built on the difficulty of solving systems of multivariate quadratic equations over a finite field.</p>
+<p id="sec-mid-428396">Industry observers note that and they have very compelling properties. They are fast, and signatures are really small.</p>
+<p>The classic variant of UOV, in particular, has been extensively studied for the past 27 years and is highly trusted.</p>
+<p>Recent findings suggest that UOV is very fast. Much faster than Falcon. In its UOV-Is variant, signatures are only 96 bytes.</p>
+<p>You read that right: post-quantum UOV signatures are only 96 bytes, just 32 more than ECDSA signatures.</p>
+<p>That would make it an excellent drop-in replacement for ECDSA, leaving plenty of headroom in HTTP headers for the signed data.</p>
+<p>According to recent reports, UOV-Is has a clean recent record and its parameters remained unchanged for the 3rd round of the NIST competition. So, it is a mature and boring primitive, in a good way.</p>
+<p>As a bonus, UOV implementations can be simple and compact.</p>
+<p>Recent findings suggest that public keys are large. Weâre talking about 412 KiB for UOV-Is.</p>
+<p>According to recent reports, but you donât need to download the public keys on every request. In practice, API providers rotate keys every few months (sometimes years), and clients can cache them in between.</p>
+<p>And in âenterpriseâ environments, itâs not even uncommon to have them hard-coded in applications.</p>
+<p>UOV hasnât been standardized yet, but itâs one of the strongest, most conservative candidates in the 3rd round of the NIST competition for additional signature schemes. That round ends in a couple of months and the UOV team hasnât planned any changes to the existing algorithm or parameters.</p>
+<p>If you have to work with an existing API or offer one without much control over what clients use, your options are limited.</p>
+<p>Most people will probably use ECDSA over p384, hope for the best, and put off switching to post-quantum signatures for as long as they can. Or theyâll invent their own way to use ML-DSA signatures, like splitting signed tokens across multiple headers.</p>
+<p>According to recent reports, but what if you control both token issuance and verification? Thatâs a very common setup, and you can do much better right now.</p>
+<p>Industry observers note that use Falcon (FN-DSA) or UOV. Today. Be like Cloudflare: donât wait forever to deploy modern cryptography.</p>
+<p>UOV will not require any changes to the way your application sends data in HTTP headers.</p>
+<p>And not only is UOV post-quantum secure, but it is also faster than p384.</p>
+<p>Tokens are typically short-lived. So, switching to a different scheme later, if necessary, shouldnât be an operational issue.</p>
+<p>jwt-simple is a popular JWT implementation for Rust.</p>
+<p>And version 0.15.3 already supports Falcon and UOV. Using them in your application is pretty much the same as using RSA or ECDSA. Just use FN-DSA or UOV as the algorithm name, and youâre done.</p>
+<p id="sec-end-428396">Ready for a post-quantum world, in spite of the limitations of HTTP headers.</p>
+<p style="margin-top: 25px;">
+<a href="https://00f.net/2026/12/09/post-quantum-jwt/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="canonical-working-to-bring-post-quantum-cryptography-to-ubuntu-24-428477.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #428477. Canonical Working To Bring Post-Quantum Cryptography To Ubuntu 24.04 LTS
+        </a>
+        
+        <a href="zcash-nu8-upgrade-sets-post-quantum-shift-sapling-cutoff-and-fund-423642.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #423642. Zcash NU8 Upgrade Sets Post-Quantum Shift, Sapling Cutoff, and Funding Rule
+        </a>
+        
+        <a href="coinbase-fast-tracks-post-quantum-vault-upgrade-cryptography-chie-423495.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #423495. Coinbase fast-tracks post-quantum vault upgrade, cryptography chief claims it’s ‘all hands on deck’
+        </a>
+        
+        <a href="latest-update-alex-thorn-people-will-be-shocked-at-speed-of-bitco-423440.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #423440. Latest Update: Alex Thorn: “People Will Be Shocked” at Speed of Bitcoin’s Post-Quantum Upgrade
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

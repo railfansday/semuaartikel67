@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Audit GPU Utilization for Machine Learning Models: A Lightweight Shell & Screen Guide</title>
+    <meta name="description" content="When benchmarking self-hosted LLMs, machine translation services, or computer vision microservices, tracking hardware resource consumption is essential. Wh">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/how-to-audit-gpu-utilization-for-machine-learning-models-a-lightw-428262.html">
+    <meta property="og:title" content="How to Audit GPU Utilization for Machine Learning Models: A Lightweight Shell & Screen Guide">
+    <meta property="og:description" content="When benchmarking self-hosted LLMs, machine translation services, or computer vision microservices, tracking hardware resource consumption is essential. Wh">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fru96b5igomc528tjcbcp.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/how-to-audit-gpu-utilization-for-machine-learning-models-a-lightw-428262.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Audit GPU Utilization for Machine Learning Models: A Lightweight Shell & Screen Guide", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fru96b5igomc528tjcbcp.png"], "datePublished": "2026-12-17T04:07:09", "dateModified": "2026-12-17T04:10:40.220503", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/how-to-audit-gpu-utilization-for-machine-learning-models-a-lightw-428262.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">Hardware & Chips</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Audit GPU Utilization for Machine Learning Models: A Lightweight Shell & Screen Guide</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 3 min read (551 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When benchmarking self-hosted LLMs, machine translation services, or computer vision microservices, tracking hardware resource consumption is essential.</li><li style='margin-bottom:6px;'>Connect and Set Up the Workspace
+Establish an SSH session to your target GPU node and create a dedicated working directory for your monitoring logs:
+mkdir GPU_TEST
+cd GPU_TEST
+nano script.sh.</li><li style='margin-bottom:6px;'>Create the GPU Logger Script
+Paste the following shell script into script.sh.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-428262"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-428262"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-428262"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="How to Audit GPU Utilization for Machine Learning Models: A Lightweight Shell &amp; Screen Guide" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fru96b5igomc528tjcbcp.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-428262">When benchmarking self-hosted LLMs, machine translation services, or computer vision microservices, tracking hardware resource consumption is essential. While full observability stacks like Prometheus and Grafana are standard for long-term telemetry, lightweight load testing or multi-node verification often requires a fast, zero-dependency mechanism to capture GPU metrics without setting up external agents. This guide details a lightweight strategy to continuously record GPU utilization, VRAM usage, and core temperature into an IP-tagged CSV file on remote machines using native Linux tools (nvidia-smi, bash, and screen).</p>
+<p>Connect and Set Up the Workspace
+Establish an SSH session to your target GPU node and create a dedicated working directory for your monitoring logs:
+mkdir GPU_TEST
+cd GPU_TEST
+nano script.sh.</p>
+<p>Create the GPU Logger Script
+Paste the following shell script into script.sh. The script queries nvidia-smi every 60 seconds, appends structured metrics to a CSV file, and formats a human-readable live output to stdout:.</p>
+<p>LOG_FILE="gpu_monitor_log.csv"
+echo "Timestamp,GPU Utilization (%),Memory Used (MiB),Memory Total (MiB),Temperature (C)" &gt; "$LOG_FILE"
+echo "Logging GPU data to $LOG_FILE every 60 seconds...".</p>
+<p>In a recent development, while true; do
+    TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+    GPU_STATS=$(nvidia-smi --query-gpu=utilization.gpu,memory.used,memory.total,temperature.gpu --format=csv,noheader,nounits)
+    echo "$TIMESTAMP,$GPU_STATS" &gt;&gt; "$LOG_FILE"
+    IFS=',' read -ra DATA &lt;&lt;&lt; "$GPU_STATS"
+    echo "[$TIMESTAMP] Utilization: ${DATA[0]}% | Temp: ${DATA[3]}°C | Memory: ${DATA[1]}/${DATA[2]} MiB"
+    sleep 60
+done
+Save the file and make it executable:
+chmod +x script.sh
+Understanding the nvidia-smi Metrics
+The script relies on nvidia-smi metric flags to gather structured telemetry:
+Metric Flag Description Output Unit
+utilization.gpu Percentage of time during which GPU kernel execution occurred. Percentage (%)
+memory.used Total GPU VRAM at the moment allocated by active processes. Megabytes (MiB)
+memory.total    Total available GPU hardware VRAM capacity. Megabytes (MiB)
+temperature.gpu Current core temperature of the GPU silicon. Celsius (°C).</p>
+<p>Industry observers note that run in Background via GNU Screen
+To ensure logging continues uninterrupted when you disconnect your SSH session, execute the script inside a persistent screen session. Install screen (if not pre-installed)
+apt update &amp;&amp; apt install screen -y
+Start a Detached Monitoring Session.</p>
+<p>Launch a named screen session:
+screen -S GPU_TEST.</p>
+<p id="sec-mid-428262">Execute the logger script:
+bash script.sh.</p>
+<p>Detach from the screen session: Press CTRL + A, then CTRL + D. You will be returned to your original shell prompt. The logger script will continue executing in the background. You can now safely close your SSH session while running load tests against your machine learning models.</p>
+<p>Industry observers note that teardown and Host IP Log Archiving
+Once load testing completes, terminate the background logging process and tag the output file with the host's primary IP address. This step ensures metrics from multi-node clusters can be aggregated without log collisions. Stop the Background Screen Session
+screen -S GPU_TEST -X quit
+Rename Log File with Host IP Address
+Execute the following command to prepend the node's local IP address to the log file:
+IP=$(hostname -I | awk '{print $1}') &amp;&amp; mv /root/GPU_TEST/gpu_monitor_log.csv /root/GPU_TEST/gpu_monitor_log_${IP}.csv.</p>
+<p>Analyzing Captured Telemetry
+The resulting CSV file (gpu_monitor_log_.csv) can be downloaded via scp or analyzed directly in Python with Pandas:
+import pandas as pd.</p>
+<p>df = pd.read_csv("gpu_monitor_log_192.168.1.50.csv").</p>
+<p>print(f"Max GPU Utilization: {df['GPU Utilization (%)'].max()}%")
+print(f"Peak VRAM Consumption: {df['Memory Used (MiB)'].max()} MiB")
+print(f"Max Core Temperature: {df['Temperature (C)'].max()}°C").</p>
+<p id="sec-end-428262">Using this lightweight pattern, engineering teams can verify whether model batching, prefetch multipliers, or hardware inference pipelines are saturating GPU capacity effectively without the overhead of heavy daemon setups.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/suresh_devops_ffa0728a190/how-to-audit-gpu-utilization-for-machine-learning-models-a-lightweight-shell-screen-guide-53p4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-deep-learning-over-the-internet-training-language-mod-429289.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #429289. Tech Report: Deep Learning over the Internet: Training Language Models Collaboratively
+        </a>
+        
+        <a href="tech-report-the-age-of-machine-learning-as-code-has-arrived-429282.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #429282. Tech Report: The Age of Machine Learning As Code Has Arrived
+        </a>
+        
+        <a href="tech-report-machine-learning-experts-margaret-mitchell-429253.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #429253. Tech Report: Machine Learning Experts - Margaret Mitchell
+        </a>
+        
+        <a href="machine-learning-experts-lewis-tunstall-429249.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #429249. Machine Learning Experts - Lewis Tunstall
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

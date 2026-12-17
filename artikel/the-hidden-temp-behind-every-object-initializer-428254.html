@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The hidden temp behind every object initializer</title>
+    <meta name="description" content="Write this and it is easy to assume the compiler has some special constructor in mind:. According to recent reports, it does not. There is no generated Cus">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/the-hidden-temp-behind-every-object-initializer-428254.html">
+    <meta property="og:title" content="The hidden temp behind every object initializer">
+    <meta property="og:description" content="Write this and it is easy to assume the compiler has some special constructor in mind:. According to recent reports, it does not. There is no generated Cus">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fntjx7oqz26fijnytl47r.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/the-hidden-temp-behind-every-object-initializer-428254.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The hidden temp behind every object initializer", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fntjx7oqz26fijnytl47r.png"], "datePublished": "2026-12-17T04:07:35", "dateModified": "2026-12-17T04:10:40.033538", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/the-hidden-temp-behind-every-object-initializer-428254.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>The hidden temp behind every object initializer</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 17 Dec 2026 &bull; ⏱️ 6 min read (1189 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Write this and it is easy to assume the compiler has some special constructor in mind:.</li><li style='margin-bottom:6px;'>According to recent reports, it does not.</li><li style='margin-bottom:6px;'>This post walks the real lowering for Glass.NET, the free static .NET decompiler, using IL produced by Roslyn for net9.0 in Release.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-428254"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-428254"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-428254"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="The hidden temp behind every object initializer" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fntjx7oqz26fijnytl47r.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-428254">Write this and it is easy to assume the compiler has some special constructor in mind:.</p>
+<p>According to recent reports, it does not. There is no generated Customer(string, int) overload hiding in the metadata. The initializer calls the ordinary parameterless constructor, and then — as separate instructions — assigns each property through its setter. The object exists, empty, for a few microseconds before Name and Age are set on it. That gap is invisible in C#, but it is right there in the IL, and understanding it explains three things that trip people up: the hidden temporary, why a nested { } can throw, and why a dictionary initializer calls a method you did not write.</p>
+<p>This post walks the real lowering for Glass.NET, the free static .NET decompiler, using IL produced by Roslyn for net9.0 in Release.</p>
+<p>If { Name = "Ada", Age = 30 } is not a constructor argument list, what is it? And if the object is built somewhere before it lands in c, where does it live — a local, a register, the stack? The answer decides how a decompiler recognises the pattern and folds a dozen instructions back into one brace block.</p>
+<p>Here is the IL for the initializer above, taken verbatim from the compiled assembly:.</p>
+<p>Read it top to bottom. newobj allocates a Customer and leaves the reference on the stack. dup copies that reference; ldstr "Ada" pushes the value; callvirt set_Name consumes the copy and the value, leaving the original reference still on the stack. The pattern repeats for Age. At the end the fully-built instance is on top of the stack, and ret returns it (or, for var c = ..., a stloc stores it).</p>
+<p>Two facts fall out immediately. First, the setters run in source order — set_Name then set_Age — and the IL guarantees it. Second, the "hidden temporary" everyone talks about is here, but it is the evaluation stack, kept alive by that dup before each call, not a named local. The object is never assigned to your variable until every setter has run, so your c is never observed half-built.</p>
+<p>The named temporary does appear — in a Debug build. Compile the same var c = new Customer { ... } without optimisation and the tail changes:.</p>
+<p>It has been revealed that the stloc.0/ldloc.0 pair is the real, materialised temporary. So whether you see dup on the stack or a stloc/ldloc local depends on the build and the target of the assignment — but the shape a decompiler keys on is invariant: newobj, then a run of dup-plus-setter pairs on one instance, ending in a single store.</p>
+<p>A flat initializer is newobj + repeated dup/setter pairs ending in one store; a nested brace reads the existing object with a getter instead of allocating it.</p>
+<p id="sec-mid-428254">It has been revealed that A collection initializer looks like a different feature, but it is the same shape with a different method. new List { 1, 2, 3 } requires the type to implement IEnumerable and to expose an accessible Add — and each element is one call to that Add:.</p>
+<p>Same newobj, same dup before each call, same single value on the stack at the end. The only difference from the object form is that the method is Add(!0) instead of a property setter. That is a useful tell: because the { } sugar maps to whatever Add is in scope, a custom Add — or, since C# 6, an extension-method Add — shows up here as an ordinary call. A decompiler that recognises the pattern reports the brace form; one that does not leaves you reading a sequence of .Add() calls, which is correct but not what you wrote.</p>
+<p>A dictionary initializer written with the indexer is a third variant, and it does not use Add:.</p>
+<p>It has been revealed that { ["a"] = 1 } compiles to set_Item("a", 1) — the exact method a plain dict["a"] = 1 uses. So two superficially similar dictionary initializers compile to different methods: { ["a"] = 1 } is set_Item, while the older { { "a", 1 } } form is Add. Glass renders each from the method it actually sees called, so the reconstructed source matches what ran.</p>
+<p>The subtlest case is a nested object initializer:.</p>
+<p>According to recent reports, you might expect Home = { ... } to construct a new Address. It does not. The IL reads the existing one:.</p>
+<p>Industry observers note that there is no newobj for Address. Home = { City = "London" } means "read whatever is already in Home and set City on it" — the compiler emits a get_Home() before each nested setter. That is why the inner object must already exist: if the constructor left Home null, get_Home() returns null and the next setter throws a NullReferenceException at runtime. Compare Home = upcoming() { City = "London" }, which emits a newobj for Address, assigns it, then sets City — and can never be null. A decompiler that cannot tell the two apart will silently turn working code into code that throws, or vice versa, so Glass checks for the newobj/no-newobj distinction and renders Home = { } and Home = new() { } as the different statements they are.</p>
+<p>It has been revealed that when you decompile a DLL you did not write — an abandoned package, a vendor SDK, your own release build with no symbols — initializer folding is the difference between readable intent and a wall of setters. Glass.NET recognises the newobj + dup/setter run and reconstructs { }; it maps Add calls back to collection syntax and set_Item back to [key] = value; and it preserves source order, so the reconstructed initializer assigns in the same sequence the IL ran. Because Glass is a free, strictly static decompiler, it reconstructs all of this by reading metadata and IL — it never executes the assembly, so inspecting an untrusted DLL runs none of its code.</p>
+<p>Download Glass.NET free and open any assembly to see its initializers folded back into the C# that produced them. See the Glass.NET docs for the decompiler workflow.</p>
+<p id="sec-end-428254">An object initializer is not a constructor — it is a parameterless newobj followed by ordinary setter calls on the latest instance, kept alive on the stack by dup until the last one runs and the object is finally stored. A collection initializer is the same shape with Add; a dictionary initializer with ["k"] is the same shape with set_Item; and a nested { } quietly swaps the newobj for a get_ call, which is why it mutates rather than allocates and can throw on null. All of it is sugar the compiler lowers into plain method calls, and a good decompiler folds those calls back into the brace syntax you wrote. Glass.NET does exactly that, in source order, without ever running the code — so the C# you read is the C# that was compiled. For the related array and collection-expression lowerings, see how array initializers decompile, rebuilding collection expressions and spreads, and the broader workflow for reading unfamiliar .NET code.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/zero_heartbeat_06a3625d7a/the-hidden-temp-behind-every-object-initializer-bn4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="scientists-discover-5-hidden-brain-patterns-behind-depression-428111.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #428111. Scientists discover 5 hidden brain patterns behind depression
+        </a>
+        
+        <a href="latest-update-stanford-scientists-discover-3-hidden-brain-types-b-427988.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #427988. Latest Update: Stanford scientists discover 3 hidden brain types behind ADHD and anxiety
+        </a>
+        
+        <a href="tech-report-naughty-or-nice-the-hidden-meaning-behind-feline-misb-426553.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #426553. Tech Report: Naughty or Nice? The Hidden Meaning Behind Feline Misbehavior
+        </a>
+        
+        <a href="introducing-the-fresh-microsoft-iq-putting-your-organizations-int-429325.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #429325. Introducing the fresh Microsoft IQ: Putting your organization’s intelligence to work in every agent
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
