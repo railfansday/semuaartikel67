@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One &quot;gross margin&quot;, three formulas: making text-to-SQL ask before it calculates</title>
+    <meta name="description" content="According to recent reports, if you have put a text-to-SQL assistant in front of business consumers, you have probably seen this. Someone asks for &quot;last mo">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/one-gross-margin-three-formulas-making-text-to-sql-ask-before-it--451305.html">
+    <meta property="og:title" content="One &quot;gross margin&quot;, three formulas: making text-to-SQL ask before it calculates">
+    <meta property="og:description" content="According to recent reports, if you have put a text-to-SQL assistant in front of business consumers, you have probably seen this. Someone asks for &quot;last mo">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjfesstj2z3dp38pfzzon.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/one-gross-margin-three-formulas-making-text-to-sql-ask-before-it--451305.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "One \"gross margin\", three formulas: making text-to-SQL ask before it calculates", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjfesstj2z3dp38pfzzon.png"], "datePublished": "2026-12-18T03:46:36", "dateModified": "2026-12-18T03:55:26.960801", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/one-gross-margin-three-formulas-making-text-to-sql-ask-before-it--451305.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>One "gross margin", three formulas: making text-to-SQL ask before it calculates</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 18 Dec 2026 &bull; ⏱️ 5 min read (1069 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, if you have put a text-to-SQL assistant in front of business consumers, you have probably seen this.</li><li style='margin-bottom:6px;'>It has been revealed that usually the SQL is fine.</li><li style='margin-bottom:6px;'>A language model has no way of knowing which one the person means, so it picks one.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-451305"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-451305"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-451305"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="One " ask="" before="" calculates"="" formulas:="" gross="" it="" loading="lazy" making="" margin",="" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjfesstj2z3dp38pfzzon.png" style="max-width:100%; height:auto; border-radius:8px;" text-to-sql="" three=""/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-451305">According to recent reports, if you have put a text-to-SQL assistant in front of business consumers, you have probably seen this. Someone asks for "last month's gross margin by product line". The system returns a clean table within seconds. The numbers look reasonable. Then finance compares them with their monthly report and they are off by several points.</p>
+<p>It has been revealed that usually the SQL is fine. It runs, the joins are valid, the aggregation is correct for what it does. The problem is that "gross margin" is not one thing:.</p>
+<p>A language model has no way of knowing which one the person means, so it picks one. Worse, it may not pick the same one next time.</p>
+<p>We ran into this repeatedly while building data tools for factories, and the fix we settled on is not clever: don't let the model guess the definition. Register it once, and when the question doesn't say which definition applies, ask. This is how metric contracts work in COSMO DataMind, an open-source (Apache-2.0) workbench for ontology modelling and question answering over industrial data.</p>
+<p>According to recent reports, factory databases have tables like fact_sales_order and dim_product_line. People say "order" and "product line". Before anything else, the system needs to know which table each word refers to.</p>
+<p>DataMind keeps an ontology layer for this. Order, product and product line are each an object bound to concrete tables and columns. Relationships between objects ("an order belongs to a product, a product belongs to a product line") only count once they have been checked against the data. Checking means running queries like: does every product ID in the order table exist in the product table? Is the product ID unique in the product table?</p>
+<p>A relationship that passes is marked verified, and the evidence is kept so you can look at it later.</p>
+<p>Here is roughly how actual gross margin is registered (simplified):.</p>
+<p>Recent findings suggest that standard gross margin is registered as a second entry with the same family. So the word "gross margin" now maps to two formulas, and each has two scopes. None of them is marked as the default. That is on purpose.</p>
+<p>According to recent reports, note that the ratio sums the numerator and the denominator separately and then divides. Averaging per-row margins would give a different (and usually wrong) number.</p>
+<p>Now ask: "What were sales and gross margin by product line in 2025?".</p>
+<p>DataMind does not return a number. It replies with a clarifying question:.</p>
+<p>Please confirm the definition for 2025: actual or standard gross margin, all orders or delivered orders only?</p>
+<p>Answer "delivered orders, actual margin". The choice is merged back into the original question and compiled into one SQL statement: filter by order_date for 2025, keep only delivered orders, join order → product → product line, group by product line. Under the answer you can expand the SQL that ran and see exactly which columns were used.</p>
+<p>There are no hard-coded table names or business terms in this logic. Point it at a different database, register metrics with the same family and scopes structure, and the same clarifying question appears.</p>
+<p id="sec-mid-451305">In a recent development, to group orders by product line you join orders to products, then products to product lines. If any step follows a one-to-many relationship, or the dimension table has duplicate keys, a single order gets counted twice and the total goes up. Nothing errors. The number is just too massive.</p>
+<p>Sources indicate that so DataMind only lets metric queries follow many-to-one relationships, at most two hops. If a dimension table's primary key has duplicates, the query is refused, and the message names the table and column.</p>
+<p>Sources indicate that the same check is exposed as an MCP tool, check_sql, for SQL that an agent writes itself. Take this query, which joins orders to deliveries and then sums the order amount:.</p>
+<p>An order with three deliveries contributes its amount three times. check_sql rejects it as a fan-out risk: the SUM is over the parent side of a one-to-many join. The fix it suggests is to aggregate the child table by the order key first, then join. check_sql never executes anything; it checks that the statement is read-only, stays within the ontology's tables, joins on verified or human-confirmed relationships, does not double-count after joins, and only uses columns that exist.</p>
+<p>Our profit column had a few rows containing text like "pending review" (in Chinese, in our case). SUM happily ran and returned a result. It was just a bit low, because SQLite coerces non-numeric text to 0.</p>
+<p>Ratio metrics now require every numerator and denominator row to be a finite number. If any row isn't, the result is NULL. An empty cell is better than a wrong number that looks normal.</p>
+<p>According to recent reports, yes, but less than you might expect. Questions that map to a registered metric are compiled directly from the contract. No model is involved and no API key is needed. Other questions go to a model (any OpenAI-compatible endpoint) to write SQL, and that SQL goes through the same checks. If it uses a formula that isn't registered, it is stopped.</p>
+<p>The repository ships mcp_action_server.py, a stdio MCP server with seven tools:.</p>
+<p>It has been revealed that query_metric only returns numbers for metrics a person has certified. If a definition is still a candidate, it refuses and says why. No MCP tool can certify a metric, mark a relationship as verified, or approve a high-risk action. Agents can propose and read; status changes come from replayable data evidence or from a person in the UI.</p>
+<p>Registering it in Claude Code from the repository directory:.</p>
+<p>Sources indicate that other MCP clients use the same command. The server is also listed on Glama.</p>
+<p>In a recent development, open http://127.0.0.1:8092. The image ships a 108-table synthetic manufacturing database covering sales, purchasing, production, quality and energy use, so you can ask the gross margin question above straight away.</p>
+<p>Some honest caveats: the UI is Chinese only for now, and there is no built-in login, so run it locally or behind your own authenticating proxy. The backend is Python and Flask, the frontend is plain JavaScript.</p>
+<p>According to recent reports, if you work on metric layers or semantic layers, I would like to hear how you deal with definitions that legitimately differ between teams. Feel free to open an issue.</p>
+<p id="sec-end-451305">Repo: https://github.com/cosmoplat-opensource/cosmo-datamind.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/tuoxie2046/one-gross-margin-three-formulas-making-text-to-sql-ask-before-it-calculates-4om9" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="clutch-is-a-triple-threat-three-racing-games-in-one-eccentric-sto-451951.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #451951. Clutch is a triple-threat: three racing games in one eccentric, story-led, open-world racing game - but is that enough to stand out from the pack?
+        </a>
+        
+        <a href="the-salary-expectations-question-ask-for-the-pay-range-before-you-450311.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #450311. The Salary Expectations Question – Ask for the Pay Range Before You Name Yours
+        </a>
+        
+        <a href="three-jackets-one-winter-ready-package-llbean-maine-wardens-3-in--449902.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449902. Three Jackets, One Winter-Ready Package: L.L.Bean Maine Warden’s 3-in-1 Parka Review
+        </a>
+        
+        <a href="tech-report-oneisall-still-making-everyday-pet-care-easier-one-ye-449728.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #449728. Tech Report: Oneisall: Still Making Everyday Pet Care Easier, One Year Later
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
