@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self-Hosting Kiro Crew with Docker Compose</title>
+    <meta name="description" content="By Damien Burks | The DevSec Blueprint | December 18, 2026. Originally published on The DevSec Blueprint. According to recent reports, the idea for this wa">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/self-hosting-kiro-crew-with-docker-compose-495220.html">
+    <meta property="og:title" content="Self-Hosting Kiro Crew with Docker Compose">
+    <meta property="og:description" content="By Damien Burks | The DevSec Blueprint | December 18, 2026. Originally published on The DevSec Blueprint. According to recent reports, the idea for this wa">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fdamienjburks%2Fcontent-engine%2Fmain%2Fblogs%2Fassets%2Fself_hosting_kiro_crew%2Freinvent-2026-kiro-crew-workshop.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/self-hosting-kiro-crew-with-docker-compose-495220.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Self-Hosting Kiro Crew with Docker Compose", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fdamienjburks%2Fcontent-engine%2Fmain%2Fblogs%2Fassets%2Fself_hosting_kiro_crew%2Freinvent-2026-kiro-crew-workshop.jpg"], "datePublished": "2026-12-19T16:28:53", "dateModified": "2026-12-19T16:31:26.503648", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/self-hosting-kiro-crew-with-docker-compose-495220.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Self-Hosting Kiro Crew with Docker Compose</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 11 min read (2104 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>By Damien Burks | The DevSec Blueprint | December 18, 2026.</li><li style='margin-bottom:6px;'>According to recent reports, the idea for this walkthrough came from my time at AWS re:Invent 2026.</li><li style='margin-bottom:6px;'>Build your own crew workshop at AWS re:Invent 2026.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-495220"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-495220"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-495220"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Self-Hosting Kiro Crew with Docker Compose" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fraw.githubusercontent.com%2Fdamienjburks%2Fcontent-engine%2Fmain%2Fblogs%2Fassets%2Fself_hosting_kiro_crew%2Freinvent-2026-kiro-crew-workshop.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-495220">By Damien Burks | The DevSec Blueprint | December 18, 2026.</p>
+<p>Originally published on The DevSec Blueprint.</p>
+<p>According to recent reports, the idea for this walkthrough came from my time at AWS re:Invent 2026. I attended a workshop called Build your own crew: hands-on with Kiro Crew (DVT409-R1), led by Megan Sattler and Ryan Tan from AWS.</p>
+<p>Build your own crew workshop at AWS re:Invent 2026.</p>
+<p>We got hands-on with building our own squads of agents and bots and explored how memory, scheduled tasks, workflows, and agent pipelines can help us manage work across multiple sessions.</p>
+<p>The workshop explored how to scale from individual sessions to coordinated agents and bots.</p>
+<p>The workshop was well worth my time. What stood out to me most was being able to teach an agent something and have it remember that information in a future session. I could see how that would help with the kind of work I do every day, so I left the session thinking, why not build my own crew at home?</p>
+<p>I already had a use case in mind for The DevSec Blueprint. I wanted our technical content reviews to keep running with my Mac closed. An agent could periodically check our walkthroughs for outdated commands, research changes in cloud services and security tooling, and hand me a list of proposed updates.</p>
+<p>In a recent development, my first Kiro Crew deployment ran on a Raspberry Pi Kubernetes cluster. It worked, but resources were tight, so I moved the workload to a dedicated x86-64 Linux server in my homelab. Docker Compose was enough to run the gateway and persist its state.</p>
+<p>The container started, but three things still had to work before I could use it from my Mac. The agent needed a functioning Linux sandbox, the desktop client needed non-interactive SSH access, and its remote setup needed a way to find the CLI inside Docker.</p>
+<p>Kiro Crew Desktop connects from macOS over SSH. Docker publishes the gateway on the Linux host’s loopback interface at 127.0.0.1:5476. A named volume stores the Crew home directory across container replacements.</p>
+<p>I initially tested the setup with Kiro Crew 0.14.0 on December 13, 2026, and captured follow-up screenshots on December 18 after upgrading to v0.15.0. The installation example uses the original release and its matching security profile. Commands and the desktop interface may change between releases. Throughout this walkthrough, your-user and your-server are placeholders for your Linux username and server hostname or private IP address. The terminal screenshots use $crew_server for that SSH target. See the v0.14.0 release notes.</p>
+<p>Before getting started, you will need:.</p>
+<p>Docker access is highly privileged on a conventional Docker installation, so grant it only to trusted administrators. Docker Engine versions before 28.0 can expose loopback-published ports to other hosts on the same network segment. Use a supported, patched Engine release. See Docker port publishing.</p>
+<p>Verify your installation on the Linux server with these commands.</p>
+<p>One thing I appreciate about this approach is that we do not need to install Kiro Crew or Kiro CLI natively on the server. The official container image provides the gateway and agent runtime.</p>
+<p>On your Linux server, create a directory for the deployment:.</p>
+<p>Download the official Kiro Crew seccomp profile. This profile permits the namespace operations needed by Kiro Crew's inner sandbox while retaining the other Docker seccomp restrictions.</p>
+<p>In a recent development, the download uses the same release tag as the container image. Review the profile and keep it alongside your Compose configuration. When deploying a newer supported Kiro Crew version, revision both the image tag and the profile from that release.</p>
+<p>Create a file named docker-compose.yml:.</p>
+<p>Recent findings suggest that the pinned image makes the deployment reproducible. Kiro Crew binds to all interfaces within the container so Docker can forward traffic, and the published host port is restricted to loopback. The named volume persists the Crew home directory, including credentials, workspaces, memories, and schedules.</p>
+<p>Start the container and inspect its logs:.</p>
+<p>Press Ctrl+C to exit the log stream without stopping the container.</p>
+<p>In a recent development, the example pins v0.14.0. This follow-up screenshot indicates my healthy deployment after upgrading to v0.15.0 using the latest tag. The published gateway port is still bound to the server’s loopback interface.</p>
+<p>According to recent reports, this was the first significant issue I encountered. Kiro Crew started successfully, but when I attempted to use an agent, it displayed a message indicating that the sandbox was unavailable.</p>
+<p>The gateway was up. Agent execution failed because Kiro Crew could not establish the namespace isolation it uses to hide credentials from agent subprocesses.</p>
+<p>According to recent reports, on my host, creating a user namespace was permitted, but creating the subsequent mount namespace was denied. Even using apparmor:unconfined together with the custom seccomp profile did not resolve the issue.</p>
+<p>To diagnose a similar problem, run:.</p>
+<p>You can also check the host's AppArmor namespace restriction and recent kernel denials:.</p>
+<p>The sysctl may not exist on every Linux distribution. If your sandbox already works, you do not need to make the following AppArmor changes.</p>
+<p>The Kiro Crew UI suggested running kirocrew service install, which configures a profile for a native installation. Because I was using Docker Compose, I did not need to install a second service. Instead, I created the named profile directly on the Linux host.</p>
+<p>Run the following commands on the Linux host. If a profile with the same name already exists, review it before replacing it. The profile syntax requires an AppArmor release that supports the userns rule and the 4.0 ABI.</p>
+<p>Next, update the security_opt section of your Docker Compose file:.</p>
+<p>Recreate the container and verify the applied profile and sandbox:.</p>
+<p>You can also check the sandbox backend directly:.</p>
+<p id="sec-mid-495220">According to recent reports, the desired output is namespace. Creating and attaching this named profile resolved the sandbox problem during my initial troubleshooting. If the probe still fails, review the kernel denials and the container runtime’s AppArmor configuration before allowing workload execution.</p>
+<p>You can run the Python portion of that command directly in the remote Crew’s built-in terminal, which opens inside the container.</p>
+<p>In a recent development, appArmor trade-off. The named profile uses flags=(unconfined) and grants user namespace creation for this container. Attaching it replaces Docker’s default AppArmor confinement for the container while leaving the host-wide namespace setting in place. This setup relies on Docker isolation, the custom seccomp profile, the non-root runtime, and a verified inner sandbox. The custom profile permits namespace-related syscalls that Docker’s default profile may block. These exceptions reduce outer-container restrictions and should be limited to a trusted workload. See Ubuntu’s AppArmor namespace guidance and the Kiro Crew Docker guide.</p>
+<p>December 18 follow-up. The profile file was still present on the server with additional signal and ptrace rules, but the running container reported unconfined, and kernel.apparmor_restrict_unprivileged_userns was set to 0. The screenshot documents this later configuration. The later configuration disables the host-wide namespace restriction. For this walkthrough, use the dedicated profile with the host restriction enabled. The live namespace verification above confirms the inner sandbox on the later configuration.</p>
+<p>Now that the gateway and sandbox are ready, authenticate the Kiro runtime inside the container:.</p>
+<p>According to recent reports, follow the prompts for your Kiro account. If the headless server cannot open a browser, use docker compose exec kirocrew kiro-cli login --use-device-flow and complete authentication on your Mac. I used my GitHub-backed account. The runtime credentials are persisted in the Docker volume, so recreating the container does not normally require signing in again.</p>
+<p>Sources indicate that the runtime login is separate from dashboard authentication and GitHub repository access. Signing in using GitHub does not automatically grant your agents access to your repositories.</p>
+<p>If the dashboard requests authentication after establishing the remote connection in Step 6, generate a sign-in link with the command below.</p>
+<p>Use the generated link promptly through your remote connection. Treat it as a credential, and do not include it in screenshots or logs you share publicly.</p>
+<p>After connecting in Step 6, you can confirm the account status under Account &amp; Settings → Agent Harness.</p>
+<p>Industry observers note that the next objective was connecting Kiro Crew Desktop on my Mac to the remote gateway. Initially, I encountered the following error:.</p>
+<p>The problem was straightforward: my Mac did not have an SSH key available for the remote host. Kiro Crew needs non-interactive SSH authentication for this connection workflow.</p>
+<p>Recent findings suggest that run the following commands on your Mac. Verify the server’s SSH host fingerprint through a trusted channel before accepting it on the first connection. The example uses a dedicated key. If you already have a suitable identity, skip key generation and substitute its path in the commands and SSH config.</p>
+<p>Add the following entry to ~/.ssh/config, using the same hostname you’ll enter in Kiro Crew Desktop. If the host already has an entry, add the identity settings there.</p>
+<p>The last command should return ok without asking for a password or passphrase. If the identity is no longer loaded after a reboot, repeat the ssh-add command as needed.</p>
+<p>Once SSH authentication was working, I encountered another error:.</p>
+<p>This happened because the remote connection workflow looked for Kiro Crew at ~/.local/bin/kirocrew on the Linux host. However, my installation was entirely containerized. The actual binary was located at /usr/local/bin/kirocrew inside the Docker container.</p>
+<p>Instead of installing another copy of Kiro Crew on the host, I created a small shell wrapper that forwards commands into the existing container.</p>
+<p>Recent findings suggest that on the Linux server, sign in as the SSH user. Check whether ~/.local/bin/kirocrew already exists before writing the wrapper, since the command below replaces that file.</p>
+<p>For my pinned image, the output was:.</p>
+<p>The wrapper preserves command arguments and standard input without allocating a TTY, making it suitable for non-interactive remote commands. It depends on the container being named kirocrew, running, and accessible to the SSH user through Docker.</p>
+<p>From the Mac, you can verify that the wrapper is reachable remotely:.</p>
+<p>On December 18, the same wrapper returned kirocrew 0.15.0 after the upgrade.</p>
+<p>It has been revealed that this was the missing piece in my remote setup. There was no need to use the native host installer or manage a second Kiro Crew installation.</p>
+<p>Open Kiro Crew on your Mac. Open the Crew switcher, select Add remote crew, then choose Connect a machine you have if prompted.</p>
+<p>Use the following configuration:.</p>
+<p>Connect and complete any required gateway authentication. If you have multiple remote Crews, confirm that you are connected to the intended server before creating Bots or scheduling jobs. In my case, the Kubernetes and Docker deployments were separate instances.</p>
+<p>Once connected, open Account &amp; Settings → Overview on the remote Crew to confirm its health and uptime.</p>
+<p>For troubleshooting, you can establish a manual SSH tunnel from your Mac:.</p>
+<p>Sources indicate that then access http://localhost:5476 using the normal gateway authentication flow. If a local Crew already occupies port 5476, use the desktop application’s tunnel manager. For a manual tunnel on a different local port, allow that port using KIROCREW_ALLOWED_LOOPBACK_PORTS in the remote gateway’s environment and recreate the container. See the remote connectivity guide.</p>
+<p>With the remote Crew selected, start a chat and ask the agent to summarize the purpose of this deployment in one sentence without using tools. A response confirms that the remote gateway can start an agent and reach its backend. If the dashboard opens but the chat fails, run docker compose exec kirocrew kirocrew doctor on the server and check the sandbox and runtime login before troubleshooting the SSH tunnel.</p>
+<p>Docker Compose manages the gateway lifecycle, so you do not need kirocrew service install in the container. The following commands are useful for routine administration:.</p>
+<p>In a recent development, keep a backup of your Compose file, security profiles, and persistent data. Take consistent volume backups while the gateway is stopped or through an appropriate snapshot mechanism, and protect them because they contain credentials. Avoid docker compose down -v unless you intend to delete the persistent agent state. When upgrading, review the fresh image version and revalidate the sandbox and remote connection.</p>
+<p>These maintenance recommendations are supplementary guidance; I have not separately tested every backup or upgrade scenario in this walkthrough.</p>
+<p>In a recent development, the first agent I had in mind was Omari, a Content Operations Engineer for The DevSec Blueprint. Omari’s role is to inventory our educational material, flag outdated or insecure guidance, and propose fixes for review. Since deploying the Crew, I’ve begun using it for content operations, including reviewing proposed content changes. Human review remains part of the publishing process.</p>
+<p id="sec-end-495220">This walkthrough is a free resource from The DevSec Blueprint.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/damienjburks/self-hosting-kiro-crew-with-docker-compose-25j7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="self-hosting-your-own-media-considered-harmful-according-to-youtu-489131.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #489131. Self-hosting your own media considered harmful according to YouTube (2025)
+        </a>
+        
+        <a href="mits-fresh-lidar-chip-could-give-self-driving-cars-a-wider-view-495628.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #495628. MIT’s fresh lidar chip could give self-driving cars a wider view
+        </a>
+        
+        <a href="latest-update-nodejs-hosting-between-serverless-and-vps-predictab-495501.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #495501. Latest Update: Node.js Hosting Between Serverless and VPS: Predictable Costs Without Cold Starts
+        </a>
+        
+        <a href="breaking-firm-looks-to-turn-347-self-storage-sites-into-tiny-ai-d-495423.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #495423. Breaking: Firm looks to turn 347 self-storage sites into tiny AI data centers with Microsoft partnership
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

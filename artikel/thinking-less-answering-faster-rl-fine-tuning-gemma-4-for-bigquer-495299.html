@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs</title>
+    <meta name="description" content="Conversational Analytics in BigQuery uses a multi-turn agent loop to turn natural-language questions into SQL and insights. Because reasoning models genera">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquer-495299.html">
+    <meta property="og:title" content="Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs">
+    <meta property="og:description" content="Conversational Analytics in BigQuery uses a multi-turn agent loop to turn natural-language questions into SQL and insights. Because reasoning models genera">
+    <meta property="og:image" content="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/gemma_rlft_pareto_headline_light.2e16d0ba.fill-1200x600.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquer-495299.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TP", "image": ["https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/gemma_rlft_pareto_headline_light.2e16d0ba.fill-1200x600.png"], "datePublished": "2026-12-19T16:31:30.533324", "dateModified": "2026-12-19T16:31:30.533331", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquer-495299.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs</h1>
+        <div class="meta-line">🌐 Source: <strong>Googleblog</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 1 min read (271 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Conversational Analytics in BigQuery uses a multi-turn agent loop to turn natural-language questions into SQL and insights.</li><li style='margin-bottom:6px;'>Evaluated against untuned Gemma 4 31B across two multi-turn SQL benchmarks, our RL-tuned model (Gemma-RLFT) delivered substantial efficiency gains while improving accuracy:.</li><li style='margin-bottom:6px;'>The key to making efficiency-oriented RL work is the reward design: just using naive length penalties pushed models to trade accuracy for brevity, and hence was ineffective.</li></ul>
+        </div>
+        
+        
+            <div style="text-align:center; margin-bottom:20px;"><img src="https://storage.googleapis.com/gweb-developer-goog-blog-assets/images/gemma_rlft_pareto_headline_light.2e16d0ba.fill-1200x600.png" alt="Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs" style="max-width:100%; height:auto; border-radius:8px;" loading="lazy"></div>
+            
+<div style="text-align:center; margin:20px 0;">
+    <script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+    <script type="text/javascript" src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js"></script>
+</div>
+
+            <div class="article-body" style="line-height: 1.8;">
+                <p>Conversational Analytics in BigQuery uses a multi-turn agent loop to turn natural-language questions into SQL and insights. Because reasoning models generate thinking tokens before every tool call and verification step, verbose chains drive up latency and serving cost. To cut latency and cost without losing accuracy, the BigQuery and Tunix teams used end-to-end reinforcement learning (RL) to optimize reasoning efficiency for text-to-SQL workloads. We are sharing an open proxy workload—fine-tuning google/gemma-4-31B-it using Google Tunix on Cloud TPU v6e (Trillium)—that we built to develop and validate our RL recipe, with select optimizations slated for our proprietary stack. It allowed for faster reward and curriculum iteration, shaped our production optimization strategy, and also gives developers a reusable blueprint for optimizing multi-turn agents.</p>
+<p>Evaluated against untuned Gemma 4 31B across two multi-turn SQL benchmarks, our RL-tuned model (Gemma-RLFT) delivered substantial efficiency gains while improving accuracy:.</p>
+<p>The key to making efficiency-oriented RL work is the reward design: just using naive length penalties pushed models to trade accuracy for brevity, and hence was ineffective. Below, we walk through our two-pool Group Relative Policy Optimization (GRPO) reward, how Tunix on Cloud TPUs streamlined multi-turn training, and the evaluation results you can apply to your own tool-using agents.</p>
+<p>In a recent development, the policy plays the role of a BigQuery analytics agent. Each episode starts with a user question and the full schema of the relevant dataset in the prompt. The model can call an execute_sql tool iteratively across turns, reads the returned rows, and finishes with a natural-language answer and calls the submit_final_response tool with insights and charts grounded in the returned data.</p>
+                <p style="margin-top: 25px;">
+                    <a href="https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/" target="_blank" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;">
+                        &rarr; Read original article
+                    </a>
+                </p>
+            </div>
+            
+<div style="text-align:center; margin:20px 0;">
+    <script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+    <script type="text/javascript" src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js"></script>
+</div>
+
+            
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-run-gemma-4-faster-on-desktop-with-newly-introduced-495335.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #495335. Latest Update: Run Gemma 4 faster on desktop with newly introduced LiteRT accelerators
+        </a>
+        
+        <a href="what-is-fine-tuning-how-a-base-model-becomes-a-specialist-before--491018.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #491018. What Is Fine-Tuning? How a Base Model Becomes a Specialist Before OpenAI's December 15 Cutoff
+        </a>
+        
+        <a href="fine-tuning-a-350m-model-for-better-structured-outputs-in-100-grp-484859.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #484859. Fine-tuning a 350M Model for Better Structured Outputs in 100 GRPO Steps
+        </a>
+        
+        <a href="industry-news-the-definitive-fine-tuning-guide-for-3d-generation--484726.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #484726. Industry News: The Definitive Fine-Tuning Guide for 3D Generation Models
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

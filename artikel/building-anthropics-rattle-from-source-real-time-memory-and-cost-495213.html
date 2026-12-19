@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building Anthropic's Rattle From Source: Real Time, Memory and Cost</title>
+    <meta name="description" content="Originally published at GeekCoding101. Anthropic released Rattle on 2026-12-17 as a research preview: a Rust-like language whose compiler proves your code ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/building-anthropics-rattle-from-source-real-time-memory-and-cost-495213.html">
+    <meta property="og:title" content="Building Anthropic's Rattle From Source: Real Time, Memory and Cost">
+    <meta property="og:description" content="Originally published at GeekCoding101. Anthropic released Rattle on 2026-12-17 as a research preview: a Rust-like language whose compiler proves your code ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxojfpdi7yy1zlne5bh6r.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/building-anthropics-rattle-from-source-real-time-memory-and-cost-495213.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building Anthropic's Rattle From Source: Real Time, Memory and Cost", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxojfpdi7yy1zlne5bh6r.png"], "datePublished": "2026-12-19T16:29:11", "dateModified": "2026-12-19T16:31:25.725630", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/building-anthropics-rattle-from-source-real-time-memory-and-cost-495213.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Building Anthropic's Rattle From Source: Real Time, Memory and Cost</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 3 min read (692 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Anthropic released Rattle on 2026-12-17 as a research preview: a Rust-like language whose compiler proves your code correct before it builds it.</li><li style='margin-bottom:6px;'>In a recent development, I wanted to know what that costs in practice, so I built it once on a rented cloud machine and wrote down every number.</li><li style='margin-bottom:6px;'>Recent findings suggest that A RunPod CPU pod, memory-optimized flavor: 8 vCPUs, x86-64 with AVX2, Ubuntu 24.04, $0.44 an hour.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-495213"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-495213"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-495213"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Building Anthropic's Rattle From Source: Real Time, Memory and Cost" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxojfpdi7yy1zlne5bh6r.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-495213">Originally published at GeekCoding101.</p>
+<p>Anthropic released Rattle on 2026-12-17 as a research preview: a Rust-like language whose compiler proves your code correct before it builds it. There is no prebuilt binary. The only way to try it for real is to bootstrap the compiler yourself, and the README warns that this takes 4 to 6 hours on 12 cores with 32 GiB of memory.</p>
+<p>In a recent development, I wanted to know what that costs in practice, so I built it once on a rented cloud machine and wrote down every number. This post is the short version: what I ran, how long each part took, what it cost, and what I would do differently.</p>
+<p>Recent findings suggest that A RunPod CPU pod, memory-optimized flavor: 8 vCPUs, x86-64 with AVX2, Ubuntu 24.04, $0.44 an hour. Rattle only targets x86-64 Linux, so a Mac or an ARM machine is out; WSL 2 on an x86-64 PC should also work.</p>
+<p>I pinned the source at commit 3237c14 (the "Initial release" commit of anthropics/rattle).</p>
+<p>The steps are the ones in rattle/README.md. On a fresh Ubuntu 24.04 machine:.</p>
+<p>According to recent reports, run it inside tmux. The bootstrap can be quiet for a long time, and you don't want a dropped SSH session to kill a five-hour job.</p>
+<p>Industry observers note that 5 hours 13 minutes, exit status 0. That is inside the README's 4 to 6 hours, on fewer cores than it assumes.</p>
+<p>bootstrap.sh builds the compiler in six stages:.</p>
+<p>It ends with Stages 4 and 5 are equal. The compiler is build/rattle. That last check is a nice touch: the compiler rebuilds itself until the output stops changing.</p>
+<p id="sec-mid-495213">Recent findings suggest that the CPU figure surprised me. Much of the bootstrap is serial, so throwing 32 cores at it would probably not cut the time by four.</p>
+<p>Sources indicate that the memory figure needs a caveat: it is the peak of the largest single process, not of the whole machine, and Bazel runs several at once. I would still follow the README and use 32 GiB for the bootstrap.</p>
+<p>It has been revealed that the bootstrap itself was about $2.30 of compute (5.2 h × $0.44). My pod was up 7.46 hours in total, about $3.28, because I left it idle for two hours after the build finished before copying build/ off it. Set an auto-stop time when you create the machine and pull the results as soon as the build is done.</p>
+<p>The first bazel run is slow because it proves the standard library before it builds anything:.</p>
+<p>In a recent development, that took 8 min 27 s on the pod. Then I copied build/ to a smaller machine with 4 cores and 15 GiB and ran the hello-world test there: 8 min 54 s for the first build, again mostly proving the standard library. After that, the library is cached. Each of the example programs I tried was proved in 4 to 7 seconds and ran in under a second:.</p>
+<p>So the expensive part really is the one-time bootstrap. Day-to-day work does not need the big machine.</p>
+<p>Not officially. Anthropic's repository has no releases and no online playground. If you just want to read real Rattle programs and see what the compiler prints, I put the outputs from this build into a free playground on Rattle Academy, a small independent tutorial site. It reveals each example's real output and proof steps, and its install guide has the full recipe for Linux, WSL 2 and the cloud.</p>
+<p>Recent findings suggest that the README says 4 to 6 hours on 12 cores. My build on 8 vCPUs took 5 hours 13 minutes.</p>
+<p>The README asks for 32 GiB. The largest single process in my build peaked at 7.3 GiB, but Bazel runs several in parallel, so stay with 32 GiB for the bootstrap. Afterwards, 15 GiB was enough to build and run programs.</p>
+<p>No. Rattle only targets x86-64 Linux. Use a cloud Linux machine or an x86-64 PC with WSL 2.</p>
+<p id="sec-end-495213">Recent findings suggest that not from Anthropic. The repository has no releases, so you build build/rattle yourself with ./bootstrap.sh.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/geekcoding101/building-anthropics-rattle-from-source-real-time-memory-and-cost-4l2" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-gemini-live-redesign-now-lets-you-talk-and-type-in--495502.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #495502. Industry News: Gemini Live redesign now lets you talk and type in real time
+        </a>
+        
+        <a href="industry-news-three-bugs-in-anthropics-verified-rattle-parser-495230.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #495230. Industry News: Three bugs in Anthropic's verified Rattle parser
+        </a>
+        
+        <a href="rattle-vs-rust-anthropics-new-programming-language-proves-code-co-495208.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #495208. Rattle vs. Rust: Anthropic's New Programming Language Proves Code Correct Down to the x86 Bytes
+        </a>
+        
+        <a href="the-real-reason-we-struggle-with-screen-time-493985.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #493985. The Real Reason We Struggle With Screen Time
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

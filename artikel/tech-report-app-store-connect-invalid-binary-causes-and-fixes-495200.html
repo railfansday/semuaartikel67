@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: App Store Connect Invalid Binary: causes and fixes</title>
+    <meta name="description" content="App Store Connect reveals Invalid Binary when the upload reached Apple and then failed the technical checks that run before anyone opens the app. The versi">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-app-store-connect-invalid-binary-causes-and-fixes-495200.html">
+    <meta property="og:title" content="Tech Report: App Store Connect Invalid Binary: causes and fixes">
+    <meta property="og:description" content="App Store Connect reveals Invalid Binary when the upload reached Apple and then failed the technical checks that run before anyone opens the app. The versi">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9x4c0u3h9rs8wgxspuuq.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-app-store-connect-invalid-binary-causes-and-fixes-495200.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: App Store Connect Invalid Binary: causes and fixes", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9x4c0u3h9rs8wgxspuuq.png"], "datePublished": "2026-12-19T16:30:12", "dateModified": "2026-12-19T16:31:25.284476", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-app-store-connect-invalid-binary-causes-and-fixes-495200.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: App Store Connect Invalid Binary: causes and fixes</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 9 min read (1730 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>App Store Connect reveals Invalid Binary when the upload reached Apple and then failed the technical checks that run before anyone opens the app.</li><li style='margin-bottom:6px;'>Recent findings suggest that apple uses the same label for two related statuses.</li><li style='margin-bottom:6px;'>A DTS engineer on the Apple Developer Forums explained the sequence in a June 2026 thread.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-495200"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-495200"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-495200"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: App Store Connect Invalid Binary: causes and fixes" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F9x4c0u3h9rs8wgxspuuq.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-495200">App Store Connect reveals Invalid Binary when the upload reached Apple and then failed the technical checks that run before anyone opens the app. The version text, the subtitle and the screenshots did not cause it. The build did. Read the specific reason from the delivery email or the upload log, fix the build, and send a newly introduced one with a fresh build number.</p>
+<p>Recent findings suggest that apple uses the same label for two related statuses. The app status reference defines Invalid Binary as a submission state: you have submitted the app to App Review, “but the build does not meet the current binary requirements. You must upload a upcoming build, or select one that meets all the current build requirements.” The app build statuses reference describes the build row in similar words: “Apple received your build, but it didn’t meet all the upload requirements. Resolve any concerns in the build, and redeliver.”.</p>
+<p>A DTS engineer on the Apple Developer Forums explained the sequence in a June 2026 thread. The status means the app did not reach a human reviewer; it failed Apple’s automated technical validation checks right after upload. The same reply states the automated error email goes only to the Account Holder or Admin role in App Store Connect. A developer on a team who holds another role can watch the console for days while the actual reason sits in someone else’s inbox.</p>
+<p>The build status table adds one fact worth remembering: a build marked Invalid Binary is not visible in TestFlight, neither for internal nor for external testing. Testers cannot install it, so a TestFlight invite that never arrives fits this status. Missing Compliance is a separate row in that table, for builds without export compliance documentation, and it does not mean the binary failed validation.</p>
+<p>In a recent development, start with the automated email. Apple’s archived Technical Note TN2294 describes the mechanism: an upload that receives the Invalid Binary status triggers an automated email naming the rejection reason. Current help pages do not promise that email, and thread 836428 from June 2026 records a developer on build 1.0.0 (9) who had no ITMS code and no email at all. Check the spam folder. Then confirm which role your Apple Account holds on the team. That step decides who can even see the message.</p>
+<p>Sources indicate that in the console, open the app, go to TestFlight, and select the build. The DTS reply in thread 829136 notes that clicking the build number or opening its metadata page can show a yellow warning triangle or a red error message explaining the invalid status. The same reply recommends updating Xcode, recompiling, running the app in the latest simulator and watching the compiler warnings. If the console stays empty, the upload tool’s log is the next place to look.</p>
+<p>Sources indicate that xcode, Transporter and altool all keep delivery logs. Apple’s Upload builds page states that App Store Connect supports iOS builds made with Xcode 26 or later and uploaded with Xcode 14 or later, and that these tools show delivery progress including warnings, errors and logs. The page also lists the command line check: xcrun altool --validate-app -f  -t ios -u . Running validation before upload surfaces local signing and packaging mistakes while the archive is still on the Mac.</p>
+<p>Sources indicate that apple’s Upcoming Requirements page lists two rules that reject archives from older build pipelines. Since April 28, 2026, apps uploaded to App Store Connect must be built with Xcode 26 or later using the SDK for iOS 26, iPadOS 26, tvOS 26, visionOS 26 or watchOS 26. Since September 9, 2026, iOS and iPadOS apps uploaded to App Store Connect must target iOS 13 or later. A project can run fine in the simulator while its CI base image still ships an older Xcode. Check the build log for the Xcode version and the deployment target before changing any code.</p>
+<p>In a recent development, signing causes another large share of invalid binaries. ITMS-90034 arrives as “Missing or invalid signature - The bundle '…' at bundle path 'Payload/…' is not signed using an Apple submission certificate.” An archive signed with an Apple Development certificate, or with a provisioning profile whose entitlements do not match the app ID, produces that message. On thread 648894 some developers cleared it by resubmitting the archive, while one rebuilt every distribution certificate and profile. A search result may suggest adding --deep to the code signing flags. Ignore it. Apple’s DTS engineer Quinn replies in thread 133781 that --deep helping at all is a sign that signing itself is set up wrong.</p>
+<p>A binary can also fail with ITMS-90755: “Invalid Binary - The following binaries in your app contains prohibited instructions … Remove the instructions from the binaries, rebuild and resubmit.” The posted error points at the main executable inside Payload/. When the offending code comes from a linked SDK or framework, the repair is a newer build of that dependency or its removal, not another upload of the same archive.</p>
+<p>Recent findings suggest that the email or log usually names one code, and the code points at one layer. ITMS-90034 belongs to signing: confirm the archive uses an Apple Distribution certificate, refresh the provisioning profiles, clean the build folder and archive again. If codesign -dvv on the exported app already shows an Apple Distribution certificate and App Store Connect still returns 90034, stop rebuilding. In a September 2026 thread on a new Individual account, DTS asked for the .ipa, the code signature analysis and the Transporter logs, and advised filing a bug. Uploading the same .ipa through altool or Transporter also tells you whether Xcode Organizer is involved.</p>
+<p>ITMS-90755 sends you inside the executable. Rebuild from clean sources after removing the framework, SDK or object file that carries the prohibited instructions, then check that the new archive actually contains the newer binary. ITMS-90000 prints as “This bundle is invalid - $message”, where the text after the dash replaces $message with the specific detail. Read that detail. The numeric code alone tells you only that bundle structure failed a check.</p>
+<p id="sec-mid-495200">It has been revealed that keep this failure separate from API conflicts on the same version. A 409 from App Store Connect is an HTTP conflict with an existing resource or state, and App Store Connect error 409 covers those response bodies. Invalid Binary is a verdict on the binary that was uploaded, passed to you after validation finishes.</p>
+<p>Industry observers note that apple’s Upload builds page explains why a fixed archive needs a fresh identifier. The bundle ID and version number associate a build with the app and version record, and the build string uniquely identifies the build across the system. Raise the build number in Xcode’s CFBundleVersion or in the EAS or CI configuration before archiving again. Pick a number higher than any earlier upload. An unchanged archive carries the same defect and lands on the same status.</p>
+<p>Archive with Xcode 26 or later, run validation, upload, and watch the build move through Processing. Ready to Submit is the status you want next. If the build comes back with a red icon under TestFlight, open its page for the newly introduced message; a second error can appear once the first one is fixed.</p>
+<p>According to recent reports, the wait is a reasonable time to check the store assets. Apple’s Manage your App Store assets page lists Invalid Binary among the statuses where previews and screenshots can still be uploaded, together with Prepare for Submission, Rejected, Metadata Rejected and Developer Rejected. Screenshot problems did not cause the invalid binary, and they have their own upload messages collected in App Store Connect screenshot upload errors. Drop the exported files into the size and alpha checker before attaching them to the upcoming build, and use the App Store screenshot size guide when a canvas looks wrong.</p>
+<p>Sometimes the email never arrives and the build row demonstrates nothing. The developer in thread 836428 reached build 9 with no ITMS code and no email before opening a support case. Replies in that thread begin with the two 2026 requirements and the Xcode version recorded in the EAS build log, because both take minutes to check.</p>
+<p>Recent findings suggest that the DTS advice in thread 829136 follows a similar order: use the latest Xcode, recompile, run the app in the current simulator, watch the compiler warnings, and inspect the archive through Distribute App where earlier uploads and their logs are listed. In thread 845112, DTS suggested exporting the .ipa and uploading it with altool or Transporter, which separates a signing or binary problem from an Xcode Organizer problem.</p>
+<p>Industry observers note that when you contact Apple, include the build number, submission date, Xcode and SDK version, and the sentence that the status is Invalid Binary with no ITMS code received. Attach the Transporter log. That gives support the upload record and a timeline. A screenshot of a red icon gives them little to work with.</p>
+<p>No. Apple’s app status reference describes Invalid Binary as a submission status where the build does not meet the current binary requirements. A DTS engineer in the Apple Developer Forums noted the app failed automated technical checks and never reached a human reviewer. Fix the build, raise the build number and upload it again.</p>
+<p>Recent findings suggest that the automated email goes to the Account Holder or Admin role in App Store Connect. The build page can show a warning triangle or a red error message, and Xcode, Transporter and altool each keep delivery logs with the warnings and errors from the upload.</p>
+<p>Developers reported this in the Apple Developer Forums in June 2026, with no email and no code. Check the Xcode 26 and iOS 13 minimums on Apple’s Upcoming Requirements page, rebuild with the latest Xcode, try an altool or Transporter upload of the exported .ipa, then open a support case with the build number and submission date.</p>
+<p>No. Apple’s app build statuses table marks Invalid Binary as not visible in TestFlight for internal and external testing. Resolve the glitch and upload a new build.</p>
+<p>Recent findings suggest that yes. Apple’s Manage your App Store assets help lists Invalid Binary among the statuses that allow uploading previews and screenshots, together with Prepare for Submission, Rejected, Metadata Rejected and Developer Rejected.</p>
+<p id="sec-end-495200">Originally published at appscreendesign.com/blog/app-store-connect-invalid-binary/.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/keymaker_technologies/app-store-connect-invalid-binary-causes-and-fixes-3g7c" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-mid-week-android-app-deals-and-freebies-buster-carrot-495427.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #495427. Tech Report: Mid-week Android app deals and freebies: Buster Carrot Town, Seabeard, Frame Agent, more
+        </a>
+        
+        <a href="a-hrefhttpswwwfiercehealthcarecomhealth-techweekly-rundown-tufts--491259.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #491259. <a href="https://www.fiercehealthcare.com/health-tech/weekly-rundown-tufts-medicine-ge-healthcare-announce-10-year-care-alliance-partnership" hreflang="en">Weekly Rundown: Tufts Medicine, GE HealthCare announce 10-year partnership; Apple debuts AI-driven Health app</a>
+        </a>
+        
+        <a href="tech-report-dean-hall-has-a-fresh-submarine-management-game-out-a-489414.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #489414. Tech Report: Dean Hall has a fresh submarine management game out, and a new games store to launch it on
+        </a>
+        
+        <a href="industry-news-brazil-signs-new-digital-services-tax-into-law-targ-489149.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #489149. Industry News: Brazil signs new digital services tax into law, targeting App Store revenue
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
