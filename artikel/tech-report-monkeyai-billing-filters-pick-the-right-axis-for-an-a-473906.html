@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: MonkeyAI Billing Filters: Pick the Right Axis for an Audit Sample</title>
+    <meta name="description" content="Recent findings suggest that A billing review often starts with a vague request such as 'pull the model charges.' In MonkeyAI, that phrase mixes two separa">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/tech-report-monkeyai-billing-filters-pick-the-right-axis-for-an-a-473906.html">
+    <meta property="og:title" content="Tech Report: MonkeyAI Billing Filters: Pick the Right Axis for an Audit Sample">
+    <meta property="og:description" content="Recent findings suggest that A billing review often starts with a vague request such as 'pull the model charges.' In MonkeyAI, that phrase mixes two separa">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr6v66dxgvguj68al7u34.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/tech-report-monkeyai-billing-filters-pick-the-right-axis-for-an-a-473906.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: MonkeyAI Billing Filters: Pick the Right Axis for an Audit Sample", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr6v66dxgvguj68al7u34.png"], "datePublished": "2026-12-19T03:42:01", "dateModified": "2026-12-19T03:42:59.972344", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/tech-report-monkeyai-billing-filters-pick-the-right-axis-for-an-a-473906.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: MonkeyAI Billing Filters: Pick the Right Axis for an Audit Sample</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 3 min read (516 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that A billing review often starts with a vague request such as 'pull the model charges.' In MonkeyAI, that phrase mixes two separate questions.</li><li style='margin-bottom:6px;'>In a recent development, the cited source exposes two filter lists: category and entry type.</li><li style='margin-bottom:6px;'>The source does not say that every row has exactly one category and one entry type.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-473906"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-473906"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-473906"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: MonkeyAI Billing Filters: Pick the Right Axis for an Audit Sample" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr6v66dxgvguj68al7u34.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-473906">Recent findings suggest that A billing review often starts with a vague request such as 'pull the model charges.' In MonkeyAI, that phrase mixes two separate questions. The billing details page defines category filters for model, tool, environment, and other, and separately defines entry type filters for charge, grant, reset, refund, and adjustment; the page's filter lists do not specify how amounts are calculated (billing-details-page.tsx). The practical takeaway: choose the filter axis that matches the audit question, and do not treat a category filter as a charge filter or as a spend total.</p>
+<p>In a recent development, the cited source exposes two filter lists: category and entry type. A query for model and a query for charge therefore answer different questions. If the audit question is which entries are charges, use entry_type=charge. If it is which entries belong to the model category, use category=model. If you need both, state the intersection explicitly; do not assume one predicate implies the other.</p>
+<p>The source does not say that every row has exactly one category and one entry type. The hand calculation below assumes that for the hypothetical records only.</p>
+<p>Recent findings suggest that invented records; no tool was run. The audit question is: select charge entries for a usage-cost review. The hypothetical decision rule is: use entry_type=charge when the question is about entry type; use category=model only when the question is about category.</p>
+<p id="sec-mid-473906">It has been revealed that calculated expectations under the hypothetical rule: category=model returns R1, R2, R4 (3 rows); entry_type=charge returns R1, R3 (2 rows); both returns R1 (1 row). For the stated question, entry_type=charge is the matching sample. category=model is not a charge sample because it also returns a grant and a refund. If the question were model-category charges, both would return R1 only.</p>
+<p>Counterexample: change one input by setting R3 entry_type from charge to refund, leaving R3 category=tool and all other rows unchanged. Recalculate by the same rule: category=model still returns R1, R2, R4 (3 rows); entry_type=charge now returns R1 only (1 row); both still returns R1 (1 row). The entry-type filter changes with entry type; the category filter does not.</p>
+<p>Sources indicate that the counts above are calculated from the hypothetical rule, not observations of MonkeyAI behavior. The cited source does not define how amounts are calculated, so this example counts rows only and makes no spend claim. It also does not establish whether a category filter and an entry-type filter can be combined in one server query, or whether a grant row affects model access. To settle amount totals, you would need the ledger's amount-calculation rule or a documented total calculation. To settle access, you would need the server's access-control decision or an effective-permissions observation, not a billing filter. Those are additional observations to request, not conclusions from the cited page.</p>
+<p>Sources indicate that AI assistance and provenance: This draft was prepared with AI assistance. A human should verify the cited source, the hypothetical records, and DEV's current policy before publishing. The team preparing material on this project commissioned this article.</p>
+<p id="sec-end-473906">This article was created with AI assistance.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/freyakowalski815/monkeyai-billing-filters-pick-the-right-axis-for-an-audit-sample-44n8" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-right-tech-gift-for-everyone-on-your-list-471417.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #471417. The Right Tech Gift for Everyone on Your List
+        </a>
+        
+        <a href="tech-report-craig-hope-newcastle-leaving-st-james-park-is-the-rig-465113.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #465113. Tech Report: CRAIG HOPE: Newcastle leaving St James' Park is the RIGHT call - no matter the sadness and the risks, this is why ambition must trump emotion
+        </a>
+        
+        <a href="tech-report-every-player-set-to-miss-premier-league-boxing-day-fi-464816.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #464816. Tech Report: Every player set to miss Premier League Boxing Day fixture if they pick up a yellow card this weekend
+        </a>
+        
+        <a href="tech-report-manchester-united-playing-the-right-tune-to-be-the-pr-464489.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #464489. Tech Report: Manchester United playing the right tune to be the Premier League’s Christmas No 20 | Max Rushden
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
