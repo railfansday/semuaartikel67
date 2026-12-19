@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Hit 100% in Color Matching: Kubelka-Munk Paint Physics, CIELAB ΔE & Why Players Stall at 98%</title>
+    <meta name="description" content="If you have played the viral browser paint-mixing puzzle lately, you already know the most humbling moment in the game: your mixed bowl looks identical to ">
+    <link rel="canonical" href="https://railfansday.github.io/semuaartikel67/artikel/how-to-hit-100-in-color-matching-kubelka-munk-paint-physics-ciela-484541.html">
+    <meta property="og:title" content="How to Hit 100% in Color Matching: Kubelka-Munk Paint Physics, CIELAB ΔE & Why Players Stall at 98%">
+    <meta property="og:description" content="If you have played the viral browser paint-mixing puzzle lately, you already know the most humbling moment in the game: your mixed bowl looks identical to ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhhi6ku1ipuumrrzo89ul.png">
+    <meta property="og:url" content="https://railfansday.github.io/semuaartikel67/artikel/how-to-hit-100-in-color-matching-kubelka-munk-paint-physics-ciela-484541.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to Hit 100% in Color Matching: Kubelka-Munk Paint Physics, CIELAB ΔE & Why Players Stall at 98%", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhhi6ku1ipuumrrzo89ul.png"], "datePublished": "2026-12-19T11:21:42", "dateModified": "2026-12-19T11:29:11.053012", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/semuaartikel67/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/semuaartikel67/artikel/how-to-hit-100-in-color-matching-kubelka-munk-paint-physics-ciela-484541.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to Hit 100% in Color Matching: Kubelka-Munk Paint Physics, CIELAB ΔE & Why Players Stall at 98%</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 19 Dec 2026 &bull; ⏱️ 1 min read (288 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>If you have played the viral browser paint-mixing puzzle lately, you already know the most humbling moment in the game: your mixed bowl looks identical to the target swatch, you hit Done, and the stamp lands on 98% or 99%.</li><li style='margin-bottom:6px;'>When we built Color Matching—a free, ad-free, zero-iframe HTML5 Canvas paint-mixing game—we wanted to preserve real studio pigment behavior while expanding the format into a full multiplayer and color-theory playground.</li><li style='margin-bottom:6px;'>In standard RGB color math, mixing pure blue #0000FF and pure yellow #FFFF00 averages out to muddy gray #808080.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-484541"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-484541"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-484541"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="How to Hit 100% in Color Matching: Kubelka-Munk Paint Physics, CIELAB ΔE &amp; Why Players Stall at 98%" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhhi6ku1ipuumrrzo89ul.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-484541">If you have played the viral browser paint-mixing puzzle lately, you already know the most humbling moment in the game: your mixed bowl looks identical to the target swatch, you hit Done, and the stamp lands on 98% or 99%.</p>
+<p>When we built Color Matching—a free, ad-free, zero-iframe HTML5 Canvas paint-mixing game—we wanted to preserve real studio pigment behavior while expanding the format into a full multiplayer and color-theory playground. Here is what is actually happening under the hood, and how to close that final 2%.</p>
+<p>In standard RGB color math, mixing pure blue #0000FF and pure yellow #FFFF00 averages out to muddy gray #808080. Real physical paint behaves subtractively: each pigment absorbs specific wavelengths of light and reflects the rest.</p>
+<p>In ColorMatching.art, all 9 studio jars (Yellow, Gold, Red, Magenta, Violet, Cobalt, Teal, White, and Black) blend through a Kubelka-Munk subtractive absorption/scattering model on a native Canvas 2D palette knife—so Cobalt + Yellow naturally produces vivid green, and Red + Teal neutralizes cleanly into earthy terracotta or olive instead of flat gray.</p>
+<p id="sec-mid-484541">Instead of naive RGB Euclidean distance, accuracy is scored in CIELAB (L* a* b*) perceptual color space:.</p>
+<p>Industry observers note that A 98%–99% score almost always means two axes are locked in and one axis is off by 1–2 ΔE units. We wrote a full breakdown in Why You Got 98% (or 99%) in Color Matching plus a repeatable 3-step workflow in How to Get 100% in Color Matching.</p>
+<p>While keeping the core palette-knife experience 100% free and ad-free on desktop and mobile browsers, Color Matching adds:.</p>
+<p id="sec-end-484541">Give today's Daily 5 a try at https://colormatching.art/ and let me know your highest streak or the trickiest HEX shade that tripped you up!</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/oker_j_6e75e2f13f4a93228e/how-to-hit-100-in-color-matching-kubelka-munk-paint-physics-cielab-de-why-players-stall-at-98-2nf5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-why-designers-always-avoid-using-this-paint-color-in-his-482141.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #482141. Breaking: Why Designers Always Avoid Using THIS Paint Color in Historic Homes—and What They Use Instead
+        </a>
+        
+        <a href="2027-toyota-gr-corolla-adds-sublime-green-paint-color-479696.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #479696. 2027 Toyota GR Corolla Adds Sublime Green Paint Color
+        </a>
+        
+        <a href="industry-news-stranger-than-heaven-unusually-leaves-would-be-pc-p-478996.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #478996. Industry News: Stranger Than Heaven unusually leaves would-be PC players in purgatory for a little bit longer, as its demo won't hit our game boxes until launch
+        </a>
+        
+        <a href="room-and-alkemis-paint-tune-the-workday-to-color-in-sense-of-work-473838.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #473838. ROOM and Alkemis Paint Tune the Workday to Color in Sense of Workplace Series
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
